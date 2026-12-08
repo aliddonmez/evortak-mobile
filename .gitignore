@@ -1,0 +1,40 @@
+# İlk paylaşım için izin listesi: yalnız bu iki dosya.
+# PDD ve uygulama dosyaları incelendikten sonra açıkça eklenecek.
+/*
+!/.gitignore
+!/README.md
+
+# Yerel bağlam, duyuru ve iç denetim raporları paylaşılmaz.
+/docs/
+
+# Geliştirme dosyaları ileride açılırsa korunacak yerel çıktılar/sırlar.
+**/.DS_Store
+**/.env
+**/.env.*
+!**/.env.example
+**/*.pem
+**/*.p12
+**/*.p8
+**/*.key
+**/*.keystore
+**/*.jks
+**/key.properties
+**/local.properties
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+**/*service-account*.json
+**/*serviceAccount*.json
+**/.dart_tool/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+**/coverage/
+**/.idea/
+**/.vscode/
+**/Pods/
+**/.symlinks/
+**/ephemeral/
+**/Flutter/Generated.xcconfig
+**/Flutter/flutter_export_environment.sh
+**/GeneratedPluginRegistrant.*
