@@ -9,6 +9,7 @@ import '../domain/finance_record.dart';
 import '../domain/payment_ledger.dart';
 import '../domain/expense_split.dart';
 import 'expense_editor.dart';
+import 'finance_lifecycle_panel.dart';
 
 // P-EV-31.4: current VM snapshot, explicit confirmations and separate counterparty decisions.
 class ExpenseDetailPage extends StatelessWidget {
@@ -170,10 +171,31 @@ class ExpenseDetailPage extends StatelessWidget {
                   'Aylık fatura — yeni tutar girilmeden borç oluşmaz.',
                 ),
               if (model.busy) const LinearProgressIndicator(),
+              if (model.migrationMessage != null) Text(model.migrationMessage!),
               if (model.error != null)
                 Text(
                   model.error!,
                   style: const TextStyle(color: CupertinoColors.systemRed),
+                ),
+              if (model.lifecycleRepository != null &&
+                  r.creator == me &&
+                  r.monthly)
+                _button('Aylık şablonu yönet', () async {
+                  final t = await model.templateFor(r);
+                  if (context.mounted && t != null) {
+                    await editBillTemplate(context, model, home, t);
+                  }
+                }),
+              if (model.lifecycleRepository != null && r.storageVersion != 2)
+                _button(
+                  'Eski finans kaydını güvenle hazırla',
+                  () => model.migrate(r),
+                ),
+              if (model.migrationMessage != null &&
+                  model.migrationExpenseID == r.id)
+                TextButton(
+                  onPressed: () => model.migrate(r, abort: true),
+                  child: const Text('Geçişi durdur — eski kaydı koru'),
                 ),
               if (!r.cancelled) ...[
                 if (r.creator == me && r.canChange)
@@ -439,6 +461,7 @@ class ExpenseDetailPage extends StatelessWidget {
                     '${r.name(e['actor'])} · ${_kind(e['kind'])}\n${DateTime.fromMillisecondsSinceEpoch(e['at']).toLocal()}',
                   ),
                 ),
+              FinanceLifecyclePanel(model: model, home: home, expenseID: r.id),
               const SizedBox(height: 20),
               const Text(
                 'Fiş yükleme şimdilik kapalı. Kayıtlı ödemeler para transferi değildir.',

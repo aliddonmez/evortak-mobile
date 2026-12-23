@@ -1,6 +1,8 @@
 """P-EV-31.3: bounded financial validation, preserving existing non-financial rules."""
 from pathlib import Path
 p=Path('firebase/firestore.rules');s=p.read_text()
+if '// BEGIN EV-39 FINANCE V2' in s:
+    raise SystemExit('EV-39 canonical rules are maintained in firebase/firestore.rules; this historical V1 generator must not overwrite them.')
 start='    // BEGIN EV-31 FINANCE\n';end='    // END EV-31 FINANCE\n'
 if start in s:s=s[:s.index(start)]+s[s.index(end)+len(end):]
 block=r'''    // BEGIN EV-31 FINANCE

@@ -72,7 +72,7 @@ service cloud.firestore {
       let p=/databases/$(database)/documents/households/$(d.homeID)/expenses/$(d.sourceID);
       let old=get(p).data;let next=getAfter(p).data;
       let e=next.history[next.history.size()-1];
-      let pay=next.payments[e.paymentId];
+      let pay=fPaymentValue(d.homeID,next,e.paymentId,true);
       return next.revision==d.sourceRevision && next.revision==old.revision+1
         && next.history.size()==old.history.size()+1 && next.updatedAt==request.time
         && e.actor==request.auth.uid && d.type=='payment_'+e.kind
@@ -235,7 +235,7 @@ service cloud.firestore {
         && ((d.payer in d.locks)==(d.locks.removeAll([d.payer]).size()>0));
     }
     function fShape(d,id) {
-      return d.size()==31
+      return ((d.get('schemaVersion',1)==1 && d.size()==31) || (d.get('schemaVersion',1)==2 && d.size()==33 && d.payments=={} && d.paymentIDs is list && d.paymentIDs.size()<=500 && d.paymentIDs.toSet().size()==d.paymentIDs.size()))
         && d.id==id && d.names is map && d.names.size()<=1000 && d.names.values().join('').size()<=40000
         && d.participants.size()<=12 && d.participants.toSet().size()==d.participants.size()
         && d.shares.keys().toSet()==d.participants.toSet() && d.cumulative.size()==d.participants.size()
@@ -272,10 +272,11 @@ service cloud.firestore {
     function fParties(home,d) { return get(/databases/$(database)/documents/households/$(home)).data.memberIDs.hasAll(d.participants.concat([d.payer])); }
     function fNoPayments(d) { return emptyMoney(d.approved) && emptyMoney(d.pending) && emptyMoney(d.reversing); }
     function fNextBill(home,d,id) {
-      let p=get(expensePath(home,d.base)).data;
+      let source=get(expensePath(home,d.base)).data;
+      let p=d.get('schemaVersion',1)==2 ? templatePeriod(home,d.series) : source;
       let m=p.month==12?1:p.month+1;
       let y=p.year+(p.month==12?1:0);
-      return p.creator==request.auth.uid && p.monthly && !p.draft && !p.cancelled
+      return (d.get('schemaVersion',1)==2 || !exists(templatePath(home,d.series))) && p.creator==request.auth.uid && p.monthly && !p.draft && !p.cancelled
         && d.series==p.series && d.title==p.title && d.category==p.category && d.payer==p.payer
         && d.year==y && d.month==m && d.anchor==p.anchor && d.day==(p.anchor<monthDays(y,m)?p.anchor:monthDays(y,m))
         && d.monthly && d.split=='equal' && id==p.series+'_'+string(y)+'_'+string(m) && d.draft && d.total==0 && !d.paid;
@@ -284,7 +285,7 @@ service cloud.firestore {
       return new[field].diff(old[field]).affectedKeys().hasOnly([uid]) && new[field].get(uid,0) is int
         && new[field].get(uid,0)>=0 && new[field].get(uid,0)==old[field].get(uid,0)+delta;
     }
-    function fPayment(home,d,o) {
+    function fPaymentLegacy(home,d,o) {
       let e=d.history[d.history.size()-1]; let id=e.paymentId;
       let p=d.payments[id]; let before=o.payments.get(id,{}); let kind=e.kind;
       let amount=p.amount; let uid=p.debtor;
@@ -310,8 +311,35 @@ service cloud.firestore {
         && ((uid in d.locks)==(d.approved.get(uid,0)<d.shares[uid] || d.reversing.get(uid,0)>0))
         && ((d.payer in d.locks)==(d.locks.removeAll([d.payer]).size()>0));
     }
+    function fPaymentV2(home,d,o) {
+      let e=d.history[d.history.size()-1]; let id=e.paymentId;
+      let path=paymentPath(home,d.id,id);let p=getAfter(path).data.payment;let before=exists(path)?get(path).data.payment:{};let kind=e.kind;
+      let amount=p.amount; let uid=p.debtor;
+      let approvedDelta=kind=='approve'?amount:(kind=='acceptReversal'?-amount:0);
+      let pendingDelta=kind=='report'?amount:(kind in ['approve','reject','withdraw']?-amount:0);
+      let reverseDelta=kind=='requestReversal'?1:(kind in ['acceptReversal','rejectReversal']?-1:0);
+      return d.paymentIDs==(kind=='report'?o.paymentIDs.concat([id]):o.paymentIDs) && validId(id)
+        && p.keys().hasOnly(['id','debtor','creditor','amount','status','reversal','requester','revision']) && p.id==id
+        && p.debtor!=p.creditor && p.creditor==d.payer && p.debtor in d.participants
+        && get(/databases/$(database)/documents/households/$(home)).data.memberIDs.hasAll([p.debtor,p.creditor])
+        && amount is int && amount>0 && amount<=d.shares[uid] && p.revision is int
+        && p.status in ['pending','approved','rejected','withdrawn','reversed'] && p.reversal in ['none','pending','rejected','accepted'] && p.requester is string
+        && ((kind=='report' && !(id in o.paymentIDs) && p.debtor==request.auth.uid && p.status=='pending' && p.reversal=='none' && p.requester=='' && p.revision==0 && amount<=o.shares[uid]-o.approved.get(uid,0)-o.pending.get(uid,0))
+          || (id in o.paymentIDs && p.id==before.id && p.debtor==before.debtor && p.creditor==before.creditor && amount==before.amount && p.revision==before.revision+1 && (
+            (kind in ['approve','reject','withdraw'] && before.status=='pending' && p.reversal==before.reversal && p.requester==before.requester
+              && ((kind=='approve' && request.auth.uid==p.creditor && p.status=='approved') || (kind=='reject' && request.auth.uid==p.creditor && p.status=='rejected') || (kind=='withdraw' && request.auth.uid==p.debtor && p.status=='withdrawn')))
+            || (kind=='requestReversal' && before.status=='approved' && before.reversal!='pending' && request.auth.uid in [p.debtor,p.creditor] && p.status=='approved' && p.reversal=='pending' && p.requester==request.auth.uid)
+            || (kind in ['acceptReversal','rejectReversal'] && before.status=='approved' && before.reversal=='pending' && request.auth.uid in [p.debtor,p.creditor] && request.auth.uid!=before.requester && p.requester==before.requester && ((kind=='acceptReversal' && p.status=='reversed' && p.reversal=='accepted') || (kind=='rejectReversal' && p.status=='approved' && p.reversal=='rejected')))
+          )))
+        && fBalance(d,o,uid,'approved',approvedDelta) && fBalance(d,o,uid,'pending',pendingDelta) && fBalance(d,o,uid,'reversing',reverseDelta)
+        && d.approved.get(uid,0)+d.pending.get(uid,0)<=d.shares[uid]
+        && d.locks.removeAll([uid,d.payer])==o.locks.removeAll([uid,d.payer])
+        && ((uid in d.locks)==(d.approved.get(uid,0)<d.shares[uid] || d.reversing.get(uid,0)>0))
+        && ((d.payer in d.locks)==(d.locks.removeAll([d.payer]).size()>0));
+    }
+    function fPayment(home,d,o) {return d.get('schemaVersion',1)==2 ? fPaymentV2(home,d,o) : fPaymentLegacy(home,d,o);}
     function fCreate(home,id,d) { return d.creator==request.auth.uid && d.names.keys().hasOnly(d.participants.concat([d.creator,d.payer])) && !d.cancelled
-        && d.payments=={} && d.approved=={} && d.pending=={} && d.reversing=={}
+        && d.payments=={} && (d.get('schemaVersion',1)!=2 || d.paymentIDs==[]) && d.approved=={} && d.pending=={} && d.reversing=={}
         && fParties(home,d) && fDetails(d)
         && ((d.history[0].kind=='create' && !d.draft && d.base=='' && d.series==id && (!d.paid || d.payer==request.auth.uid) && fAllocation(d))
           || (d.history[0].kind=='prepare' && fNextBill(home,d,id))); }
@@ -326,15 +354,16 @@ service cloud.firestore {
           || (d.history[d.history.size()-1].kind=='billPaid' && o.payer==request.auth.uid && !o.paid && !o.draft && d.paid
             && d.diff(o).affectedKeys().hasOnly(['paid','locks','revision','history','opIds','lastOp','updatedAt']) && fParties(home,d) && fAllocation(d))
           || (o.paid && !o.draft
-            && d.diff(o).affectedKeys().hasOnly(['payments','approved','pending','reversing','locks','revision','history','opIds','lastOp','updatedAt'])
+            && d.diff(o).affectedKeys().hasOnly(['payments','paymentIDs','approved','pending','reversing','locks','revision','history','opIds','lastOp','updatedAt'])
             && getAfter(fProofPath(home,id,-1)).data.operation==d.lastOp)
         ); }
     match /households/{home}/expenses/{id} {
+      allow update: if financeMember(home) && migrationActivation(home,id);
       allow read: if financeMember(home);
-      allow create: if financeMember(home) && fShape(request.resource.data,id) && fEvent(request.resource.data,{})
+      allow create: if financeMember(home) && fWritable(home,id,request.resource.data) && fShape(request.resource.data,id) && fEvent(request.resource.data,{})
         && fNextState(home,request.resource.data,{'participants':[],'payer':request.resource.data.payer,'locks':[]})
         && getAfter(fProofPath(home,id,-2)).data.operation==request.resource.data.lastOp;
-      allow update: if financeMember(home) && fShape(request.resource.data,id) && fEvent(request.resource.data,resource.data)
+      allow update: if financeMember(home) && fWritable(home,id,request.resource.data) && request.resource.data.get('schemaVersion',1)==resource.data.get('schemaVersion',1) && fShape(request.resource.data,id) && fEvent(request.resource.data,resource.data)
         && fNextState(home,request.resource.data,resource.data)
         && getAfter(fProofPath(home,id,-2)).data.operation==request.resource.data.lastOp;
       allow delete: if false;
@@ -356,7 +385,7 @@ service cloud.firestore {
           && d.counts is map && validId(d.expenseId) && e.id==d.expenseId && e.lastOp==d.lastOp && e.revision==old.revision+1 && e.lastOp!=old.lastOp
           && (e.history[e.history.size()-1].kind in ['create','edit','cancel','billPaid','prepare']
             ? d.counts.diff(oldCounts).affectedKeys().hasOnly(old.participants.concat(e.participants).concat([old.payer,e.payer]))
-            : d.counts.diff(oldCounts).affectedKeys().hasOnly([e.payer,e.payments[e.history[e.history.size()-1].paymentId].debtor]));
+            : d.counts.diff(oldCounts).affectedKeys().hasOnly([e.payer,fPaymentValue(home,e,e.history[e.history.size()-1].paymentId,true).debtor]));
       }
       allow create, update: if financeMember(home) && stateChange();
       allow delete: if false;
@@ -379,9 +408,9 @@ service cloud.firestore {
       function paymentProof() {
         let p=request.resource.data;let e=getAfter(expensePath(home,p.expenseId)).data;let old=get(expensePath(home,p.expenseId)).data;
         let before=get(financePath(home)).data.counts;let after=getAfter(financePath(home)).data.counts;
-        let debtor=e.payments[e.history[e.history.size()-1].paymentId].debtor;
+        let debtor=e.get('schemaVersion',1)==2?getAfter(paymentPath(home,e.id,e.history[e.history.size()-1].paymentId)).data.payment.debtor:e.payments[e.history[e.history.size()-1].paymentId].debtor;
         return p.size()==3 && p.index==-1 && check==p.expenseId+'_-1' && p.operation==e.lastOp && e.revision==old.revision+1
-          && fPayment(home,e,old) && fCounter(debtor,before,after,old.locks,e.locks) && fCounter(e.payer,before,after,old.locks,e.locks);
+          && fPayment(home,e,old) && (e.get('schemaVersion',1)==2 || (fCounter(debtor,before,after,old.locks,e.locks) && fCounter(e.payer,before,after,old.locks,e.locks)));
       }
       function lifecycleProof() {
         let p=request.resource.data;let path=expensePath(home,p.expenseId);let e=getAfter(path).data;
@@ -392,6 +421,182 @@ service cloud.firestore {
       allow delete,read: if false;
     }
     // END EV-31 FINANCE
+
+    // BEGIN EV-39 FINANCE V2
+    function migrationPath(home,id) { return /databases/$(database)/documents/households/$(home)/financeMigrations/$(id); }
+    function legacyPath(home,id,rev) { return /databases/$(database)/documents/households/$(home)/financeLegacy/$(id)/versions/$(string(rev)); }
+    function paymentPath(home,exp,id) { return /databases/$(database)/documents/households/$(home)/expenses/$(exp)/financePayments/$(id); }
+    function correctionPath(home,exp,id) { return /databases/$(database)/documents/households/$(home)/expenses/$(exp)/paymentCorrections/$(id); }
+    function templatePath(home,id) { return /databases/$(database)/documents/households/$(home)/billTemplates/$(id); }
+    function fPaymentIDs(d) { return d.get('schemaVersion',1)==2 ? d.paymentIDs : d.payments.keys(); }
+    function fPaymentValue(home,d,id,after) {
+      let p=paymentPath(home,d.id,id);
+      return d.get('schemaVersion',1)==2 ? (after ? getAfter(p).data.payment : (exists(p)?get(p).data.payment:{})) : d.payments.get(id,{});
+    }
+    function fWritable(home,id,d) {
+      let p=migrationPath(home,id);
+      return !exists(p) || (d.get('schemaVersion',1)==2 ? get(p).data.phase=='active' : get(p).data.phase=='aborted');
+    }
+    function migrationSource(home,id,m) {return get(legacyPath(home,id,m.sourceRevision)).data;}
+    function migrationEvent(home,id,m) {
+      let source=migrationSource(home,id,m);
+      return source.history[m.cursor-m.paymentIDs.size()];
+    }
+    function migrationInit(home,id,d) {
+      let source=get(expensePath(home,id)).data;
+      return d.size()==6 && d.version is int && d.version==2 && d.cursor is int && d.sourceRevision is int && d.phase=='copying' && source.get('schemaVersion',1)==1
+        && d.sourceRevision==source.revision && d.cursor==0 && d.lastRequests=={}
+        && d.paymentIDs is list && d.paymentIDs.toSet()==source.payments.keys().toSet() && d.paymentIDs.size()==source.payments.size()
+        && getAfter(legacyPath(home,id,d.sourceRevision)).data==source;
+    }
+    function migrationStep(home,id,o,d) {
+      let source=migrationSource(home,id,o);
+      let copyingPayment=o.cursor<o.paymentIDs.size();
+      let event=copyingPayment?{}:source.history[o.cursor-o.paymentIDs.size()];
+      return o.phase=='copying' && d.diff(o).affectedKeys().hasOnly(['cursor','lastRequests']) && d.cursor is int && d.cursor==o.cursor+1
+        && o.cursor<o.paymentIDs.size()+source.history.size()
+        && (copyingPayment
+          ? (d.lastRequests==o.lastRequests && getAfter(paymentPath(home,id,o.paymentIDs[o.cursor])).data=={
+             'homeID':home,'expenseID':id,'payment':source.payments[o.paymentIDs[o.cursor]],'correctionID':'','sourceRevision':o.sourceRevision})
+          : (event.kind=='requestReversal'
+            ? (d.lastRequests.diff(o.lastRequests).affectedKeys().hasOnly([event.paymentId]) && d.lastRequests[event.paymentId]==event.op
+              && getAfter(correctionPath(home,id,event.op)).data.status=='pending'
+              && getAfter(paymentPath(home,id,event.paymentId)).data.correctionID==event.op)
+            : (d.lastRequests==o.lastRequests && (event.kind in ['acceptReversal','rejectReversal']
+                ? (getAfter(correctionPath(home,id,o.lastRequests[event.paymentId])).data.decisionOp==event.op)
+                : true))));
+    }
+    function migrationActivation(home,id) {
+      let m=get(migrationPath(home,id)).data;let next=getAfter(migrationPath(home,id)).data;
+      let source=migrationSource(home,id,m);let e=request.resource.data;
+      return m.phase=='copying' && next.phase=='active' && m.cursor==m.paymentIDs.size()+source.history.size()
+        && resource.data==source && e.diff(source).affectedKeys().hasOnly(['payments','schemaVersion','paymentIDs'])
+        && e.schemaVersion==2 && e.paymentIDs==m.paymentIDs && e.payments=={};
+    }
+    match /households/{home}/financeLegacy/{exp}/versions/{version} {
+      allow read: if financeMember(home);
+      allow create: if financeMember(home) && version==string(request.resource.data.revision)
+        && request.resource.data==get(expensePath(home,exp)).data
+        && getAfter(migrationPath(home,exp)).data.phase=='copying'
+        && getAfter(migrationPath(home,exp)).data.sourceRevision==request.resource.data.revision;
+      allow update,delete: if false;
+    }
+    match /households/{home}/financeMigrations/{exp} {
+      allow read: if financeMember(home);
+      allow create: if financeMember(home) && migrationInit(home,exp,request.resource.data);
+      allow update: if financeMember(home) && (
+        (resource.data.phase=='aborted' && migrationInit(home,exp,request.resource.data))
+        || migrationStep(home,exp,resource.data,request.resource.data)
+        || (resource.data.phase=='copying' && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['phase'])
+          && (request.resource.data.phase=='aborted'
+            ? getAfter(expensePath(home,exp)).data==get(expensePath(home,exp)).data
+            : (request.resource.data.phase=='active' && getAfter(expensePath(home,exp)).data.schemaVersion==2
+              && resource.data.cursor==resource.data.paymentIDs.size()+migrationSource(home,exp,resource.data).history.size()))));
+      allow delete: if false;
+    }
+    function migrationPayment(home,exp,id,d) {
+      let m=get(migrationPath(home,exp)).data;let next=getAfter(migrationPath(home,exp)).data;
+      let source=migrationSource(home,exp,m);
+      let copying=m.cursor<m.paymentIDs.size();
+      return m.phase=='copying' && next.phase=='copying' && next.cursor==m.cursor+1
+        && d.size()==5 && d.homeID==home && d.expenseID==exp && d.sourceRevision==m.sourceRevision && d.payment==source.payments[id]
+        && (copying ? (m.paymentIDs[m.cursor]==id && d.correctionID=='')
+          : (source.history[m.cursor-m.paymentIDs.size()].kind=='requestReversal'
+            && source.history[m.cursor-m.paymentIDs.size()].paymentId==id
+            && d.correctionID==source.history[m.cursor-m.paymentIDs.size()].op));
+    }
+    function activePayment(home,exp,id,d) {
+      let e=getAfter(expensePath(home,exp)).data;let o=get(expensePath(home,exp)).data;
+      let event=e.history[e.history.size()-1];let old=exists(paymentPath(home,exp,id))?get(paymentPath(home,exp,id)).data:{'correctionID':''};
+      return e.get('schemaVersion',1)==2 && fWritable(home,exp,e) && e.updatedAt==request.time && e.revision==o.revision+1
+        && d.size()==5 && d.homeID==home && d.expenseID==exp && d.sourceRevision==e.revision
+        && event.paymentId==id && event.actor==request.auth.uid
+        && fCounter(d.payment.debtor,get(financePath(home)).data.counts,getAfter(financePath(home)).data.counts,o.locks,e.locks)
+        && fCounter(e.payer,get(financePath(home)).data.counts,getAfter(financePath(home)).data.counts,o.locks,e.locks)
+        && d.correctionID==(event.kind=='requestReversal'?event.op:old.correctionID)
+        && (event.kind=='requestReversal' ? getAfter(correctionPath(home,exp,event.op)).data.status=='pending'
+          : (event.kind in ['acceptReversal','rejectReversal'] ? getAfter(correctionPath(home,exp,old.correctionID)).data.decisionOp==event.op : true));
+    }
+    match /households/{home}/expenses/{exp}/financePayments/{id} {
+      allow read: if financeMember(home);
+      allow create,update: if financeMember(home) && (activePayment(home,exp,id,request.resource.data) || migrationPayment(home,exp,id,request.resource.data));
+      allow delete: if false;
+    }
+    function correctionCreate(d,e,pay,revision,legacy) {
+      return d.size()==13 && d.id==e.op && d.paymentID==e.paymentId
+        && d.requester==e.actor && d.requester in [pay.debtor,pay.creditor]
+        && d.counterparty==(e.actor==pay.debtor?pay.creditor:pay.debtor)
+        && d.status=='pending' && d.revision is int && d.revision==1 && d.createdAt==e.at && d.decidedAt==null && d.decisionOp==null
+        && d.sourceRevision==revision && d.legacy==legacy;
+    }
+    function correctionDecision(d,o,e) {
+      return o.status=='pending' && d.diff(o).affectedKeys().hasOnly(['status','revision','decidedAt','decisionOp'])
+        && d.revision is int && d.revision==2 && d.decidedAt==e.at && d.decisionOp==e.op && e.actor==o.counterparty
+        && d.status==(e.kind=='acceptReversal'?'accepted':'rejected');
+    }
+    function migrationCorrection(home,exp,id,d,o) {
+      let m=get(migrationPath(home,exp)).data;let next=getAfter(migrationPath(home,exp)).data;
+      let source=migrationSource(home,exp,m);let event=migrationEvent(home,exp,m);
+      return d.id==id && d.homeID==home && d.expenseID==exp && m.phase=='copying' && next.phase=='copying' && next.cursor==m.cursor+1
+        && (event.kind=='requestReversal' ? correctionCreate(d,event,source.payments[event.paymentId],source.revision,true)
+          : (event.kind in ['acceptReversal','rejectReversal'] && id==m.lastRequests[event.paymentId] && correctionDecision(d,o,event)));
+    }
+    function activeCorrection(home,exp,id,d,o) {
+      let source=getAfter(expensePath(home,exp)).data;let old=get(expensePath(home,exp)).data;
+      let event=source.history[source.history.size()-1];
+      let pay=getAfter(paymentPath(home,exp,event.paymentId)).data;
+      return d.id==id && d.homeID==home && d.expenseID==exp && source.get('schemaVersion',1)==2 && source.updatedAt==request.time && source.revision==old.revision+1
+        && pay.correctionID==id && event.actor==request.auth.uid
+        && (event.kind=='requestReversal'
+          ? correctionCreate(d,event,pay.payment,source.revision,false)
+          : (event.kind in ['acceptReversal','rejectReversal'] && correctionDecision(d,o,event)));
+    }
+    match /households/{home}/expenses/{exp}/paymentCorrections/{id} {
+      allow read: if financeMember(home);
+      allow create,update: if financeMember(home) && (activeCorrection(home,exp,id,request.resource.data,resource==null?{}:resource.data)
+        || migrationCorrection(home,exp,id,request.resource.data,resource==null?{}:resource.data));
+      allow delete: if false;
+    }
+    // Collection-group queries require an explicit homeID filter; no global inbox.
+    match /{path=**}/financePayments/{id} {allow list: if financeMember(resource.data.homeID);}
+    match /{path=**}/paymentCorrections/{id} {allow list: if financeMember(resource.data.homeID);}
+    function templateShape(d,id) {
+      return d.size()==12 && d.id==id && validId(id) && validId(d.creator) && validId(d.payer)
+        && validName(d.title,1,500) && d.category in ['Market','Aidat','Elektrik','Su','Doğalgaz','İnternet','Diğer']
+        && d.anchor is int && d.anchor>=1 && d.anchor<=31 && d.active is bool && d.revision is int && validId(d.lastOp)
+        && d.lastYear is int && d.lastYear>=2000 && d.lastYear<=2100 && d.lastMonth is int && d.lastMonth>=1 && d.lastMonth<=12 && validId(d.sourceID);
+    }
+    function templatePeriod(home,id) {
+      let t=get(templatePath(home,id)).data;
+      return {'creator':t.creator,'monthly':t.active,'draft':false,'cancelled':false,'series':t.id,
+        'title':t.title,'category':t.category,'payer':t.payer,'year':t.lastYear,'month':t.lastMonth,'anchor':t.anchor};
+    }
+    match /households/{home}/billTemplates/{id} {
+      allow read: if financeMember(home);
+      allow create: if financeMember(home) && templateShape(request.resource.data,id)
+        && request.resource.data.creator==request.auth.uid && request.resource.data.revision==1
+        && request.resource.data.active
+        && getAfter(expensePath(home,request.resource.data.sourceID)).data.series==id
+        && getAfter(expensePath(home,request.resource.data.sourceID)).data.creator==request.auth.uid
+        && getAfter(expensePath(home,request.resource.data.sourceID)).data.monthly
+        && request.resource.data.title==getAfter(expensePath(home,request.resource.data.sourceID)).data.title
+        && request.resource.data.category==getAfter(expensePath(home,request.resource.data.sourceID)).data.category
+        && request.resource.data.payer==getAfter(expensePath(home,request.resource.data.sourceID)).data.payer
+        && request.resource.data.anchor==getAfter(expensePath(home,request.resource.data.sourceID)).data.anchor
+        && request.resource.data.lastYear==getAfter(expensePath(home,request.resource.data.sourceID)).data.year
+        && request.resource.data.lastMonth==getAfter(expensePath(home,request.resource.data.sourceID)).data.month;
+      allow update: if financeMember(home) && templateShape(request.resource.data,id) && resource.data.creator==request.auth.uid
+        && request.resource.data.revision==resource.data.revision+1 && request.resource.data.lastOp!=resource.data.lastOp
+        && (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['title','category','payer','anchor','active','revision','lastOp'])
+          ? get(/databases/$(database)/documents/households/$(home)).data.memberIDs.hasAll([request.resource.data.payer])
+          : (resource.data.active && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastYear','lastMonth','revision','lastOp'])
+            && request.resource.data.lastYear==(resource.data.lastMonth==12?resource.data.lastYear+1:resource.data.lastYear)
+            && request.resource.data.lastMonth==(resource.data.lastMonth==12?1:resource.data.lastMonth+1)
+            && getAfter(expensePath(home,id+'_'+string(request.resource.data.lastYear)+'_'+string(request.resource.data.lastMonth))).data.lastOp==request.resource.data.lastOp
+            && getAfter(expensePath(home,id+'_'+string(request.resource.data.lastYear)+'_'+string(request.resource.data.lastMonth))).data.draft));
+      allow delete: if false;
+    }
+    // END EV-39 FINANCE V2
     match /users/{uid}/membership/current {
       allow get: if owner(uid);
       allow create: if owner(uid) && verified()

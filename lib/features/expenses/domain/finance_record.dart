@@ -5,7 +5,7 @@ import 'payment_ledger.dart';
 
 // P-EV-31.2/3: JSON-safe immutable financial snapshot; UID, never alias, grants authority.
 class FinanceRecord {
-  FinanceRecord(Map<String, dynamic> value)
+  FinanceRecord(Map<String, dynamic> value, {this.storageVersion = 1})
     : _stored = _freeze(jsonDecode(jsonEncode(value))) {
     validate();
   }
@@ -20,6 +20,7 @@ class FinanceRecord {
   }
 
   final Map<String, dynamic> _stored;
+  final int storageVersion;
   Map<String, dynamic> get data =>
       (jsonDecode(jsonEncode(_stored)) as Map).cast<String, dynamic>();
   String get id => _stored['id'] as String;

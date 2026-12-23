@@ -115,3 +115,7 @@ Toplam **17 küme, 58 alt prompt, 93 AC**. Bunların 12 kümesi / 46 promptu / 7
 [EV-37](37-hesap-bildirim-ui.md) v1.0 koddan önce 3 prompt/5 AC; [DEV-039](../DEV-039-hesap-bildirim-ui.md). Güncel **38 küme/138 prompt/226 AC**; backend/şema sayısı değişmedi.
 
 DEV-040: [EV-38 v1.1](38-karsilikli-yonetici-devri.md), altı prompt/on iki AC koddan önce; karşılıklı atomik devir, eski davet dönemi ve gerçek E14. Güncel **39 küme/144 prompt/238 AC; 11/14**. [Gerçek kanıt](../../dogrulama/DEV-040.md); manuel kabul bekliyor.
+
+DEV-041: [EV-39 v1.2](39-finans-v2.md), koddan önce 7 prompt/18 AC. Canonical finans/göç/şablon ve gerçek sınır testleri; güncel **40 küme/151 prompt/256 AC**, 14/14. [Gerçek sonuç](../../dogrulama/DEV-041.md), kullanıcı kabulü bekler.
+
+DEV-042: [EV-40](40-finans-bildirim-ui.md), koddan önce 4 prompt/5 AC; güncel 41 küme/155 prompt/261 AC. [Kanıt](../../dogrulama/DEV-042.md).

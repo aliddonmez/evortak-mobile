@@ -7,6 +7,7 @@ import '../application/finance_view_model.dart';
 import '../domain/expense_split.dart';
 import 'expense_editor.dart';
 import 'expense_detail_page.dart';
+import 'finance_lifecycle_panel.dart';
 
 class FinancePanel extends StatelessWidget {
   const FinancePanel({super.key, required this.model, required this.home});
@@ -38,6 +39,22 @@ class FinancePanel extends StatelessWidget {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'Masrafların',
+                  style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
+                ),
+              ),
+              IconButton(
+                tooltip: 'Masrafları yenile',
+                onPressed: model.loading ? null : model.refresh,
+                icon: const Icon(CupertinoIcons.refresh),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
           CupertinoButton.filled(
             onPressed: model.busy
                 ? null
@@ -56,22 +73,30 @@ class FinancePanel extends StatelessWidget {
               style: const TextStyle(color: CupertinoColors.systemRed),
             ),
           if (model.loading) const LinearProgressIndicator(),
-          CupertinoButton(
-            onPressed: model.loading ? null : model.refresh,
-            child: const Text('Masrafları yenile'),
-          ),
           if (model.loaded) ...[
-            GroupedSection(
-              title: 'Kalan kişi payların',
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Text(
-                    'Borcun: ${_money(debt)}\nAlacağın: ${_money(credit)}\nBekleyen ödeme onaylanmadan bakiye azalmaz.',
-                    style: const TextStyle(height: 1.6),
+            Container(
+              padding: const EdgeInsets.all(20),
+              margin: const EdgeInsets.only(bottom: 20),
+              decoration: BoxDecoration(
+                color: SwiftPalette(context).card,
+                borderRadius: BorderRadius.circular(20),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _balance(context, 'Borcun', _money(debt)),
+                  const Divider(height: 28),
+                  _balance(context, 'Alacağın', _money(credit)),
+                  const SizedBox(height: 12),
+                  Text(
+                    'Bekleyen ödemeler onaylanınca bakiyene yansır.',
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: SwiftPalette(context).secondary,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const Text(
               'Giderler ve faturalar',
@@ -87,7 +112,7 @@ class FinancePanel extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
                 child: CupertinoButton(
-                  padding: const EdgeInsets.all(18),
+                  padding: const EdgeInsets.all(16),
                   color: SwiftPalette(context).card,
                   onPressed: () => Navigator.push<void>(
                     context,
@@ -106,14 +131,15 @@ class FinancePanel extends StatelessWidget {
                           style: TextStyle(
                             color: SwiftPalette(context).accent,
                             fontWeight: FontWeight.w600,
+                            fontSize: 17,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Text(
                           r.cancelled
-                              ? 'İptal edildi — geçmiş korunuyor'
+                              ? 'İptal edildi'
                               : r.draft
-                              ? 'Yeni dönem tutarı bekleniyor'
+                              ? 'Tutar bekleniyor'
                               : '${TryMoney.fromMinor(r.total).label} · ${r.paid ? 'Kuruma ödendi' : 'Henüz ödenmedi'}',
                           style: TextStyle(
                             color: SwiftPalette(context).secondary,
@@ -133,6 +159,7 @@ class FinancePanel extends StatelessWidget {
               ),
           ] else if (!model.loading)
             const Text('Masraflar henüz yüklenemedi; yeniden dene.'),
+          FinanceLifecyclePanel(model: model, home: home),
           const SizedBox(height: 16),
           const Text(
             'Ödeme kayıtları ev halkının beyanıdır. Uygulama para transferi yapmaz. Fiş yükleme şimdilik kapalı.',
@@ -140,5 +167,19 @@ class FinancePanel extends StatelessWidget {
         ],
       );
     },
+  );
+  Widget _balance(BuildContext context, String label, String amount) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      Text(
+        label,
+        style: TextStyle(fontSize: 14, color: SwiftPalette(context).secondary),
+      ),
+      const SizedBox(height: 4),
+      Text(
+        amount,
+        style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w600),
+      ),
+    ],
   );
 }

@@ -1,6 +1,7 @@
 import 'expense_split.dart';
 import 'finance_record.dart';
 import 'payment_ledger.dart';
+import 'finance_lifecycle.dart';
 
 // P-EV-31.2/3: authorized state transition proposal; production rules independently enforce it.
 class FinanceEngine {
@@ -112,6 +113,7 @@ class FinanceEngine {
     required FinanceCommand command,
     required FinanceRecord? previous,
     FinanceRecord? parent,
+    BillTemplate? template,
     required String actor,
     required Set<String> members,
     required Map<String, String> names,
@@ -143,17 +145,20 @@ class FinanceEngine {
     if (c.kind == 'prepare') {
       _require(
         parent != null &&
-            parent.monthly &&
-            !parent.draft &&
-            !parent.cancelled &&
+            (template != null
+                ? template.active
+                : (parent.monthly && !parent.draft && !parent.cancelled)) &&
             parent.creator == actor,
         'Bu faturanın sonraki dönemini hazırlayamazsın.',
       );
       final old = parent!.data;
-      final date = DateTime.utc(old['year'], old['month'] + 1, 1);
+      final date =
+          template?.nextMonth ?? DateTime.utc(old['year'], old['month'] + 1, 1);
+      final anchor = template?.anchor ?? old['anchor'] as int;
+      final payer = template?.payer ?? parent.payer;
       final y = date.year,
           m = date.month,
-          day = (old['anchor'] as int).clamp(1, DateTime.utc(y, m + 1, 0).day);
+          day = anchor.clamp(1, DateTime.utc(y, m + 1, 0).day);
       _require(
         y <= 2100 && c.expenseId == '${old['series']}_${y}_$m',
         'Dönem kimliği geçersiz.',
@@ -164,15 +169,15 @@ class FinanceEngine {
         'Fatura değişti. Yenileyip tekrar dene.',
       );
       _require(
-        members.contains(parent.payer),
+        members.contains(payer),
         'Ödeyen artık evde değil; önce faturayı güncelle.',
       );
       d = {
         'id': c.expenseId,
-        'title': parent.title,
-        'category': old['category'],
+        'title': template?.title ?? parent.title,
+        'category': template?.data['category'] ?? old['category'],
         'creator': actor,
-        'payer': parent.payer,
+        'payer': payer,
         'participants': <String>[],
         'shares': <String, int>{},
         'cumulative': <int>[],
@@ -185,12 +190,12 @@ class FinanceEngine {
         'month': m,
         'day': day,
         'monthly': true,
-        'anchor': old['anchor'],
+        'anchor': anchor,
         'series': old['series'],
         'base': parent.id,
         'names': {
           actor: names[actor] ?? 'Ev üyesi',
-          parent.payer: names[parent.payer] ?? 'Ev üyesi',
+          payer: names[payer] ?? 'Ev üyesi',
         },
         'payments': <String, dynamic>{},
         'history': <dynamic>[],

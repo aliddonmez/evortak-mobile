@@ -68,3 +68,5 @@ HTML'nin görev ayrıntısı/tamamlama, bildirim/tercih, karşılıklı yönetic
 DEV-036: HTML görev ayrıntısı/tamamlama akışı, yeni [detay/geçmiş modülüne](modules/gorev-ayrintisi-gecmis.md) yardımcı referans oldu. Demo state aktarılmadı; gerçek server actor/time/revision ve kalıcı history ayrı uygulandı. Görsel/ürün referansı test kanıtı yerine geçmedi.
 
 DEV-038: HTML Bildirimler sayfasının “yalnız seni ilgilendiren hareketler”, ödeme/üstlenme ve tercihler akışı kullanıldı. Demo events/preferences nesneleri kopyalanmadı; gerçek private backend/revision/atomik kaynak ve ayrı yerel OS/alarm sözleşmesi [modülde](modules/bildirim-merkezi.md). Orijinal HTML/Swift değişmedi.
+
+DEV-041: mevcut HTML finans/aylık dönem/ödeme onayı ve karşılıklı geri alma akışı yardımcı alındı. Demo state kopyası değil, gerçek canonical yaşam döngüsü ve V1→V2 yetkili geçiş uygulandı. [Sözleşme](modules/finans-v2.md); öğretmen şartları ve mevcut para kararları esastır, orijinal HTML/Swift değiştirilmedi.

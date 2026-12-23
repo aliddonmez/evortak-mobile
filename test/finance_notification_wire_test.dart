@@ -10,6 +10,9 @@ import 'task_wire_backend_test.dart' as wire;
 import 'task_history_repository_test.dart' as doubles;
 
 class FinanceContext extends wire.WireContext {
+  @override
+  DocumentReference<Map<String, dynamic>> home(String id) =>
+      FinanceDocument('households/$id', this);
   String actor = 'ali';
   @override
   String get userId => actor;
@@ -33,6 +36,9 @@ class FinanceContext extends wire.WireContext {
 }
 
 class FinanceDatabase extends wire.WireDatabase {
+  @override
+  Query<Map<String, dynamic>> collectionGroup(String id) =>
+      FinanceCollection(id, c, group: true);
   FinanceDatabase(this.c) : super(c);
   final FinanceContext c;
   @override
@@ -46,6 +52,109 @@ class FinanceDatabase extends wire.WireDatabase {
     if (tx.writer.writes.isNotEmpty) await tx.writer.commit();
     return result;
   }
+}
+
+// P-EV-39.6: thin SDK read/query boundary; actual writer remains unmodified.
+class FinanceDocument extends doubles.TestDocument {
+  FinanceDocument(String path, this.c) : super(path, c);
+  final FinanceContext c;
+  @override
+  CollectionReference<Map<String, dynamic>> collection(String p) =>
+      FinanceCollection('$path/$p', c);
+  @override
+  Future<DocumentSnapshot<Map<String, dynamic>>> get([
+    GetOptions? options,
+  ]) async {
+    final r = await wire.bridge({'op': 'get', 'path': path, 'actor': c.actor});
+    return WireDoc(
+      this,
+      r['exists'] == true ? decodeDocument(r['document']) : null,
+    );
+  }
+}
+
+Map<String, dynamic> decodeDocument(dynamic d) => {
+  for (final e in (d['fields'] as Map).entries)
+    e.key as String: wire.decodeValue(e.value),
+};
+
+class FinanceCollection extends doubles.TestCollection {
+  FinanceCollection(
+    String path,
+    this.c, {
+    this.group = false,
+    this.filters = const [],
+  }) : super(path, c);
+  final FinanceContext c;
+  final bool group;
+  final List<Map<String, dynamic>> filters;
+  @override
+  DocumentReference<Map<String, dynamic>> doc([String? id]) =>
+      FinanceDocument('$path/$id', c);
+  @override
+  Query<Map<String, dynamic>> where(
+    Object field, {
+    Object? isEqualTo,
+    Object? isNotEqualTo,
+    Object? isLessThan,
+    Object? isLessThanOrEqualTo,
+    Object? isGreaterThan,
+    Object? isGreaterThanOrEqualTo,
+    Object? arrayContains,
+    Iterable<Object?>? arrayContainsAny,
+    Iterable<Object?>? whereIn,
+    Iterable<Object?>? whereNotIn,
+    bool? isNull,
+  }) => FinanceCollection(
+    path,
+    c,
+    group: group,
+    filters: [
+      ...filters,
+      {'field': field, 'value': wire.encodeValue(isEqualTo)},
+    ],
+  );
+  @override
+  Future<QuerySnapshot<Map<String, dynamic>>> get([GetOptions? options]) async {
+    final r = await wire.bridge({
+      'op': 'query',
+      'path': path,
+      'actor': c.actor,
+      'group': group,
+      'filters': filters,
+    });
+    return FinanceSnapshot([
+      for (final doc in r['documents'] ?? [])
+        FinanceQueryDocument(
+          FinanceDocument((doc['name'] as String).split('/documents/').last, c),
+          decodeDocument(doc),
+        ),
+    ]);
+  }
+}
+
+class FinanceSnapshot implements QuerySnapshot<Map<String, dynamic>> {
+  FinanceSnapshot(this.docs);
+  @override
+  final List<QueryDocumentSnapshot<Map<String, dynamic>>> docs;
+  @override
+  SnapshotMetadata get metadata => doubles.TestMetadata();
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
+}
+
+class FinanceQueryDocument
+    implements QueryDocumentSnapshot<Map<String, dynamic>> {
+  FinanceQueryDocument(this.reference, this.value);
+  @override
+  final DocumentReference<Map<String, dynamic>> reference;
+  final Map<String, dynamic> value;
+  @override
+  String get id => reference.path.split('/').last;
+  @override
+  Map<String, dynamic> data() => value;
+  @override
+  dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
 }
 
 class WireDoc<T> implements DocumentSnapshot<T> {
@@ -131,6 +240,16 @@ void main() {
       Map<String, dynamic> payload,
     ) async {
       c.actor = actor;
+      if (['acceptReversal', 'rejectReversal'].contains(kind)) {
+        payload = {
+          ...payload,
+          'correctionID': previous!.history.lastWhere(
+            (e) =>
+                e['kind'] == 'requestReversal' &&
+                e['paymentId'] == payload['paymentId'],
+          )['op'],
+        };
+      }
       last = FinanceCommand(
         expenseId: 'expense',
         operationId: 'op${++op}',

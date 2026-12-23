@@ -40,3 +40,6 @@ Backend immutable alan/tek ödeme değişimi/aktör/revision/pay toplamı/guard 
 Sorgu evdeki expenses koleksiyonunu dinler; özel composite index yoktur. Bütün üyeler ev finansını okuyabilir, ayrılan kişi erişemez. Üretim Swift ortamına dokunulmaz; eski kişisel JSON'lar bu koleksiyona taşınmaz. Önceden canlı finans şeması olmadığı için göç yoktur. Geri dönüşte finansı bilmeyen eski istemci yeni kurallarla açık borç varken ayrılma/çıkarma yapamaz; yeni finans dosyaları temizlenerek geri alma yapılmaz.
 
 DEV-035: borç guard retleri Evim'de hemen görünür uyarıyla sunulur. Finans şeması/yetkileri aynı. [Hedefli kanıt ve manuel kabul](../dogrulama/DEV-035.md).
+
+## DEV-041 güncel sürüm
+Yukarıdaki DEV-033 gömülü ledger sözleşmesi V1 tarihsel kaydıdır. V2 gerçek canonical ödeme/düzeltme ve bağımsız şablon sözleşmesi [Finans V2](finans-v2.md); V1 kayıtlar silinmeden kontrollü geçer. Mevcut para/rol/kuruş/borç koşulları değişmedi. [Kanıt](../dogrulama/DEV-041.md) ve [yeni tek manuel paket](../dogrulama/FINANS-V2-MANUEL-TESTLER.md). Eski masraf kabulü korunur; koşullu iki cihaz ve gerçek OS bekleyenleri tamamlandı sayılmaz.

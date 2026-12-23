@@ -82,3 +82,7 @@ Yeni görev önce ilgili küme ve gereksinimlerle hazırlanır, sonra kullanıla
 [DEV-039](DEV-039-hesap-bildirim-ui.md), [EV-37](kumeler/37-hesap-bildirim-ui.md): kullanıcının üç UI iyileştirmesi; 3 prompt/5 AC. Güncel **38/138/226**; 10/13 değişmedi. [Gerçek hedefli sonuç](../dogrulama/DEV-039.md).
 
 DEV-040: [EV-38 v1.1](kumeler/38-karsilikli-yonetici-devri.md), altı prompt/on iki AC koddan önce; karşılıklı atomik devir, eski davet dönemi ve gerçek E14. Güncel **39 küme/144 prompt/238 AC; 11/14**. [Gerçek kanıt](../dogrulama/DEV-040.md); manuel kabul bekliyor.
+
+DEV-041: [EV-39 v1.2](kumeler/39-finans-v2.md), koddan önce 7 prompt/18 AC. Canonical finans/göç/şablon ve gerçek sınır testleri; güncel **40 küme/151 prompt/256 AC**, 14/14. [Gerçek sonuç](../dogrulama/DEV-041.md), kullanıcı kabulü bekler.
+
+DEV-042: [EV-40](kumeler/40-finans-bildirim-ui.md) koddan önce 4 prompt/5 AC; güncel 41/155/261. [Hedefli UI sonucu](../dogrulama/DEV-042.md).

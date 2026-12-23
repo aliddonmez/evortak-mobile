@@ -14,6 +14,15 @@ if q['op']=='seed':
 elif q['op']=='get':
     status,doc=h.api('GET','/'+q['path'],uid=q.get('actor','mert'));assert status in [200,404],(status,doc)
     result={'exists':status==200,'document':doc}
+elif q['op']=='query':
+    if q.get('group'):
+        query={'from':[{'collectionId':q['path'],'allDescendants':True}]}
+        filters=[{'fieldFilter':{'field':{'fieldPath':f['field']},'op':'EQUAL','value':f['value']}} for f in q.get('filters',[])]
+        if filters:query['where']=filters[0] if len(filters)==1 else {'compositeFilter':{'op':'AND','filters':filters}}
+        status,rows=h.api('POST',':runQuery',{'structuredQuery':query},uid=q['actor']);assert status==200,(status,rows)
+        result={'documents':[r['document'] for r in rows if 'document' in r]}
+    else:
+        status,result=h.api('GET','/'+q['path'],uid=q['actor']);assert status==200,(status,result)
 elif q['op']=='expand':
     ids=['ali','saner','mert']+['extra'+str(i) for i in range(9)]
     status,result=h.api('POST',':commit',{'writes':[h.update('households/wire-home',{'memberIDs':ids},mask=['memberIDs'])]},admin=True);assert status==200

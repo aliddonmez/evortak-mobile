@@ -2,7 +2,7 @@
 
 22 Aralık 2026 · v1.0 / DEV-034 · Kullanıcı bu sırayla devam edilmesini istedi. [DR-01…08](02-gereksinimler.md), [öğretmenin PDD yöntemi](PDD-ORNEK-INCELEMESI.md), [HTML kaynak değerlendirmesi](PROTOTIP-REFERANSI.md) esas alınır. Swift salt okunur görsel/davranış referansıdır.
 
-**Gerçek durum: 11 anlamlı online yapı / 14 çalışan görünüm türü. Hedef: en az 15 / 15.** D11/E14 DEV-040 ile uygulandı; 4 yapı ve 1 ekran henüz uygulanmadı. [Devir kanıtı](dogrulama/DEV-040.md) ve [tek manuel paket](dogrulama/YONETICI-DEVRI-MANUEL-TESTLER.md); manuel 1–8 kullanıcı bildirimiyle geçti, iki cihaz yarışı bekliyor. Sonraki modül başlatılmadı. Eski kaybolma bulgusu ayrı açık. Finans şema geçişi kendi güvenli migration kapısından önce başlamaz.
+**Gerçek durum: 14 anlamlı online yapı / 14 çalışan görünüm türü. Hedef: en az 15 / 15.** Faz 4–5 kullanıcı isteğiyle tek Finans V2 modülü olarak uygulandı. [Kanıt](dogrulama/DEV-041.md) ve [tek manuel paket](dogrulama/FINANS-V2-MANUEL-TESTLER.md); kullanıcı sonucu beklenir. D12/E15 ev arşivi henüz uygulanmadı; sonraki modül başlatılmaz. DEV-040 manuel 1–8 geçti, iki cihaz yarışı ayrı bekler. Önceki kaybolma bulgusu ayrı açık; fiş/Blaze ertelemesi korunur.
 
 ## Sayım kuralı ve ürün sınırı
 
@@ -12,7 +12,7 @@ Prototipteki 24 gezinme başlığı bu sayıları kendiliğinden sağlamaz. Kull
 
 ## Hedef veri envanteri — 15 tekil iş yapısı
 
-Yollar tasarım hedefidir; D08…D11 uygulandı; D12…D15 henüz açılmış koleksiyon değildir. Gelecek alanların tam tür/null/sınır/indeks ve geçiş kuralları ilgili modül kodundan önce ayrıntılı PDD'de kesinleştirilir.
+Yollar tasarım hedefidir; D08…D11 ve D13…D15 uygulandı; D12 henüz uygulanmadı. Gelecek alanların tam tür/null/sınır/indeks ve geçiş kuralları ilgili modül kodundan önce ayrıntılı PDD'de kesinleştirilir.
 
 | ID | Yapı / gerçek veya hedef yol | İş gerekçesi / durum |
 |---|---|---|
@@ -28,11 +28,11 @@ Yollar tasarım hedefidir; D08…D11 uygulandı; D12…D15 henüz açılmış ko
 | D10 | Uygulama içi bildirim — `users/{uid}/notifications/{id}` | Belirli alıcıya yöneltilen, okunabilen/gizlenebilen olay; borç/onay veya transfer kaydının kendisi değildir; mevcut — DEV-038 |
 | D11 | Yönetici devir talebi — `households/{home}/adminTransfers/{id}` | Eski yönetici teklif eder; hedef kabul/ret verir; rol kabulde atomik değişir; mevcut — DEV-040 |
 | D12 | Ev arşivi — `householdArchives/{home}` | Kapanmış evin keşfi, kapanış nedeni/zamanı ve ayrı salt-okunur erişim hakkı; aktif üyelikten farklı yaşam döngüsü; plan |
-| D13 | Ödeme bildirimi — `households/{home}/payments/{id}` | Borçlu–alacaklı tutarı ve bekleyen/onay/ret/geri çekme; ev genelinde taraf/durum/geçmiş sorgusu; plan |
-| D14 | Ödeme düzeltme talebi — `households/{home}/paymentCorrections/{id}` | Bir onaylı ödemeye birden çok tarihsel karşılıklı düzeltme isteği/kararı; tek ödeme status alanıyla karıştırılmaz; plan |
-| D15 | Aylık fatura şablonu — `households/{home}/billTemplates/{id}` | Seri, asıl vade günü, ödeyen ve etkinlik; ayın gerçek tutarı/borcu giderde, şablonda otomatik tahakkuk yok; plan |
+| D13 | Ödeme bildirimi — `households/{home}/expenses/{expense}/financePayments/{id}` | Borçlu–alacaklı tutarı ve bekleyen/onay/ret/geri çekme; ev genelinde taraf/durum/geçmiş sorgusu; mevcut — DEV-041 |
+| D14 | Ödeme düzeltme talebi — `households/{home}/expenses/{expense}/paymentCorrections/{id}` | Bir onaylı ödemeye birden çok tarihsel karşılıklı düzeltme isteği/kararı; tek ödeme status alanıyla karıştırılmaz; mevcut — DEV-041 |
+| D15 | Aylık fatura şablonu — `households/{home}/billTemplates/{id}` | Seri, asıl vade günü, ödeyen ve etkinlik; ayın gerçek tutarı/borcu giderde, şablonda otomatik tahakkuk yok; mevcut — DEV-041 |
 
-D13/D14 bugün gider içinde gömülü ödeme durumları olarak çalışıyor; **bugünkü envantere eklenmez**. Yeni bağımsız sorgu ve yaşam döngüsü uygulanırken canonical belgeler ayrılaşacak, gider yalnız doğrulanmış mali toplamları/bağlantıları tutacak. Gömülü veriyi başka koleksiyona aynalayıp iki yapı varmış gibi saymak kabul edilmez. D15 de mevcut `monthly` alanının kopyası değil; dönem giderinden ayrı düzenlenebilen/durdurulabilen seri planıdır.
+DEV-041 ile D13/D14 gerçek canonical yaşam döngülerine ayrıldı. V1 giderlerde eski gömülü ledger geçişe kadar tek kaynaktır; V2 giderde payments boş, yalnız doğrulanmış toplamlar ve paymentIDs bağlantıları vardır. Immutable V1 arşivi ikinci değiştirilebilir para kaynağı değildir. D15 dönem giderinden bağımsız düzenlenip durdurulur; yeni ay boş tutarlıdır. İç içe D13/D14 yolu eski kimlikleri çakışmasız aynen korur; ev/taraf/durum sorguları collection-group + homeID ile gerçek kaynağı kullanır. [Tek geçiş sözleşmesi](modules/finans-v2.md).
 
 ## Yeni veri yapılarının işlem, yetki ve kabul sözleşmesi
 
@@ -43,9 +43,9 @@ D13/D14 bugün gider içinde gömülü ödeme durumları olarak çalışıyor; *
 | D10 | id, recipientUID, homeID, eventID/type, actorUID, nesne referansı, kısa güvenli metin, createdAt/readAt/hiddenAt | Olay yetkili kaynak geçişine bağlı ve deterministik kimlikle tek üretilir; gönderen rastgele alıcı/metin ekleyemez. Yalnız alıcı okur/okundu veya gizli yapar; konuya gitmede güncel üyelik tekrar kontrol edilir. Ret/geri çekme/iptalde eski mesaj geçerli mali durum gibi gösterilmez. Üye kaybı, alıcı/ilgili kişi, tekrar ve offline testsiz yayın yok. |
 | D11 | id, homeID, fromUID, toUID, targetMembershipKey, status, createdAt/decidedAt/decidedBy, revision | Yalnız güncel yönetici, kendisi dışındaki aktif üyeye teklif eder/iptal eder. Yalnız hedef kabul/reddeder. Kabul talep+home.ownerID'yi birlikte günceller; eski yönetici üye kalır. Paralel teklifler/iptal/kapanma/ayrılan hedef/stale karar/dış ev test edilir. Devretmek borcu veya üyeliği kendiliğinden silmez. |
 | D12 | archiveID/homeID, ev adı snapshot, archivedBy/At, authorizedReaderUID, kaynak şema/revision ve geçmiş referansları | UR-11'in son üye akışı: açık finans yokken açık onayla arşivle; ev kapanışı+aktif üyelik bitişi+arşiv hakkı birlikte. İlk kapsam yalnız son kapatan üyeye read-only; normal ayrılmış eski üyelere genel erişim açılmaz. Kaynak geçmiş fiziksel taşınıp silinmez. Eski kapatılmış evlere otomatik yeni erişim verilmez. İptal/borç/başka UID/arşive yazı/oturum değişimi testi. |
-| D13 | id, expenseID, debtorUID, creditorUID, amountMinor, status/revision, createdAt/decidedAt, operationID | Mevcut karşılıklı onay ve kısmi tutar/rezerv kuralı aynen korunur; gider toplamı/guard ve canonical ödeme atomik. Taraf/durum sorguları ve ekran geçmişi gerçek kaynağı kullanır. V1 veri geçişi, iki cihaz rezerv/onay/withdraw yarışı, double-tap, kötü istemci ve borç kapısı testi. |
-| D14 | id, paymentID/expenseID, requesterUID, counterpartyUID, status/revision, createdAt/decidedAt, operationID | Yalnız onaylı ödemenin tarafı ister, yalnız karşı taraf karar verir; tek açık talep, eski karar yeni talebe uygulanamaz. Kabul payment+expense+guard'a atomik yansır; audit kalır. Ret/yeni istek/self-accept/fazla düzeltme/göç ve tüm borç kapıları test edilir. |
-| D15 | id/seriesID, creatorUID, payerUID, kategori/başlık varsayılanı, anchorDay, active, revision, son dönem bağlantısı | Yalnız oluşturucu güncel şablonu düzenler/durdurur; eski gider/borç değişmez. Yeni ay açık kullanıcı eylemi ve deterministik seri/yıl/ay gideri; tutar boş, ödenmemiş, otomatik borç yok. Eski seri kimliği korunur. Ay sonu/artık yıl/aynı dönem yarışı/durdurma/ayrılan ödeyen ve mevcut fatura alarmı testi. |
+| D13 | homeID, expenseID, payment (eski 8 alan ve aynı payment.id), correctionID, sourceRevision | Canonical alt belge gerçek ödeme lifecycle kaynağıdır; ev/taraf/durum collection-group sorgusu. Tarihsel olaylar giderin korunmuş history'sinde, yeni bağımsız sunucu tarihi uydurulmaz. Gider aggregate/guard ile atomik; gerçek göç/yarış/yetki testli — DEV-041. |
+| D14 | id/homeID/expenseID/paymentID, requester/counterparty, status/revision, createdAt/decidedAt, decisionOp, sourceRevision, legacy | Her istek ayrı korunur; yalnız karşı taraf karar verir, canonical correctionID stale kararı engeller. Eski istemci olay zamanı açık etiketli; para/guard/correction atomik — DEV-041. |
+| D15 | id, creator, payer, title, category, anchor, active, revision, lastOp, lastYear/lastMonth, sourceID | Creator düzenler/durdurur; geçmiş gider/borç değişmez. Açık eylemle deterministic boş taslak; anchor/ay sonu/ayrılan payer/tekrar testli — DEV-041. |
 
 Finans geçmişi/audit için CRUD'un silme kolu fiziksel silme olmak zorunda değildir; iş kuralına göre ret/geri çekme/karşılıklı düzeltme/durdurma kullanılır ve neden belgelenir. Bildirimler transfer/finans yetkisini vermez. Her tablo için indeksler yalnız kullanılan sorguya göre hazırlanır; sorgu yetki testi yapılmadan açılmaz.
 
@@ -116,3 +116,9 @@ DEV-039: Kullanıcı bildirim testlerini geçti bildirdi. Ad yanında küçük d
 DEV-040 güncel: Faz 3 ekran/backend/yayın/test/veri koruma tamamlandı; kullanıcı manuel sonucu beklenir. [Kanıt](dogrulama/DEV-040.md); 11/14. Sonraki Faz 4 başlatılmadı. Önceki tarihli “başlamaz/bekliyor” satırları tarihsel aşama kayıtlarıdır; bu üst güncel durum esas alınır.
 
 DEV-040 kullanıcı kabul güncellemesi: Kullanıcı bildirimi: manuel paketin 1–8 adımları geçti; iki cihazda eşzamanlı kabul/iptal testi bekliyor. Bu bildirim asistanın yeni cihaz testi değildir. Otomatik yarış testlerinin sonucu değişmedi. Sonraki modül başlatılmadı. Sıradaki plan Faz 4 bağımsız fatura şablonlarıdır; bu tur başlanmadı.
+
+DEV-041 güncel: Faz 4–5 tek kullanıcı göreviyle tamamlandı; gerçek 14/14 ve manuel kabul beklenir. Teknik financeLegacy/financeMigrations kayıtları D12 sosyal ev arşivi diye sayılmaz. Sonraki D12/E15 başlamadı. Tarihli eski sayılar/durumlar kendi aşama kayıtlarıdır. [Gerçek sonuç](dogrulama/DEV-041.md).
+
+DEV-042: finans kullanıcı kabulü geçti; iki cihaz/gerçek OS bekler. Kullanıcı isteğiyle yalnız finans/bildirim UI sadeleştirildi; [kanıt](dogrulama/DEV-042.md). 14/14 aynı; görsel geri bildirim bekler, sonraki modül yok.
+
+DEV-042 kullanıcı sonucu: sade UI kabul edildi, son finans/UI GitHub ara sürümü açıkça yetkilendirildi. İki cihaz ve gerçek OS bildirimi bekler; sonraki modül başlamadı.

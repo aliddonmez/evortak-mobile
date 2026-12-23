@@ -48,3 +48,6 @@ Kullanıcı mevcut ilerlemenin `aliddonmez/evortak-mobile` deposuna gönderilmes
 Güncel durum: **11 online yapı/14 ekran**, 39 küme/144 prompt/238 AC. DEV-040 manuel 1–8 kullanıcı kabulü geçti; iki cihaz yarışı bekliyor. Finansın sonraki bağımsız şablon/ödeme/düzeltme şeması henüz başlamadı. Önceki tarihli envanterler o aşamanın kaydıdır; final 15+15 veya öğretmen kabulü iddia edilmez. [Güncel belge dizini](docs/README.md), [kurulum](docs/CALISTIRMA.md), [şart denetimi](docs/SARTLARA-UYGUNLUK.md) esas alınır.
 
 Temiz checkout'ta yerel Firebase seçenekleri yeniden hazırlanmalıdır; özel bağlantı dosyaları Git'te olmadığı için bunlar hazırlanmadan `main.dart` derlenmez. Android dosyaları platform iskeletidir; Android Firebase/cihaz kabulü yapılmış sayılmaz.
+
+## DEV-041 güncel ara aşama
+Finans V2 tamamlandı; 14 yapı/14 ekran, 40 küme/151 prompt/256 AC. [Göç/para sözleşmesi](docs/modules/finans-v2.md), [gerçek kanıt](docs/dogrulama/DEV-041.md), [tek manuel](docs/dogrulama/FINANS-V2-MANUEL-TESTLER.md). Manuel ve modül sonu GitHub push onayı bekler; önceki ara commit 645e6be yeni finansı içermez. Fiș/sonraki arşiv/final şartlar açık. Özel yapılandırma/veri/anahtarlar paylaşım dışında kalır.

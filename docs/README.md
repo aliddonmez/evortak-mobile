@@ -1,6 +1,6 @@
 # EvOrtak — Flutter PDD belge rehberi
 
-**Güncel durum — DEV-040:** [Karşılıklı yönetici devri](modules/yonetici-devri.md) ekran/backend/test/belgeleri tamamlandı; [gerçek kanıt](dogrulama/DEV-040.md). **11 yapı/14 ekran**, hedef 15/15. [Manuel test paketi](dogrulama/YONETICI-DEVRI-MANUEL-TESTLER.md) kullanıcı bildirimiyle geçti; iki cihaz yarışı bekliyor. Sonraki modül başlatılmadı. Önceki görev kaybolması nedeni ayrı açık. [Kalan plan](KALAN-PLAN.md).
+**Güncel durum — DEV-042:** Finans manuel kabulü kullanıcı bildirimiyle geçti; iki cihaz/gerçek OS bekler. Masraflar ve ödeme filtreleri sadeleştirildi, bildirimler tercihlerden önceye alındı. [Hedefli UI kanıtı](dogrulama/DEV-042.md); kullanıcı görsel kabulü geçti. Gerçek **14 yapı/14 ekran**, hedef 15/15. Sonraki modül başlamadı.
 
 20 Aralık 2026 · Güncel teslim belgeleri `docs/` altında. [Başlangıçtan geliştirme rehberi](GERIYE-DONUK-TAMAMLAMA.md) ilk okuma noktasıdır; Swift görsel/davranış referansı ve ayrı kaynak eki olarak korunur.
 
@@ -13,7 +13,7 @@
 | 5 | [Ekranlar](05-ekranlar-ve-akislar.md) | Alan, eylem, navigasyon, hata ve iptal |
 | 6 | [Erişim](06-yetkilendirme.md) | Auth ve ev/davet backend kuralları |
 | 7 | [PDD kuralları](07-pdd-calisma-kurallari.md) | Küçük prompt, sürüm ve gerçek kanıt |
-| 8 | [Prompt kümeleri](prompts/kumeler/README.md) | 39 küme / 144 prompt / 238 AC |
+| 8 | [Prompt kümeleri](prompts/kumeler/README.md) | 41 küme / 155 prompt / 261 AC |
 | 9 | [Kod/test eşleştirmesi](PDD-ESLESTIRME.md) | Eski kapsam + EV-15 kaynak ve test bağlantıları |
 | 10 | [Kabul matrisi](KABUL-MATRISI.md) | Ürün koşulları ve kabul sınırları |
 | 11 | [İlk şart denetimi](SARTLARA-UYGUNLUK.md) | Öğretmen örneği ve proje kuralları |

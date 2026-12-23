@@ -1,6 +1,6 @@
 # EvOrtak — Flutter veri modeli ve kalıcılık sözleşmesi
 
-**Güncel ek — DEV-040:** [Yönetici devri](modules/yonetici-devri.md) ve [gerçek kanıt](dogrulama/DEV-040.md) belgenin sonunda. Gerçek 11 yapı/14 ekran; 12 UR/56 K/8 DR. Tarihli eski kayıtlar kendi aşamasına aittir.
+**Güncel ek — DEV-041:** [Finans V2](modules/finans-v2.md), [gerçek kanıt](dogrulama/DEV-041.md). Gerçek 14 yapı/14 ekran; 12 UR/56 K/8 DR. Tarihli eski kayıtlar kendi aşamasına aittir.
 
 Sürüm: 0.4 · 20 Aralık 2026 · Flutter'a aktarılmış mevcut veri yapılarının tam sözleşmesi. İlk modeller, JSON kalıcılığı ve sonradan eklenen hesap izdüşümü birlikte açıklanır. Flutter alanları önce, planlanan online tasarım ve Swift kaynak eki sonra gelir.
 
@@ -201,3 +201,6 @@ Sekizinci anlamlı online şema `households/{home}/taskCompletions/{event}` uygu
 
 ## DEV-040 — D11 yönetici devir talebi
 [D11 on alan/tür/null/revision/üyelik nesli ve atomik yaşam döngüsünün tek sözleşmesi](modules/yonetici-devri.md). Gerçek yol `households/{home}/adminTransfers/{id}`; create/read/karar update, terminal immutable ve fiziksel delete yasak. `adminTransferId/adminEpoch` ev teknik metadatası, `ownerEpoch` davet dönemi; ayrı yapı sayılmaz. Eski eksik alanlar null/boş varsayılanla okunur, geçmiş uydurulmaz. Son 50 createdAt sorgusu tek alan indeksi; bildirim sourceID'si ayrıca aynı ev server get. Finans/üyelik kayıtlarına göç veya yeniden yazım yok. [Gerçek kanıt](dogrulama/DEV-040.md); **11 yapı/14 ekran**.
+
+## DEV-041 — Canonical D13/D14/D15 ve sürüm
+D13 `households/{home}/expenses/{expense}/financePayments/{paymentID}`, D14 aynı gider altında `paymentCorrections/{requestOpID}`, D15 `households/{home}/billTemplates/{seriesID}` gerçek iş kayıtlarıdır. [Tam alan/tür/null/kimlik/sürüm/sorgu/işlem sözleşmesi](modules/finans-v2.md). Gider V2 eski 31 wire alanına schemaVersion=2 ve paymentIDs ekler (33); payments boş, aggregate guard ile doğrulanmış projeksiyondur. Modelde storageVersion yalnız UI metadatası, fazladan iş yapısı değildir. Source old revision/history/opIds/pay/period IDs arşivde ve canlı kayıtta korunur. Tamamlanmış V2 eski para snapshot'ına dönmez. financeMigrations/financeLegacy teknik kanıt/arşiv, ayrı D12 veya yeni iş yapısı sayılmaz. V1/V2 karma okuma tek borç hesabı; yalnız ilgili işlemde resumable geçiş. **14/14**; [gerçek kanıt](dogrulama/DEV-041.md).

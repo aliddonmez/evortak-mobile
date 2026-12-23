@@ -78,62 +78,6 @@ class NotificationPage extends StatelessWidget {
             child: ListView(
               padding: const EdgeInsets.all(20),
               children: [
-                Text(
-                  'Uygulama içi merkez',
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
-                ),
-                const SizedBox(height: 8),
-                const Text(
-                  'Buradaki olaylar bilgilendirme içindir. Bildirimi açmak ödeme onayı vermez. Uzaktan push gönderilmez.',
-                ),
-                const SizedBox(height: 12),
-                GroupedSection(
-                  title: 'Hesaba bağlı tercihler',
-                  children: [
-                    for (final pair in const [
-                      ('inAppEnabled', 'Uygulama içi kayıtları göster'),
-                      ('taskChanges', 'Görev hareketleri'),
-                      ('payments', 'Ödeme hareketleri'),
-                      ('invitations', 'Ev yönetimi hareketleri'),
-                    ])
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Row(
-                          children: [
-                            Expanded(child: Text(pair.$2)),
-                            Switch.adaptive(
-                              value: model.preferences.value(pair.$1),
-                              onChanged: model.preferencesReady && !model.busy
-                                  ? (value) => model.preference(pair.$1, value)
-                                  : null,
-                            ),
-                          ],
-                        ),
-                      ),
-                    const Padding(
-                      padding: EdgeInsets.all(16),
-                      child: Text(
-                        'Bu tercihler hesabınla saklanır. Kapalı kategorilerin olayları korunur; yeniden açınca görünür. Cihaz alarmını veya iOS iznini değiştirmez.',
-                      ),
-                    ),
-                    if (onLocalSettings != null)
-                      TextButton(
-                        onPressed: onLocalSettings,
-                        child: const Text(
-                          'Bu cihazdaki görev / fatura alarmları',
-                        ),
-                      ),
-                  ],
-                ),
-                if (model.preferencesError != null)
-                  Text(
-                    model.preferencesError!,
-                    style: TextStyle(color: CupertinoColors.systemRed),
-                  ),
                 SwitchListTile.adaptive(
                   contentPadding: EdgeInsets.zero,
                   title: const Text('Gizlenenleri göster'),
@@ -242,6 +186,50 @@ class NotificationPage extends StatelessWidget {
                   TextButton(
                     onPressed: model.loadingMore ? null : model.more,
                     child: const Text('Daha eski bildirimler'),
+                  ),
+                const SizedBox(height: 24),
+                GroupedSection(
+                  title: 'Hesaba bağlı tercihler',
+                  children: [
+                    for (final pair in const [
+                      ('inAppEnabled', 'Uygulama içi kayıtları göster'),
+                      ('taskChanges', 'Görev hareketleri'),
+                      ('payments', 'Ödeme hareketleri'),
+                      ('invitations', 'Ev yönetimi hareketleri'),
+                    ])
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Row(
+                          children: [
+                            Expanded(child: Text(pair.$2)),
+                            Switch.adaptive(
+                              value: model.preferences.value(pair.$1),
+                              onChanged: model.preferencesReady && !model.busy
+                                  ? (value) => model.preference(pair.$1, value)
+                                  : null,
+                            ),
+                          ],
+                        ),
+                      ),
+                    const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Text(
+                        'Bu tercihler hesabınla saklanır. Kapalı kategorilerin olayları korunur; yeniden açınca görünür. Cihaz alarmını veya iOS iznini değiştirmez.',
+                      ),
+                    ),
+                    if (onLocalSettings != null)
+                      TextButton(
+                        onPressed: onLocalSettings,
+                        child: const Text(
+                          'Bu cihazdaki görev / fatura alarmları',
+                        ),
+                      ),
+                  ],
+                ),
+                if (model.preferencesError != null)
+                  Text(
+                    model.preferencesError!,
+                    style: TextStyle(color: CupertinoColors.systemRed),
                   ),
                 const Text(
                   'İlk 50 olay canlı izlenir; eski kayıtlar sayfa sayfa yüklenir. Güncel işlem durumu ilgili kayıtta gösterilir.',

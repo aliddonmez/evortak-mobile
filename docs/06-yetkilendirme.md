@@ -1,6 +1,6 @@
 # EvOrtak — Flutter kimlik doğrulama ve yetkilendirme
 
-**Güncel ek — DEV-040:** [Yönetici devri](modules/yonetici-devri.md) ve [gerçek kanıt](dogrulama/DEV-040.md) belgenin sonunda. Gerçek 11 yapı/14 ekran; 12 UR/56 K/8 DR. Tarihli eski kayıtlar kendi aşamasına aittir.
+**Güncel ek — DEV-041:** [Finans V2](modules/finans-v2.md), [gerçek kanıt](dogrulama/DEV-041.md). Gerçek 14 yapı/14 ekran; 12 UR/56 K/8 DR. Tarihli eski kayıtlar kendi aşamasına aittir.
 
 Sürüm: 0.3 · 18 Aralık 2026 · Mevcut Flutter erişim sınırları ve Auth işlemleri tam belgelenmiştir. Henüz taşınmamış ev/backend izinleri hedef ve Swift eki olarak ayrılır.
 
@@ -174,3 +174,6 @@ Tercih read/write yalnız verified sahibi, revision+1/server time; bildirim read
 
 ## DEV-040 — Devir yetkisi ve davet dönemi
 Yalnız güncel yönetici başka aktif üyeye teklif/iptal; yalnız aynı üyelik neslindeki hedef kabul/ret. Root pointer ve talep iki yönlü rules kanıtlı; kabul owner+epoch+talep atomik, tek pending ve immutable final. Finans guard/üye listesi aynen korunur; borç devirle kapanmaz, eski yönetici üye kalır. Kapalı/başka ev ve ayrılmış veya yeniden katılmış hedef eski talebe karar veremez. Eski dönem davetleri owner geri dönse de preview/kabul vermez; güncel istemci yeni ownerEpoch ile davet üretir. Bildirim kaynak olay/aktör/alıcı kanıtına bağlı, yetki veya ödeme değildir. [Tam sınırlar](modules/yonetici-devri.md) · [600 backend/gerçek adapter kanıtı](dogrulama/DEV-040.md).
+
+## DEV-041 — Göç/para/şablon yetkisi
+Marker+immutable archive ve her cursor adımı rules ile bağlı; source copying'de V1 yazı kilitli, abort V1'i açar, active V1 para yazısını reddeder. Tam cursor kanıtı olmadan active yok; guard değişmeden aktivasyon. V2 ödeme/correction sadece aynı gider event'i ve atomik proof/guard/canonical paketiyle değişir; sahte tutar/alıcı/bağımsız yazı/delete/self-accept/stale karar ret. Her request ayrı ID ve karşı taraf kararı; kesin integer revision. Oluşturucu şablonu düzenler/durdurur, yönetici istisnası yok; eski gider yazılmaz. Güncel verified üyelik ve açık ev her root/group sorgusunda gerekli; filtrelenmemiş global group sorgusu ret. V2 karşı taraf geçişi proof'ta, counter denetimi atomik canonical yazıda ayrılarak 1000 ifade bütçesi korundu; kontrol kaldırılmadı. [Sözleşme](modules/finans-v2.md) · [limit/yetki/yarış testleri](dogrulama/DEV-041.md).

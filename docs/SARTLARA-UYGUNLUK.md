@@ -253,3 +253,10 @@ DEV-039: Kullanıcı kabulünden sonra yalnız hesap/zil UI hiyerarşisi düzelt
 Öğretmen yöntemi → UR-11/K-11-02/DR-02/03/04/07/08 → koddan önce EV-38 (6 prompt/12 AC, v1.1 ayrıntı) → MVVM/Repository/domain + gerçek D11/E14 → [test/yayın/native/veri/belge kanıtı](dogrulama/DEV-040.md). HTML yardımcı devir referansı; mevcut finans/üyelik kararları korunur. **39 küme/144 prompt/238 AC; 12 UR/56 K/8 DR; gerçek 11 yapı/14 ekran**. Bu modül otomatik testli, gerçek hesap manuel kabulü bekler. 15+15, arşiv/finans geçişi/fiş ve final Git/rapor/sunum şartları henüz tamam değil; öğretmen kabulü/not garantisi değildir.
 
 **DEV-040 manuel sonuç güncellemesi:** Kullanıcı bildirimi: manuel paketin 1–8 adımları geçti; iki cihazda eşzamanlı kabul/iptal testi bekliyor. Bu bildirim asistanın yeni cihaz testi değildir. Otomatik yarış testlerinin sonucu değişmedi. Sonraki modül başlatılmadı.
+
+## DEV-041 — Şart/PDD kontrolü
+Öğretmen şartları/Flutter PDD → UR-07/08/10/11/DR → koddan önce EV-39 yedi prompt/on sekiz AC → MVVM/Repository/domain, gerçek canonical D13/D14/D15 → [kaynak-test izi](PDD-ESLESTIRME.md) → [gerçek kanıt](dogrulama/DEV-041.md) ve [tek manuel kabul](dogrulama/FINANS-V2-MANUEL-TESTLER.md). HTML yardımcı, para/taraf/kuruş/ayrılma kararları korundu. **40/151/256; 12 UR/56 K/8 DR; gerçek 14 yapı/14 ekran**. 15+15 henüz değil; ev arşivi/fiş/koşullu iki cihaz/gerçek OS/final Git rapor sunum şartları açık. Bu modülün kontrolü öğretmen kabulü/not garantisi değildir; önceki kaybolma bulgusu ayrıca açık kalır.
+
+GitHub ara sürümü 645e6be kullanıcı onayıyla daha önce gönderildi. DEV-041 yeni değişiklikleri için otomatik commit/push yapılmadı; modül sonu hatırlatma ayrı, nihai Git/rapor/sunum kabulü henüz değil.
+
+DEV-042: Koddan önce EV-40 dört prompt/beş AC; mevcut UR-07/08/10 UI düzeni, para/rol/backend/OS sınırları aynı. [54 hedefli UI testi ve native/veri kanıtı](dogrulama/DEV-042.md). 41/155/261; 14/14, final 15/15 değil. İki cihaz/OS kabulü açık.

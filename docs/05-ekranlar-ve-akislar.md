@@ -1,6 +1,6 @@
 # EvOrtak — Flutter ekranları, UI/UX ve akışlar
 
-**Güncel ek — DEV-040:** [Yönetici devri](modules/yonetici-devri.md) ve [gerçek kanıt](dogrulama/DEV-040.md) belgenin sonunda. Gerçek 11 yapı/14 ekran; 12 UR/56 K/8 DR. Tarihli eski kayıtlar kendi aşamasına aittir.
+**Güncel ek — DEV-041:** [Finans V2](modules/finans-v2.md), [gerçek kanıt](dogrulama/DEV-041.md). Gerçek 14 yapı/14 ekran; 12 UR/56 K/8 DR. Tarihli eski kayıtlar kendi aşamasına aittir.
 
 Sürüm: 0.6 · 20 Aralık 2026 · Mevcut Flutter ekranlarının başlangıçtan itibaren geriye dönük tam sözleşmesi. Swift görsel kaynaktır; aşağıdaki ilk tablo gerçekten Flutter'da bulunan akışları tarif eder.
 
@@ -153,3 +153,8 @@ DEV-039 UI: Hesabım profilinde isim yanında küçük Düzenle ve gereksiz Hesa
 
 ## DEV-040 — E14 yönetici devri
 Evim → Yönetici devri ayrı çalışan ekran; yönetici aktif başka kişiyi seçer/teklif eder/iptal eder, yalnız hedef kabul/reddeder. Her yazı açık onay/Vazgeç; server sonucu gelmeden rol değişmez. Üyeler bekleyen/terminal durumu okur. Bildirim aynı ekranda kendi source talebine odaklanır. Loading/error/empty/cache/late erişim kaybı, yenile ve 320/2x akışı testli. Yönetim dönemi değişince Evim eski davet kartlarını yeniler. [Sözleşme](modules/yonetici-devri.md) · [kanıt/manuel bekleyen](dogrulama/DEV-040.md). **11/14**, rol varyantları/dialoglar ayrıca sayılmaz.
+
+## DEV-041 — Mevcut finans ekranlarının tamamlanması
+Masraflar içinde bağımsız şablon kartları ve ev/taraf/durum filtreli canonical ödeme/düzeltme listeleri; her kayıt doğru masrafa gider. İstek/karşı taraf filtreleri yalnız düzeltmeleri, borçlu/alacaklı filtreleri yalnız ödemeleri sorgular. Masraf ayrıntısı V1'de güvenli hazırlama/ilerleme/ilgili kayıt için durdurma, aylıkta şablon yönetimi, ayrı correction geçmişi sunar. Eski giderden Sonraki ay aynı hedef dönemi tekrar açar; şablon kartı son hazırlanmış ayın sonrasını açık eylemle açar. 320/2x, sheet kaydırma/Vazgeç, server hata/UID/late ve boş durum testli. Yeni bağımsız ekran sayılmadı: **14/14**. [Tek manuel paket](dogrulama/FINANS-V2-MANUEL-TESTLER.md).
+
+DEV-042: Masraflar kompakt kart/borç-alacak özeti ve ikon yenile; chip yığını yerine Kişi ve Durum alanları. Varsayılanlar Herkes ve Tüm durumlar; filtrelerin backend anlamı korunur. Bildirim listesi/sayfalama önce, hesap tercihleri/cihaz alarmları sonra. [Görsel kontrol/kanıt](dogrulama/DEV-042.md).

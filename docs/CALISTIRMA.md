@@ -115,3 +115,14 @@ Ali, Saner ve Mert her biri kendi hesabında Hesabım → Ad soyadı düzenle il
 
 ## DEV-036 geçmiş kontrolleri
 `flutter test --no-pub test/task_history_detail_test.dart test/task_history_repository_test.dart` yeni modülün son 20 kontrolüdür. `firebase emulators:exec --only firestore --project demo-evortak --config firebase.rules.json "python3 tool/check_task_history_regression.py"` yalnız localhost demo verisiyle 44 yeni history + 352 ilgili eski kontrolü çalıştırır; runner senaryolar arasında yalnız demo verisini sıfırlar. Legacy davranış fixture'ları current client wire'a `task_history_fixtures.py` ile yükseltilir, eksik/forged event testleri ham REST kullanır. Üretime fixture yazılmaz. Eski iki alanlı state ve historyTaskId'li yeni state okunur; kişisel JSON değişmez.
+
+## DEV-041 — Finans V2 doğrulamasını yeniden üretme
+Yerel Firebase hazırlığı önceki bölümdeki gibi gereklidir. Flutter/Dart, Python3, Java ve Firebase CLI mevcut olmalı. Proje kökünde önce `dart run tool/generate_finance_fixtures.dart`; büyük sınır için ayrıca `dart run tool/generate_finance_v2_boundary.dart` çalıştırılır. Bunlar yalnız geçici demo fixture üretir.
+
+```sh
+flutter test --no-pub test/finance_v2_test.dart test/finance_module_test.dart test/expense_planner_test.dart test/expenses_tab_test.dart test/task_reminders_test.dart test/household_finance_feedback_test.dart
+firebase emulators:exec --only firestore --project demo-evortak --config firebase.rules.json 'python3 tool/check_finance_v2_regression.py && python3 tool/check_finance_v2_wires.py'
+firebase emulators:exec --only firestore --project demo-evortak --config firebase.rules.json 'python3 tool/check_finance_v2_boundary.py'
+```
+
+Demo kontrolü sabit loopback `127.0.0.1:8790` ve `demo-evortak`; gerçek ortam için çalıştırılmaz. Sınır komutu kendi temiz emulator oturumunda çalışır. Bazı yerel writer harness komutları mevcut Mac Flutter yolunu kullanır; başka makinede kurulu CLI yolu uyarlanır, beklenen izin paketleri elle doldurulmaz. Tarihsel `generate_finance_rules.py` V2'yi ezmeyi reddeder; güncel kurallar doğrudan `firebase/firestore.rules` içindedir. Yeni schema için güncel sürüm kullanılmalı; eski istemci aktive edilmiş kayda para yazamaz ve kaydı sıfırlayarak tamir edilmez. Canlı kayıt göçü yüklemede topluca yapılmaz; ilgili giderde kullanıcı işlemi sırasında güvenle/resumable ilerler.

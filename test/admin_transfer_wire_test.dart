@@ -12,7 +12,6 @@ import 'package:evortak_mobile/features/household/domain/household.dart';
 
 import 'finance_notification_wire_test.dart' as finance;
 import 'task_wire_backend_test.dart' as wire;
-import 'task_history_repository_test.dart' as doubles;
 
 class AdminContext extends finance.FinanceContext {
   @override
@@ -37,14 +36,18 @@ class AdminContext extends finance.FinanceContext {
   }
 }
 
-class ServerDocument extends doubles.TestDocument {
-  ServerDocument(String path, this.c) : super(path, c);
-  final AdminContext c;
+class ServerDocument extends finance.FinanceDocument {
+  ServerDocument(String path, this.adminContext) : super(path, adminContext);
+  final AdminContext adminContext;
   @override
   Future<DocumentSnapshot<Map<String, dynamic>>> get([
     GetOptions? options,
   ]) async {
-    final r = await wire.bridge({'op': 'get', 'path': path, 'actor': c.actor});
+    final r = await wire.bridge({
+      'op': 'get',
+      'path': path,
+      'actor': adminContext.actor,
+    });
     final d = r['exists'] == true
         ? <String, dynamic>{
             for (final e in (r['document']['fields'] as Map).entries)

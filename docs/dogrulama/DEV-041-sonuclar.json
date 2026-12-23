@@ -1,0 +1,108 @@
+{
+  "development": "DEV-041",
+  "pdd": "EV-39 v1.2",
+  "date": "2026-12-23",
+  "rules_sha256": "d31d2f65ff7ca522001284a1aa22f3bbc515c5b8b7fb315bdb0b4674ac09e801",
+  "indexes_sha256": "374107cead8f7e1f1f9fd43038a5d0040353a52f74ea5ca2f5f2172fa985a91a",
+  "backend": {
+    "project": "demo-evortak",
+    "unique_checks_across_affected_runs": 669,
+    "suites": {
+      "check_finance_v2_rules.py": 69,
+      "check_admin_transfer_rules.py": 84,
+      "check_notification_rules.py": 51,
+      "check_finance_rules.py": 69,
+      "check_task_history_rules.py": 44,
+      "check_task_repeat_rules.py": 259,
+      "check_task_rotation_rules.py": 41,
+      "check_shopping_participation_rules.py": 34,
+      "check_bulk_task_repair_rules.py": 18
+    },
+    "wide_run_passed": 660,
+    "final_targeted_run_passed": 138,
+    "note": "Final refinements changed financial marker/template gates only. Final 69 new +69 V1 retested with isolated fixtures; the other 531 previously passed affected checks were not needlessly rerun."
+  },
+  "boundary": {
+    "payments": 500,
+    "history": 1000,
+    "sequential_steps_passed": 1500,
+    "largest_step_writes": 2,
+    "largest_step_rest_payload_bytes": 14434,
+    "legacy_rest_document_bytes": 502158,
+    "elapsed_seconds": 15.9,
+    "rules_budget": "All 1500 real commits and final activation accepted by emulator (10 per write / 20 per atomic group, 1000 expression enforcement enabled).",
+    "personal_or_production_data_changed": false
+  },
+  "actual_dart_backend_writers": {
+    "passed": 4,
+    "files": [
+      "test/finance_v2_wire_test.dart",
+      "test/admin_transfer_wire_test.dart",
+      "test/task_wire_backend_test.dart",
+      "test/finance_notification_wire_test.dart"
+    ],
+    "final_filter_query_assertions_passed": true
+  },
+  "flutter_targeted": {
+    "unique_passed": 76,
+    "existing_affected_passed": 63,
+    "new_v2_passed": 13,
+    "note": "Combined 75 passed before last abort concurrency case; final V2 13 passed, existing 63 unchanged and not repeated."
+  },
+  "analysis": "No issues found",
+  "native": {
+    "normal_signed_build": true,
+    "correct_project_bundle_keychain_verified": true,
+    "update_without_uninstall_and_launch": true,
+    "personal_json_files_hash_unchanged": 7,
+    "actual_native_manual_acceptance": "pending user; widget 320/2x tested, no claim of native UI account tests"
+  },
+  "deployment": {
+    "project": "evortak-flutter",
+    "only": [
+      "firestore:rules",
+      "firestore:indexes"
+    ],
+    "complete": true,
+    "index_readiness": {
+      "compositeCount": 10,
+      "states": {
+        "READY": 10
+      },
+      "groupFieldCount": 2,
+      "groupFieldStates": [
+        "READY",
+        "READY"
+      ],
+      "allReady": true
+    },
+    "production_finance_record_writes_or_migrations": false,
+    "blaze_or_card_or_storage_enabled": false
+  },
+  "inventory": {
+    "online_structures": 14,
+    "screens": 14,
+    "target_each": 15
+  },
+  "pdd_totals": {
+    "clusters": 40,
+    "prompts": 151,
+    "acceptance_criteria": 256
+  },
+  "requirements": {
+    "UR": 12,
+    "K": 56,
+    "DR": 8
+  },
+  "manual_acceptance": {
+    "main_packet": "passed — user report",
+    "conditional_two_device": "pending",
+    "real_OS_delivery": "pending"
+  },
+  "next_module_started": false,
+  "git_commit_or_push_for_this_module": false,
+  "documentation_links": {
+    "checked": 1848,
+    "broken": 0
+  }
+}

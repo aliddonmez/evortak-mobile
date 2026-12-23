@@ -553,3 +553,21 @@ UR-11/K-11-02 ve DR-02/03/04/07/08 → [koddan önce 6 prompt/12 AC](prompts/kum
 | P-38.6 / AC-38.12 | [Tam sözleşme](modules/yonetici-devri.md), [sonuç](dogrulama/DEV-040.md), [tek manuel paket](dogrulama/YONETICI-DEVRI-MANUEL-TESTLER.md) | Gerçek D11/E14: 11/14; kullanıcı kabulü beklenir; sonraki modül yok |
 
 Güncel 39 küme/144 prompt/238 AC; 12 UR/56 K/8 DR. Sunumda öğretmen kabulü veya final 15/15 iddiası değildir.
+
+## DEV-041 — EV-39 v1.2 finans V2
+
+UR-07/08/10/11 ve DR-02/04/07/08 → koddan önce yedi küçük prompt/on sekiz AC → aşağıdaki gerçek kaynak/kanıt. İfade bütçesi/dönem tekrarı ayrıntıları ilgili değişiklikten önce v1.1/v1.2'ye eklendi.
+
+| Prompt / kabul | Gerçek kaynak | Gerçek test |
+|---|---|---|
+| P-39.1 / AC-39.1…3 | `lib/features/expenses/domain/finance_lifecycle.dart`, `finance_record.dart`, `finance_engine.dart` | `test/finance_v2_test.dart`, `test/finance_module_test.dart`, `tool/check_finance_v2_rules.py` |
+| P-39.2 / AC-39.4…7 | `lib/features/expenses/data/finance_migrator.dart`; rules migrationInit/Step/Activation/Payment/Correction, immutable archive | `test/finance_v2_wire_test.dart` gerçek migrator; `tool/check_finance_v2_rules.py` source değişimi sonrası abort/restart, tam cursor/immutable; `tool/check_finance_v2_boundary.py` 1500 adım |
+| P-39.3 / AC-39.8…10 | `firestore_finance_repository.dart`, mevcut `finance_guard_plan.dart`/PaymentLedger; rules fPaymentLegacy/V2 + activePayment/Correction; notificationPayment canonical kaynağı | `test/finance_notification_wire_test.dart`, `test/finance_v2_wire_test.dart`; doğrudan raw yetki/atomiklik/rezerv yarışı |
+| P-39.4 / AC-39.11/12 | BillTemplate + FinanceEngine template prepare, repository ensure/update/advance | V2 domain ve gerçek writer: eski gider eşitliği, creator ret, durdur/devam, 31→28→30/31, aynı dönem tekliği |
+| P-39.5 / AC-39.13/14 | `finance_view_model.dart`, `presentation/finance_lifecycle_panel.dart`, `finance_panel.dart`, `expense_detail_page.dart`; `firebase/firestore.indexes.json` | `finance_v2_test.dart` scope/late/abort/320-2x/Vazgeç; gerçek group sorgu ve filtre writer testi; mevcut alarm/sekme regresyonu |
+| P-39.6 / AC-39.15/16 | `tool/generate_finance_v2_boundary.dart`, `check_finance_v2_boundary.py`, `check_finance_v2_regression.py`, `check_finance_v2_wires.py` | [Tek gerçek sonuç](dogrulama/DEV-041.md): yeni+etkilenen backend, 500/1000 sınır, 12→12 farklı kişi, 4 gerçek writer, 76 hedefli Flutter |
+| P-39.7 / AC-39.17/18 | [Sürüm/göç sözleşmesi](modules/finans-v2.md), [sonuç](dogrulama/DEV-041.md), [manuel](dogrulama/FINANS-V2-MANUEL-TESTLER.md) | Yayın/imza/Keychain/7 hash/gerçek 14-14; manuel ve push ayrı bekler |
+
+Güncel **40 küme/151 prompt/256 AC**, 12 UR/56 K/8 DR. Teknik göç arşivi/marker, ekran içi kart/filtre veya hydrated model sayıyı doldurmak için eklenmedi.
+
+DEV-042 / EV-40: P-40.1→finance_panel.dart (özet/kart/nav), P-40.2→finance_lifecycle_panel.dart (başlıklı gerçek filtreler/sakin kartlar), P-40.3→notification_page.dart (liste önce/ayar sonra), P-40.4→test/finance_ui_test.dart ve mevcut finance_v2/finance_module/expenses_tab/notification/notification_entry testleri, analiz/native/hash ve [sonuç](dogrulama/DEV-042.md). AC-40.1…5; 41 küme/155 prompt/261 AC, 14/14 aynı.

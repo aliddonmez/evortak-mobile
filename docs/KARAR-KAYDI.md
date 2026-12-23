@@ -85,3 +85,6 @@ Yeni modül kullanıcı tarafından açıkça istendi. Uygulama içi merkez, hes
 
 ## DEV-040 — Karşılıklı yönetici devri
 Kullanıcı bu modülü tamamlama yetkisi verdi. Kabul öncesi roller aynı; kabulde eski yönetici üye kalır/borçlar korunur. Aynı evde tek pending, hedef üyelik nesli ve yönetim dönemiyle stale/geri dönüş koruması. Yeni yönetim eski aktif davetleri canlandırmaz. Finans şeması/OS/ücretli servis değişmez. [Tek teknik sözleşme](modules/yonetici-devri.md); [gerçek sonuç](dogrulama/DEV-040.md). Sonraki modüle ancak manuel sonuçtan sonra geçilir.
+
+## DEV-041 — Kalan finansın tek modül olarak tamamlanması
+Kullanıcı şablon+ödeme+karşılıklı düzeltmeyi birlikte yetkilendirdi. D13/D14 canonical alt koleksiyon seçimi eski gider/ödeme/op kimliklerini aynen ve çakışmadan korur; gerçek home/party/status group sorgusu vardır. V2 aktif gider gömülü ödeme kopyası tutmaz; arşiv değişmez, para kaynağı değildir. Copying abort/resume mümkündür, active eski snapshot'a geri döndürülmez. Eski gider düğmesi aynı sonraki ayda idempotent, bağımsız şablon kartı açıkça ilerler. Para/kuruş/onay/ayrılma kararı aynı; ücretsiz ortam, fiş ve sonraki arşiv ertelemesi sürer. [Tek sözleşme](modules/finans-v2.md), [kanıt](dogrulama/DEV-041.md). Sonunda manuel sonuç ve ayrıca GitHub push onayı beklenir; otomatik commit/push yok.
