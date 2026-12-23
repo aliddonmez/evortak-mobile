@@ -1,0 +1,80 @@
+# EvOrtak — Kalıcı geliştirme kuralları
+
+Bu kurallar her geliştirmede uygulanır. Kullanıcının mimari ve kalite kurallarını yeniden hatırlatması beklenmez. Ürün Flutter/Dart ile geliştirilir; App Store hedefi korunur. Güncel kapsam için önce `docs/README.md`, `docs/AKTARIM-PLANI.md` ve ilgili gereksinim/modül belgelerini oku.
+
+## Ders şartlarına öncelik ve her adımda kontrol
+
+- DEV-034 ile kullanıcı HTML referanslı `docs/KALAN-PLAN.md` sırasını benimsedi. Yeni kapsamda güncel faz/gerçek-hedef envanter ve veri koruma kapısını esas al; 8 hedef yapı/4 hedef ekranı uygulanmadan mevcut sayıya ekleme. DEV-038 ile kullanıcının açık yeni modül talebi üzerine bildirim merkezi/hesap tercihleri uygulandı; DEV-038 kullanıcı test kabulü geçti; DEV-039 UI geri bildirimi uygulandı. Kullanıcının açık yeni talebiyle DEV-040 karşılıklı yönetici devri tamamlandı. DEV-040 manuel paketin 1–8 adımları kullanıcı bildirimiyle geçti; iki cihaz yarışı ayrı bekler. Sonraki modül için yeni kullanıcı talebini bekle. Güncel kanıt docs/dogrulama/DEV-040.md; gerçek envanter 11/14. DEV-037 eski kaybolma bulgusu ayrı açık, çözüldü sayılmaz. Masraf kabulü bildirildi, koşullu iki cihaz/gerçek OS kabulü ayrıdır; finans şema geçişi o kabul ve ayrıntılı güvenli migration/test sözleşmesinden önce başlamaz. Kart/Blaze açılmaz, fiş ertelemesi sürer.
+
+- Kullanıcının birincil hedefi, öğretmene sunulacak ve notlandırılacak proje ödevini şartlara uygun tamamlamaktır. Özellik seçimi ve önceliklendirmede öğretmenin özgün proje duyuruları ve Flutter PDD örneği esas alınır; Swift ve HTML yardımcı ürün/tasarım referanslarıdır, ödev şartlarını değiştirmezler. Örneğe özgü teknoloji/renk gibi tercihler zorunlu ders şartıyla karıştırılmaz.
+- Her anlamlı geliştirmeden önce ilgili öğretmen şartını `docs/SARTLARA-UYGUNLUK.md`, ürün UR/K/DR koşulunu, güncel kararları ve PDD sözleşmesini karşılaştır. Yeni kapsamda küçük prompt/ölçülebilir AC koddan önce gelsin. Gereksiz veya notlandırma şartıyla çelişen özellik için sapmayı açıklamadan ilerleme.
+- Adım sonunda ilgili şart → gereksinim → prompt/AC → kod → gerçek kontrol/sonuç zincirini, mimari/veri/yetki sınırlarını ve değişen teslim belgelerini kontrol et. Uygulanan anlamlı veri yapısı/çalışan ekran sayısını ancak gerçek değişiklik varsa güncelle; taslak, demo, enum veya aynı ekranın durumlarını sayıyı doldurmak için kullanma. Git/teslim gerekliliklerini unutma; izinsiz commit/push/bildirim yapma.
+- Kullanıcıya her anlamlı geliştirme sonucunda kısa bir “Şart/PDD kontrolü” durumu ver: bu adımın uyumu, gerçek kanıtı ve önemli kalan şart/engel. Kontrolün kapsamını belirt; tek adımın uygunluğu bütün projenin final şartlarını karşıladığı veya öğretmen kabulü/not garantisi olduğu anlamına gelmez. Yapılmayan testi geçti sayma. Kullanıcının tekrar hatırlatmasını bekleme.
+- Kontrol işin parçasıdır; arka planda sürekli çalışan ayrı bir otomasyon kurulmuş gibi anlatma. Bu süreç talimatı kendi başına tam yeniden denetim veya yeni ürün geliştirme başlatmaz.
+
+## MVVM ve sorumluluklar
+
+- Sade MVVM + Repository kullan. Görev, alışveriş, gider/ödeme, hesap ve ev üyeliğinin sorumluluklarını ayır.
+- View/widget yalnız sunum, etkileşim ve geçici form durumunu yönetsin. Dosya, Firebase, yetkilendirme ve iş kurallarını widget içine koyma.
+- ViewModel ekran durumunu ve kullanıcı işlemlerini koordine etsin. UI'a yalnız kayıt ve yükleme/hata/işlem durumunu sunsun.
+- Tekrar planlama, dönüşümlü sıra, borç/pay hesaplama ve eşitleme kurallarını ayrı, test edilebilir domain sınıfları/fonksiyonlarında tut. UI ile aynı kuralı ikinci kez uygulama.
+- Veri erişimini Dart arayüzleri ve repository uygulamalarıyla ayır. UI dosya/Firebase yolunu bilmesin. Somut bağımlılıkları uygulamanın başlangıcında bağla.
+- Mevcut durumda `ChangeNotifier` kullanılıyor. Gerekçeli ihtiyaç olmadan durum yönetimi paketini/mimariyi değiştirip ikinci bir düzen kurma.
+- Yeni özellikten önce mevcut sorumlulukları incele; gereken küçük düzenlemeyi özelliğin parçası olarak yap. Dev widget/ViewModel, gereksiz soyutlama, tekrarlanan iş kuralı veya varsayımsal ihtiyaç için katman üretme.
+
+## Veri, güvenlik ve eşitleme
+
+- Mevcut kayıtları koru. Model/şema değişikliğinde eski sürümden okuma, veri göçü, hata ve geri alma davranışlarını doğrula. Repository kullanımı veri göçünü kendiliğinden çözmez.
+- Bozuk/okunamayan kaydı boş liste sayıp üzerine yazma. Kaydetme hatasını başarı olarak sunma; önceki geçerli veriyi koru.
+- Kişisel, hesap ve ev verilerini ayrı tut. Misafir/eski kişisel kayıtları otomatik ortak eve taşıma. Hesap/ev değişiminde eski kaynağın görünmesini veya yanlış kaynağa yazmayı engelle.
+- Ortak özelliklerde kullanıcı/ev sahipliği, işlem yetkisi, üyelik kaybı, offline durum ve eşzamanlı işlem etkilerini birlikte ele al.
+- Backend yetkisini yalnız ekran/düğme gizleyerek uygulama. Para, görev sırası ve tek kullanımlık davet gibi geçişlerde atomiklik, yinelenen istek ve çakışma kurallarını backend'de doğrula.
+- Sırları, oturum/davet token'larını ve kişisel verileri günlük/teslim belgelerine koyma.
+
+## Tasarım ve aktarım
+
+- Kullanıcının DEV-039 UI tercihi: yeni/değişen ekranlarda gereksiz tekrar başlıklarını ve büyük ikincil eylemleri azalt; ana işlemleri görünür ve tutarlı konumlandır. Küçük görsel düğmenin erişilebilir dokunma alanını koru. Uzun ad/320/2x ve yeni gezinme yolunu hedefli kontrol et; bu talep genel tasarımı izinsiz baştan yazma veya her tur tüm UI testlerini tekrarlama değildir.
+
+- Mevcut Swift görünümü ve davranışı referanstır. Flutter'a geçiş gerekçesiyle tasarımı sadeleştirme veya varsayılan Material görünümüyle değiştirme. Renk, hiyerarşi, kart, düğme, form ve navigasyon düzenini koru.
+- Kullanıcı tasarım değişikliği istemedikçe yeni tasarım üretme. Platform farkını ve gerekli sapmayı açıkça kaydet.
+- Swift kaynakları salt okunur referanstır. Canlı Swift veritabanını değiştirme; Flutter backend ortamını ayrı tut. Başka dersin kodunu/dosyalarını projeye katma.
+- Kullanıcının sağladığı HTML prototipinin değerlendirmesi `docs/PROTOTIP-REFERANSI.md` içindedir. Yeni modül tasarımında veya akış belirsizliğinde gereksinim/karar ve Swift ile birlikte oku; prototipin eski render katmanlarını ya da demo verisini doğrudan iş kuralı sayma.
+- HTML prototipi, Swift kaynak incelemesi, Swift tarihsel testleri ve Flutter'ın gerçek durumu ayrı tutulur. Taşınmayan ekran/özelliği varmış gibi gösterme; işlevsiz kontrollerle tamamlanmış izlenimi oluşturma.
+
+## Doğrulama ve tamamlanma
+
+- Her anlamlı değişiklikte iş kuralının doğru katmanda olduğunu ve bağımlılık yönünü kontrol et.
+- Kalıcılık, loading/error/empty, validasyon, iptal/geri alma ve responsive davranışı değerlendir. Ortak özelliklerde iki hesap/üyelik/güvenlik ve çakışma senaryolarını ekle.
+- Değişikliğin riskine uygun anlamlı testler, statik analiz ve ilgili platform derlemesini çalıştır. Çalıştırılmayan/başarısız kontrolü açıkça belirt; belgedeki senaryo listesini test sonucu sayma.
+- Gelecekte değişecek yerler açık ve bulunabilir olsun. Özellik, mimari, kod ve PDD durumu birlikte tutarlı kalmalı.
+- Firebase Auth içeren iOS sürümünü simülatörde çalıştırırken normal imzalama ve gerekli Keychain entitlement'larını doğrula. `CODE_SIGNING_ALLOWED=NO` çıktısını yalnız derleme kontrolü say; bu Auth sürümünü kurup oturum testi yapma.
+- Keychain/imzalama hatasını yanlış parola gibi sunma; hesap/kayıt sıfırlama önerisiyle gizleme. Device Hub Capture Keyboard ayarını kullanıcı istemeden açma; büyük/küçük harf sorununu şifreyi dönüştürerek telafi etme.
+- iCloud Finder metadatası imzalamayı bozarsa yalnız üretilen build alanı için `tool/prepare_ios_build.dart` kullan; kaynakları yeniden kopyalayarak ikinci proje oluşturma.
+
+## PDD ve klasör düzeni
+
+- Kayıt ilkesi `docs/07-pdd-calisma-kurallari.md` içindedir. Günlük konuşma/soru/başlama mesajları prompt dosyası değildir. Ürün kararlarını teknik gereksinim olarak işle.
+- Aktarım döneminde gerçek teknik prompt'ları ve test sonuçlarını iş sırasında kaydet; izin verilen geriye dönük referans belgelerini gerçek tarih ve yeniden oluşturulmuş etiketiyle hazırla. Mevcut Flutter kapsamının başlangıçtan geliştirme paketi `docs/GERIYE-DONUK-TAMAMLAMA.md` ile tamamlandı; bunu tekrar aktarım sonuna bırakılacak belge işi gibi anlatma. Ana belgeler Flutter odaklıdır; taşınmamış Swift ekleri tamamlanmış Flutter kodu değildir. Yeni modüllerde belge/prompt koddan önce gelir.
+- Tek güncel kök bu projedir. Teslim belgeleri `docs/` altında; özel kaynak/arşivler proje dışında kalır. Kısa ana README'yi genişletme. Aynı belgenin final/son/teslim2 kopyalarını üretme.
+- Öğretmen örneğine uyarlanan güncel sözleşmeler `docs/prompts/kumeler/` içindedir. İlk faz EV-00; sonraki faz sırası geliştirme rehberindedir. Önce ilgili küme/UR/AC ve sürüm; sonra gerçek DEV metni, kod incelemesi ve doğrulama. Eski DEV metinlerini yeni biçime çevirmek için yeniden yazma. Geriye dönük kümeyi geçmiş yürütme gibi sunma.
+- Yeni veya davranışı değişen kod/test için uygun yerde P-EV/AC-EV açıklaması ve dış eşleştirme ekle; sırf etiket için tüm kaynakları değiştirme.
+- DEV-013 ile mevcut Flutter kapsamının başlangıçtan PDD belgeleri ve bütün dosyaların şart denetimi tamamlandı; sonuç `docs/SARTLARA-UYGUNLUK.md` ve `docs/dogrulama/DEV-013.md` içindedir. Uygulamanın bekleyen backend/canlı kabul işleri nedeniyle tamamlanmış mevcut dokümantasyonu eksikmiş gibi tanımlama; somut yeni bir belge açığı varsa dosya ve kapsamıyla belirt.
+- Gereksinim/prompt/kod/test bağlantılarını güncelle. En az 15 veri yapısı ve 15 ekran şartını anlamsız bölmelerle karşılanmış gösterme.
+
+## Kullanıcıyla çalışma
+
+- Her modül tamamlandığında kullanıcıya GitHub push hatırlatması yap. Bu tercih otomatik commit/push yetkisi değildir; açık kullanıcı talebi/onayı olmadan uzak depoya gönderme.
+
+- Kota/süre düzenlemesinde öğretmenin özgün şartları, zorunlu örnek/teslim alanları ve kabul edilmiş proje kararları korunur. Belgeleri tekilleştirmek zorunlu içeriği kaldırmak değildir: gerekli sözleşme ayrıntıları, prompt/AC, kaynak-test izi ve gerçek doğrulama sonucu eksiksiz kalır. Tasarrufla bu kapsam çatışırsa gerekli işi yap; yalnız tekrar, gereksiz çıktı ve etkilenmeyen kontrol azaltılır. Her anlamlı adımda ilgili şart/karar uyumunu kontrol et; bu talebi yeni tam proje denetimi veya öğretmen kabul garantisi sayma.
+
+- Kullanıcıya manuel test anlatırken A/B/C hesap etiketleri kullanma: Ali yönetici, Saner ve Mert normal üyedir. Bu isim/roller kullanıcı tarafından bildirilen test bağlamıdır; gerçek backend rollerini değiştirme yetkisi değildir. Senaryoda hangi kişinin ne yapacağını ismiyle açıkla. Saner ayrıldığında Ali ve Mert kaldığını hesaba kat; tek aktif kişi koşulunu oluşmuş sayma.
+
+- Kota kullanıcı için sınırlıdır. Her adımda şart/PDD kontrolünü koruyarak ilgili modül ve değişen dosyaları hedefli oku; her rutin adımda tüm projeyi/öğretmen arşivini yeniden tarama, uzun araç çıktıları veya gereksiz tekrar testleri üretme. Riskin gerektirdiği güvenlik/veri koruma ve regresyon kontrollerini tasarruf gerekçesiyle atlama.
+- Kota bütçesi için işi küçük tut: ilgili dosyaları hedefli oku, uzun tekrar okumaları ve açıklamaları azalt. Belgelerin gerekli kapsamını koru fakat aynı ayrıntıyı birçok dosyaya tekrar ekleme; tam karar/kod/test kanıtını ilgili sözleşme ve tek DEV sonuç kaydında tut, diğer güncel belgelerde gereken kısa değişiklik/bağlantıyı işle. Test sonucu değişmediyse yeniden koşma. Bağımlılıklar değişmediyse iOS build mevcut Package.resolved ve paket önbelleğini kullanmalı; gereksiz paket güncellemesi/ağ beklemesi açılmamalı. Bu tercih gerekli güvenlik/veri/UID/şema testlerini veya öğretmen koşullarını atlama izni değildir.
+- Test kapsamını riske göre seç: her yeni özellikte otomatik olarak bütün paketi çalıştırma. Önce etkilenen domain/VM/repository/widget testlerini eksiksiz çalıştır; kapsamı kısarken gerekli veri/yetki/izolasyon kontrollerini bırakma. Tam regresyonu önemli aşamalarda, aralıklı bütünlük kontrolünde veya ortak altyapı/veri şeması/yetki değişikliği geniş etki yaratıyorsa çalıştır. Yakın zamanda geçen, değişiklikten etkilenmeyen kontrolleri gereksiz tekrarlama. Sonuçta hedefli ve tam koşuyu doğru ayır; kota tüketimini ölçmeden yüzde veya tasarruf garantisi verme.
+- Teste başlamadan kullanıcıya kısa kapsam bilgisi ver: “Hedefli test: …” veya “Tam kapsamlı regresyon: …”; hangi alanların kontrol edildiğini ve kapsamın neden seçildiğini tek kısa cümleyle belirt. Kapsam çalışma sırasında genişlerse yeni gerekçeyi kısaca bildir. Sonuçta gerçekten çalıştırılan kapsamı doğru adlandır.
+- Model, düşünme seviyesi veya hız ayarını kullanıcı istemeden değiştirme. Yeni modülde gerekirse kısa, dosya temelli bir devir özeti kullan; kullanıcıya aynı geçmişi tekrar anlattırma. Kalan kota veya tasarruf yüzdesi görünmüyorsa tahminini ölçülmüş gerçek gibi sunma.
+- Türkçe, kısa ve adım adım iletişim kur. Kullanıcı mobil/Flutter geliştirmede yenidir.
+- Anlamlı özellikte neyin neden değiştiğini EvOrtak üzerinden kısa örnekle açıkla; istenmedikçe satır satır ders anlatma.
+- Sonuçta değişiklik, mimari gerekçe, gerçek test durumu ve önemli eksikleri kısaca bildir. Uygun olduğunda simülatörde denenecek tek küçük adım ver.
+- Rutin kalite/mimari uygulamaları için tekrar onay isteme. Kuralları uygulamayı kullanıcıya kontrol listesi hatırlatma görevi olarak bırakma.

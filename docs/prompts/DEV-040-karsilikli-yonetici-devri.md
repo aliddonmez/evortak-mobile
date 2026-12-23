@@ -1,0 +1,4 @@
+# DEV-040 — Karşılıklı yönetici devri tam modül
+23 Aralık 2026. Kullanıcının tam modül talebi: AGENTS/öğretmen/PDD/HTML ile ayrı ekran ve gerçek talep, aktif hedefe teklif, sadece hedef kabul/ret, manager iptal, atomik owner değişimi, eski owner üye/finans aynı, gerekli unauthorized/stale/parallel/departed/closed testleri ve tek Ali/Saner/Mert manuel paket. [EV-38 v1.0](kumeler/38-karsilikli-yonetici-devri.md) altı prompt/on iki AC ve [ayrıntılı teknik sözleşme](../modules/yonetici-devri.md) koddan önce yazıldı. İlgili eski davet dönemi ve aynı source bildirim entegrasyonu kapsamın parçası. Başlangıç 10/13; gerçek kanıtla 11/14; sonraki modül yok.
+
+EV-38 v1.1: kaynak bildirim odağı ve Evim yönetim dönemi değişiminde davet yenilemesi ilgili koddan önce eklenmiştir; altı prompt/on iki AC kimliği değişmez. [Gerçek sonuç](../dogrulama/DEV-040.md).

@@ -1,0 +1,23 @@
+{
+  "dev": "DEV-037",
+  "date": "2026-12-23",
+  "rulesSha256": "f72d17aa9e6cdf4bc74c01845e7e2f0e000fdb5850b241c2823084ad85a6a50d",
+  "beforeFix": "403 maximum of 1000 expressions on actual Dart save batch",
+  "targetedFlutterPassed": 21,
+  "backendPassed": 396,
+  "productionChange": "task update transition dispatch only",
+  "deployment": "compiled and released",
+  "native": "not rerun; no app binary change",
+  "productionDataWrites": false,
+  "manualAcceptance": "pending",
+  "missingTaskCause": "unresolved; active ID read 404, history retained",
+  "pdd": {
+    "clusters": 36,
+    "prompts": 129,
+    "acceptanceConditions": 209
+  },
+  "inventory": {
+    "dataStructures": 8,
+    "screens": 12
+  }
+}

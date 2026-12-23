@@ -1,0 +1,94 @@
+{
+  "development": "DEV-038",
+  "date": "2026-12-23",
+  "pdd": {
+    "cluster": "EV-36",
+    "version": "1.1",
+    "totalClusters": 37,
+    "totalPrompts": 135,
+    "totalAcceptanceConditions": 221
+  },
+  "requirements": {
+    "UR": 12,
+    "K": 56,
+    "DR": 8
+  },
+  "inventory": {
+    "onlineStructures": 10,
+    "screenTypes": 13
+  },
+  "targetedFlutter": {
+    "uniquePassed": 64,
+    "mainSuite": 62,
+    "actualDartSourceBackendScenarios": 2,
+    "lastScopeRepeatPassed": 18,
+    "countsIncludeOverlap": false
+  },
+  "backend": {
+    "uniquePassed": 516,
+    "suites": [
+      {
+        "suite": "check_notification_rules.py",
+        "passed": 51
+      },
+      {
+        "suite": "check_finance_rules.py",
+        "passed": 69
+      },
+      {
+        "suite": "check_task_history_rules.py",
+        "passed": 44
+      },
+      {
+        "suite": "check_task_repeat_rules.py",
+        "passed": 259
+      },
+      {
+        "suite": "check_task_rotation_rules.py",
+        "passed": 41
+      },
+      {
+        "suite": "check_shopping_participation_rules.py",
+        "passed": 34
+      },
+      {
+        "suite": "check_bulk_task_repair_rules.py",
+        "passed": 18
+      }
+    ],
+    "finalChangedNotificationRuleChecks": 51,
+    "fullApplicationRegression": false
+  },
+  "analysis": "No issues found",
+  "native": {
+    "build": "normal signed iOS simulator succeeded",
+    "keychainBundleProject": "verified",
+    "updateWithoutUninstall": true,
+    "launchAndRenderedHome": "observed",
+    "personalJsonHashEqualCount": 7
+  },
+  "release": {
+    "project": "evortak-flutter",
+    "target": "firestore:rules",
+    "sha256": "f758fd6194bec877c311894a962a3fe1e091b1dd54e92697dd1a97a7871369a6",
+    "compilerWarnings": 0,
+    "deployed": true
+  },
+  "productionSourceDataWritesByAssistant": false,
+  "manualAcceptance": "user reported tests passed; conditional two-device/actual OS details not assumed; UI refinement DEV-039",
+  "previousMissingTaskCause": "still unresolved; not closed by this module",
+  "limits": [
+    "in-app only; no push",
+    "preferences filter preserved inbox facts; local OS/alarm separate",
+    "initial 50 live; older cursor pages refreshed explicitly",
+    "older app clients may omit notification writes; no invented backfill",
+    "two-device and actual OS delivery require manual environment"
+  ],
+  "gitPushCommit": false,
+  "documentation": {
+    "checkedLocalLinks": 1268,
+    "brokenLinks": 0,
+    "KConditionsMapped": 56,
+    "clusterFiles": 37
+  }
+}

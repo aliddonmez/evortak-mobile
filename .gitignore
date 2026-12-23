@@ -1,11 +1,32 @@
-# İlk paylaşım için izin listesi: yalnız bu iki dosya.
-# PDD ve uygulama dosyaları incelendikten sonra açıkça eklenecek.
+# Güncel Flutter projesi ve paylaşıma uygun PDD belgeleri.
 /*
 !/.gitignore
 !/README.md
+!/AGENTS.md
+!/TESLIM-REHBERI.md
+!/docs/
+!/.metadata
+!/pubspec.yaml
+!/pubspec.lock
+!/analysis_options.yaml
+!/lib/
+!/test/
+!/android/
+!/ios/
+!/tool/
+!/firebase/
+!/firebase.rules.json
 
-# Yerel bağlam, duyuru ve iç denetim raporları paylaşılmaz.
-/docs/
+# Docs altında yalnız Markdown PDD belgeleri paylaşılır.
+/docs/**
+!/docs/**/
+!/docs/**/*.md
+!/docs/dogrulama/*-sonuclar.json
+
+# İç kaynaklar yeniden kopyalansa da Git kapsamına alınmaz.
+/docs/kaynaklar/
+/docs/arsiv/
+**/_evortak-yerel/
 
 # Geliştirme dosyaları ileride açılırsa korunacak yerel çıktılar/sırlar.
 **/.DS_Store
@@ -29,9 +50,24 @@
 **/.flutter-plugins
 **/.flutter-plugins-dependencies
 **/build/
+**/.gradle/
+**/.cxx/
+**/captures/
+**/xcuserdata/
+**/*.xcuserstate
+**/Flutter/Flutter.podspec
+**/Flutter/App.framework/
+**/Flutter/Flutter.framework/
 **/coverage/
 **/.idea/
+**/node_modules/
+**/__pycache__/
+**/*.pyc
+**/firebase-debug.log
+**/firestore-debug.log
+**/ui-debug.log
 **/.vscode/
+**/*.iml
 **/Pods/
 **/.symlinks/
 **/ephemeral/

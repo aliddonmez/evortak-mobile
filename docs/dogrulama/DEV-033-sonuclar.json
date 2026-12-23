@@ -1,0 +1,131 @@
+{
+  "stage": "DEV-033",
+  "scope": "Expenses except user-deferred receipt upload",
+  "pdd": {
+    "clusters": 32,
+    "prompts": 114,
+    "acceptanceCriteria": 187,
+    "receiptCriterion": "AC-EV-31.10 deferred, not passed"
+  },
+  "flutter": {
+    "fullBeforeFinalWireRefinement": 246,
+    "targetedAfterWireRefinement": 43,
+    "additionalParticipantBoundary": 1,
+    "note": "Counts are separate runs, not summed as unique tests."
+  },
+  "financeDemo": {
+    "passed": [
+      "finance household",
+      "finance invitation saner",
+      "finance join saner",
+      "finance invitation mert",
+      "finance join mert",
+      "finance create denied None",
+      "finance create denied outsider",
+      "unverified finance create denied",
+      "wrong allocation total denied atomically",
+      "missing debt guard denied",
+      "failed creation left no expense",
+      "expense without guard denied",
+      "missing lifecycle proof",
+      "missing first share proof",
+      "missing intermediate share proof",
+      "numeric alias rejected",
+      "invalid calendar date rejected",
+      "empty alias rejected",
+      "equal extra cent out of displayed order rejected",
+      "negative custom share rejected",
+      "unrelated guard counter tampering rejected",
+      "paid expense allocation and guards atomic",
+      "financial read denied None",
+      "financial read denied outsider",
+      "member can read expense",
+      "debtor cannot leave",
+      "owner cannot remove debtor",
+      "creditor cannot close household with debts",
+      "creditor cannot report debtor payment",
+      "debtor reports partial payment",
+      "debtor cannot approve own payment",
+      "unrelated member cannot approve",
+      "forged approved amount denied",
+      "pending payment prevents creator edit",
+      "creditor approves exactly once",
+      "direct duplicate approval replay denied",
+      "debtor requests reversal",
+      "self reversal acceptance denied",
+      "counterparty reverses approved payment",
+      "creator edits after reversal",
+      "noncreator cannot cancel",
+      "creator cancellation retains history",
+      "unpaid bill has no debt locks",
+      "nonpayer cannot mark bill paid",
+      "payer marks bill paid and opens shares",
+      "monthly next period has blank amount and clamped date",
+      "monthly blank amount verified",
+      "duplicate next period direct replay denied",
+      "race expense seed",
+      "competing reservations accept only one",
+      "race left one reservation, no overcommit",
+      "demo-only large home fixture",
+      "thirteen participants rejected explicitly",
+      "twelve participants and all linked proofs accepted",
+      "demo-only disjoint membership fixture",
+      "twelve old to twelve different participants atomically updates all guards",
+      "twelve-person cancellation releases every guard",
+      "demo-only isolated settlement home",
+      "settlement 0 create",
+      "settlement 1 report",
+      "settlement 2 approve",
+      "settlement 3 report",
+      "settlement 4 approve",
+      "full approval releases all debt guards",
+      "settlement 5 requestReversal",
+      "fully paid debtor cannot leave while reversal pending",
+      "settlement 6 rejectReversal",
+      "settled member can leave after reversal rejection",
+      "departed member cannot read finance"
+    ]
+  },
+  "existingBackendRegression": [
+    {
+      "suite": "check_task_repeat_rules.py",
+      "passed": 259
+    },
+    {
+      "suite": "check_task_rotation_rules.py",
+      "passed": 41
+    },
+    {
+      "suite": "check_shopping_participation_rules.py",
+      "passed": 34
+    },
+    {
+      "suite": "check_bulk_task_repair_rules.py",
+      "passed": 18
+    }
+  ],
+  "analysis": "No issues found",
+  "ios": {
+    "bundle": "com.evortak.evortakMobile",
+    "normalSigning": true,
+    "simulatedKeychainVerified": true,
+    "build": "succeeded",
+    "updateWithoutUninstall": true,
+    "launch": "succeeded",
+    "unchangedPersonalFiles": 7
+  },
+  "deploy": {
+    "project": "evortak-flutter",
+    "target": "firestore:rules",
+    "status": "complete",
+    "rulesSHA256": "99721a57ead463fbb83636dd29afc8a617cef89e6dad39fe1a1844db763ca833",
+    "paidPlanOpened": false,
+    "storageOpened": false
+  },
+  "manualAcceptance": "pending, including real-device concurrency and OS notifications",
+  "documentation": {
+    "localLinksChecked": 1648,
+    "issues": 0,
+    "deterministicRulesHashMatchesDeployment": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "stage": "DEV-035",
+  "targetedFeedbackPassed": 7,
+  "existingHouseholdRegressionPassed": 28,
+  "analysis": "clean",
+  "ios": "normal signed build/update/launch verified",
+  "personalFilesUnchanged": 7,
+  "rulesUnchanged": true,
+  "deployment": false,
+  "manual": {
+    "1-11": "passed by user report, including action feedback retest",
+    "12": "planning and cancellation passed by user report; actual OS delivery unconfirmed",
+    "13": "two-device acceptance pending"
+  },
+  "pdd": {
+    "clusters": 34,
+    "prompts": 120,
+    "acceptanceCriteria": 195
+  }
+}

@@ -1,0 +1,14 @@
+# Dönüşümlü görev sırası — açıklamalı manuel kabul
+
+22 Aralık 2026 · DEV-025 / EV-23. **Kullanıcı onayıyla kurallar yayımlandı ve uygulama güncellendi; şimdi denenebilir. Sonuçlar henüz bekliyor.** Yalnız yeni “Sıra denemesi” kaydı kullan. Ali yönetici, Saner ve Mert normal üyelerdir. Bu senaryoda Ali ve Saner doğrulanmış aynı evde olsun; Evim'de adları kayıtlı olsun. Tek cihazda hesap değiştirilebilir, yalnız 8 için iki açık cihaz gerekir. Eski kayıtları silme.
+
+1. **Sıra seç / iptal:** Ali → Bugün → Evimiz → Yeni görev → “Sıra denemesi”. Tarih açık, Tekrar=Her gün. Dönüşümlü sıra'ya bas, Ali ve Saner'yi sıraya ekle. Tek kişi seçiliyken Tamam kapalı olmalı. Oklarla Ali→Saner düzenini kur, Tamam de. Tekrar açıp üyeleri değiştir ve Vazgeç de: formdaki eski sıra korunmalı. Sorumlu=Ali seçip görevi ekle. Kartta Sorumlu=Ali ve Sıra=Ali→Saner görünmeli.
+2. **Farklı yapan:** Saner'ye geç, Ali sırasındaki görevi tamamla. Eski kartta Sorumlu=Ali/Yapan=Saner kalmalı. Yeni tek açık kartta Sorumlu=Saner ve aynı Ali→Saner sırası görünmeli. Ali da aynı sonucu görmeli.
+3. **Sıra başa dönüyor:** Saner sırasındaki yeni görevi Ali tamamlasın. Yeni açık görev Ali'ya dönmeli; birden fazla sonraki görev oluşmamalı. Sonraki de tamamlandığı için ilk Ali gerçekleşmesini geri almaya çalışma açık uyarıyla engellenmeli.
+4. **Geri alma:** Önce en son tamamlanan Saner gerçekleşmesini geri al: açık Saner geri gelmeli, yeni Ali kalkmalı. Sonra ilk Ali gerçekleşmesini geri al: yalnız ilk açık Ali kalmalı. Sıra ve planlanan sorumlu eski konumuna dönmeli.
+5. **Üstlen / ertele:** Saner, açık Ali görevini üstlensin: planlanan sorumlu Ali ve sıra aynı kalmalı. Tarihi Düzenle ile ileri al: sıra ilerlememeli, yeni görev doğmamalı. Yeni görevi ancak tamamlamak oluşturmalı.
+6. **Tekrarı/sırayı kapat:** Yalnız test kaydında tekrar oluşsun. Açık sonraki görevi Düzenle → Tekrar=Tek sefer yap; Dönüşümlü sıra kalkmalı. Önceki tamamlananı geri alırsan açık kayıt tek sefer olmalı ve eski sıra yeniden canlanmamalı. Sırayı tek başına kapatmak için picker'da herkesi çıkarıp Tamam seçilebilir; kişisel görevde sıra seçicisi olmamalı.
+7. **Offline otomatik takip:** Yeni dönüşümlü test görevini internette yükle. Ali'da interneti kapatıp tamamla; onay bekliyor görünmeli ve sıra yerelde yalnız bir ilerlemeli. İnterneti aç; düğmeye basmadan, aynı hesapta onayın kalkmasını bekle. Sonra Saner'de tek sonraki görev/doğru sorumlu görünmeli. Kapat/açta korunmalı.
+8. **Koşullu yarış:** İki açık cihaz aynı açık dönüşümlü görevi aynı anda tamamlasın. Bir işlem kabul edilmeli, diğerinde ret/güncel liste olmalı. Sonuçta iki cihazda tek yeni görev ve yalnız bir sıra ilerlemesi bulunmalı. İki cihaz yoksa “8 bekliyor” yaz.
+
+Evden ayrılan kişi sıradaysa kayıt kendiliğinden atlanmaz: açık görevi düzenleyip güncel iki üyeyle sıra kur veya sırayı kapat. Sonuçları 1 geçti… biçiminde bildir. Bu liste otomatik test sonucu değildir; önceki ortak tekrar 8 yarışı da ayrı bekliyor.

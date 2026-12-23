@@ -1,0 +1,3 @@
+# DEV-031 — Masraf paylaştırma ilk dilimi
+
+22 Aralık 2026. Kullanıcı: “hatırlatma testleri geçti sorun yok kaldığımız yerden devam edelim hocanın kuralları belgeler ve gerekli hedefli testler eksik kalmasın.” Asistan finans ilk dilimini tutar/kişi/eşit-özel pay önizlemesi olarak bildirdi; backend/ödeme ayrı sonraki dilim. AK-08 sorusuna kullanıcı “Evet, gösterilen katılımcı sırasına göre dağıt” yanıtı verdi. [EV-29 v1.0](kumeler/29-masraf-paylastirma.md) üç prompt/altı AC koddan önce hazırlandı. P-29.1 saf para/pay, P-29.2 VM ve gerçek üyeli UI, P-29.3 hedefli kanıt/belge sırasıyla uygulanır. Öğretmen, ürün/karar ve [prototip değerlendirmesi](../PROTOTIP-REFERANSI.md) ortak bağlamdır; Swift finans kodu varmış sayılmaz. [Gerçek sonuç](../dogrulama/DEV-031.md).

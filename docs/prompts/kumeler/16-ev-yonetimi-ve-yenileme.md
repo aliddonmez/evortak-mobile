@@ -1,0 +1,109 @@
+# EV-16 — Ev yönetimi ve kararlı yenileme
+
+20 Aralık 2026 · v1.2 · Kullanıcı bulgularından sonra, koddan önce yazıldı. UR-02/03/11/12 mevcut ev dilimi; ortak veri/finans arşivi bu dilimde yok.
+
+## Amaç ve bağlam
+
+Üye adı titremesi ve offline→online uzun bekleme bulgularını düzelt; yöneticiye ev silme, üye çıkarma ve kullanılamayan daveti geçmişten kaldırma ekle. EV-15 model/yetki ve kişisel veri izolasyonu korunur. Swift ortamı salt okunur.
+
+## Sıralı küçük promptlar
+
+### P-EV-16.1 — Kararlı okuma ve sınırlı bekleme
+
+Her okumada auth reload/force-token yapma; SDK normal token yönetimi ve Account doğrulama yenilemesi kullanılsın. Aynı ev yenilenirken mevcut üyeler/adlar korunmalı; gerçekten farklı ev/UID/kayıp üyelikte temizlenmeli. İstek 15 saniye içinde hata/sonuç versin; timeout iptal veya backend başarısızlığı garantisi değildir, kullanıcı yenileyerek sonucu doğrulasın. Geç sonuç yanlış hesabı/ekranı güncellemesin. AC-EV-16.1/2.
+
+### P-EV-16.2 — Yönetici yaşam döngüsü ve backend
+
+Owner başka üyeyi atomik home.memberIDs çıkarma + o eve bağlı current membership silme + varsa adını silme ile çıkarabilsin; kendisini çıkaramasın. Ev silme aktif evi deletedAt server timestamp ile kapatsın; hard purge yapma. Owner current üyeliği aynı transaction'da silinsin. Diğer current üyelikler kapalı eve işaret ettiği sürece pasiftir; kendi load/izlemede temizlensin. Eski davetler kapalı eve katılım sağlayamasın; yeni ev oluşturma/katılım eski pasif üyelik temizlenerek mümkün olsun. Kişisel JSON/Auth hesapları silinmesin. Üyenin kendi ayrılması v1.1 ile eklenir; yönetici devri kapsam dışıdır. AC-EV-16.3/4.
+
+### P-EV-16.3 — Davet geçmişi ve onay UI
+
+Yalnız creator/güncel owner, accepted/revoked/expired davet belgesini kaldırabilsin. Aktif davet önce iptal edilsin; kaldırılmış token kabul/revive edilemesin. Tekil onay, busy/hata/iptal ve listede kararlı sonuç. Ev silme ve üye çıkarma ayrı açık onaylı owner kontrolleri; üye erişememeli. AC-EV-16.5/6.
+
+### P-EV-16.4 — Doğrulama ve gerçek sonuç
+
+İsim yenileme/late Future/timeout, üye ve yönetici VM/widget, silme/çıkarma/iptal/yeniden üyelik ve davet geçmişi backend izin/ret/yarış regresyonunu demo emulator'da test et. Mevcut kullanıcı evi/üyeleri/davetleri üzerinde yıkıcı test yapma. Analiz/tüm testler/normal iOS build; yalnız test edilmiş Flutter rules güncellemesini yayımla. Kişisel kayıt hashlerini koru. Canlı manuel kabul passed yapılmasın. AC-EV-16.1…7.
+
+## Kabul kriterleri
+
+| Kimlik | Ölçülebilir sonuç |
+|---|---|
+| AC-EV-16.1 | Aynı ev yenileme/snapshot boyunca görünen adlar kaybolmaz; ev/UID değişiminde eski ad kalmaz |
+| AC-EV-16.2 | 15 saniyelik işlem sınırı, anlaşılır belirsiz sonuç/hata; retry başarılı; zorla auth refresh döngüsü yok |
+| AC-EV-16.3 | Yalnız owner aktif evi kapatır; üye erişimi/davet kabulü kesilir, kişisel kayıtlar korunur, hesap yeni ev kullanabilir |
+| AC-EV-16.4 | Yalnız owner başka üyeyi atomik çıkarır; kendi/owner çıkarma ve yarım belge geçişleri reddedilir |
+| AC-EV-16.5 | Yalnız owner/creator bitmiş daveti geçmişten kaldırır; aktif davet ve yabancı silme reddedilir |
+| AC-EV-16.6 | Üç yönetim eylemi ayrı açık onaylı; Vazgeç yazmaz, üye düğmeleri göremez |
+| AC-EV-16.7 | Eski regresyon + yeni gerçek test/build/yayın sonuçları ve kullanıcı bulguları doğru kaydedilir |
+
+## Kapsam dışı ve çıktılar
+
+Finans/ortak liste arşivi, otomatik fiziksel veri purge, hesap silme, yönetici devri, Swift değişikliği yok. Çıktılar household domain/data/VM/UI, firebase/firestore.rules, tests/fake/harness ve güncel docs; kişisel kaynak modeli değişmez. [DEV-016](../DEV-016-ev-yonetimi-duzeltmeleri.md).
+
+
+## Güncel küçük adımlar — v1.2 / DEV-018 belge denetimi
+
+DEV-017'de gerçekten kullanılan v1.1 P-EV-16.5 satır düzeni, repository/rules, VM, UI ve testi tek promptta birleştiriyordu. Bu denetim **yeni kod üretimi değildir**: aynı mevcut iş beş odaklı adıma ayrıldı. Eski v1.1 sözleşmesinin SHA-256 kaydı/özel yerel arşivi ve DEV-017 gerçek metni korunur; eski yürütme yeni promptlarla yapılmış gibi gösterilmez. Kaynaktaki P-EV-16.5 yorumları gerçek v1.1 üretim etiketidir; güncel alt sorumluluklar dış eşleştirmededir.
+
+### P-EV-16.5 — Kişi satırında eylem yerleşimi
+
+```text
+HouseholdPage._memberRow: kişi adı solda, owner'ın diğer kişiye ait Evden
+çıkar eylemi aynı satır sağda olsun. Sıradan üyenin kendi satırında Evden
+ayrıl tetikleyicisini göster; owner kendi satırında iki eylemi de görmesin.
+Uzun ad, 320 genişlik ve 2x metin sarılsın; mevcut SwiftStyle korunsun.
+İş kuralı/SDK çağrısını widget'a ekleme. AC-EV-16.8.
+```
+
+### P-EV-16.6 — Ayrılma portu, transaction ve backend yetkisi
+
+```text
+HouseholdRepository.leaveHome(homeID) sözleşmesini ve Firestore adaptörünü
+kullan. Verified sıradan üye yalnız kendisini home.memberIDs'den çıkarıp
+kendi current/profilini aynı transaction'da silsin. Rules aynı üçlü paketi
+zorunlu tutsun; owner/yabancı/unverified/yarım değişimler ret olsun.
+OwnerID/diğer üyeler/Auth/kişisel JSON değişmesin. Yeni geçerli davet veya
+yeni ev mümkün; eski kullanılan davet canlanmasın. AC-EV-16.9/10.
+```
+
+### P-EV-16.7 — ViewModel ayrılma ve kaynak durumu
+
+```text
+HouseholdVM.leaveHome güncel ev/UID/verified/non-owner/busy kapısını
+uygulasın. Hata eski evi korusun; çift istek çağrı üretmesin. Başarıda
+üyelik/adlar temizlensin, eski Future başka kaynakta görünüm açmasın.
+Somut Firestore veya widget bağımlılığı ekleme. AC-EV-16.10.
+```
+
+### P-EV-16.8 — Ayrılma onayı ve navigasyon
+
+```text
+Kendi satırındaki Evden ayrıl ayrı açık Cupertino onayı açsın. Vazgeç yazma
+çağrısı yapmasın; onay yalnız hâlâ aynı evdeyse VM'ye gitsin. Kişisel kayıtlar
+korunacağı ve yeniden katılım için yeni davet gerektiği açıklansın. Owner
+bu akışla ayrılamasın; mevcut Evi sil'in tüm üyelere etkisi açık kalsın.
+Başarıda evsiz/davet görünümü gelsin. AC-EV-16.10.
+```
+
+### P-EV-16.9 — Ayrılma/satır kabulü ve kalite kapısı
+
+```text
+VM busy/hata/owner/geç sonuç, widget satır hizası/320/2x/uzun ad/onay/iptal
+ve demo rules own/foreign/partial/owner/rejoin/new-home testlerini doğrula.
+Analyze/full suite ve davranış değişmişse normal imzalı iOS kontrolü yap.
+Gerçek kullanıcı üyeliğini test için kaldırma. Canlı manuel kabul ayrı
+kaydedilsin. Yayın ayrı yetkilendirilmiş operasyon olup bu belge denetimi
+deploy yapmaz. AC-EV-16.8…10.
+```
+
+| Kimlik | Ölçülebilir sonuç |
+|---|---|
+| AC-EV-16.8 | Ad/çıkarma eylemi aynı satırda; uzun isim/320 genişlik/2x metinde overflow yok; owner kendi çıkarma düğmesi yok |
+| AC-EV-16.9 | Yalnız doğrulanmış sıradan üye kendisi için atomik üçlü ayrılma yapar; owner/yabancı/yarım işlem ret |
+| AC-EV-16.10 | Ayrılma onayı iptali yazmaz, hata mevcut evi korur, çift istek engellenir; başarıda evsiz olur, kişisel veri korunur ve geçerli yeni üyelik mümkün |
+
+## Çıktılar ve sürüm izi
+
+P-16.5/8: household_page.dart ve widget kanıtları; P-16.6: household port/data/firestore.rules ve demo harness; P-16.7: HouseholdVM/fake/management testleri; P-16.9: testler, kalite ve gerçek sonuç kaydı. Mevcut EV-16.1…4 çıktı kapsamı korunur.
+
+[DEV-017 gerçek yürütme](../DEV-017-uye-satiri-ve-ayrilma.md) v1.1'e aittir. [DEV-018 denetimi](../DEV-018-detayli-sart-ve-pdd-denetimi.md) bu v1.2 düzenlemesidir. Sonraki görevde ilgili tek küçük prompt seçilir; geçmişte çalıştırılmış yeni prompt iddiası yoktur.

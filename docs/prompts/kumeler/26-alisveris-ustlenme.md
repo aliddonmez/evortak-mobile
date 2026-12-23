@@ -1,0 +1,22 @@
+# EV-26 — Ortak alışverişi üstlenme
+
+22 Aralık 2026 · v1.0 · Koddan önce. UR-06/K-06-03, UR-03/12 ve DR-06. Sonraki plan dilimi; öğretmen PDD/katman kuralları ve kullanıcı hedefli test tercihi korunur.
+
+### P-EV-26.1 — Domain, VM ve eski kayıt
+Ortak needed ürüne nullable claimedBy UID ekle; yalnız güncel kişi boş ürünü üstlenir, kendi üstlenmesini bırakır. Başkasının claim'i devralınmaz. Üstlenme alındı değildir; mevcut her güncel üyenin alındı yapması claim'i temizler, yine lazım unclaimed açar. Edit name/quantity claim'i korur; stale form claim/purchase değişimini fark edip reddeder. Personal claim kapalı, kişisel JSON dört eski alanıyla kalır; eski shared wire claimedBy yokken null okunur. AC-EV-26.1/2/3.
+
+### P-EV-26.2 — Backend ve mevcut kart
+Mevcut revision/batch/UID scope ve DEV-024 automatic retry kullanılır. Backend optional field/type/purchased shape, create unclaimed, self claim/release, başkasının claim'ini editle silmeme ve purchase/reset geçişlerini doğrulasın; aynı revision yarışı tek kazanan. Kartta current member adıyla Üstlenen, ayrı Ben üstleniyorum/Üstlenmeyi bırak eylemi, başkasında devralma yok. UI SDK/üyelik kuralı üretmez; main UID ve üye adlarını bağlar. Silme yetkisi ve tarihsel CRUD genişletilmez. AC-EV-26.1/2/3/4.
+
+### P-EV-26.3 — Hedefli kanıt ve teslim
+Yalnız shopping VM/domain/codec/widget ve kişisel shopping akışını kontrol et; yeni doğrudan demo claim/permission/stale/race/legacy kontrolleri, bütün uygulama/security suite'i otomatik açma. Analiz/normal iOS imza/kişisel JSON korunumu; somut kaynak ve kanıt sonrası yalnız Flutter rules yayını. Yeni manuel Ali/Saner/Mert ve offline kabulü ayrı; bildirilmemiş önceki testler kapanmaz. AC-EV-26.1…5.
+
+| Kimlik | Ölçülebilir kabul |
+|---|---|
+| AC-EV-26.1 | Self claim/release ve diğer üyelerde doğru ad; üstlenmek purchase değildir |
+| AC-EV-26.2 | Başkası release/devralma/forged UID yapamaz; stale/race tek revision ile korunur |
+| AC-EV-26.3 | Eski wire/personal JSON, edit koruma ve purchase/reopen claim temizliği doğru |
+| AC-EV-26.4 | Ayrı kart eylemi ve stale form anlaşılır; mevcut görünüm/otomatik pending akışı korunur |
+| AC-EV-26.5 | Hedefli kanıt/yayın/native/veri/manuel sınırı ve şart/PDD kaydı doğru |
+
+Yeni paket/online yol/bağımsız ekran yok. Üstlenen evden ayrılmışsa etiket Eski ev üyesi olur; güncel üye mevcut alındı işlemiyle ürünü sonuçlandırabilir, yeni devralma yetkisi eklenmez. Gerçek yapan geçmişi/FCM ayrı kapsamdır.

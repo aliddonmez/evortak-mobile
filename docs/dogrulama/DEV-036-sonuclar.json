@@ -1,0 +1,78 @@
+{
+  "stage": "DEV-036",
+  "date": "2026-12-23",
+  "scope": "task detail and taskCompletions history",
+  "flutter": {
+    "initialTargetedRun": 113,
+    "finalModuleRun": 20,
+    "overlap": 12,
+    "uniqueTargetedChecks": 121,
+    "note": "Initial task/shopping/reminder regression plus final 13 detail/domain/VM/widget and 7 actual adapter tests; not full application regression."
+  },
+  "backendRegression": [
+    {
+      "suite": "check_task_history_rules.py",
+      "passed": 44
+    },
+    {
+      "suite": "check_task_repeat_rules.py",
+      "passed": 259
+    },
+    {
+      "suite": "check_task_rotation_rules.py",
+      "passed": 41
+    },
+    {
+      "suite": "check_shopping_participation_rules.py",
+      "passed": 34
+    },
+    {
+      "suite": "check_bulk_task_repair_rules.py",
+      "passed": 18
+    }
+  ],
+  "analysis": "clean",
+  "iosBuild": "normal signing succeeded",
+  "deployment": {
+    "project": "evortak-flutter",
+    "target": "firestore:rules",
+    "status": "complete",
+    "sha256": "357d11a091f00a6e0646a79eb797ea1b597841e558eab3053c5bb6d2d9461ac5",
+    "financeBlockUnchanged": true
+  },
+  "nativeUpdate": {
+    "normalSigning": true,
+    "bundleAndFirebaseProjectChecked": true,
+    "simulatedKeychainVerified": true,
+    "codesignVerified": true,
+    "installedWithoutUninstall": true,
+    "launch": "passed",
+    "personalFilesUnchanged": 7
+  },
+  "manual": "pending single Ali/Saner/Mert package",
+  "inventory": {
+    "structures": 8,
+    "screenTypes": 12
+  },
+  "pdd": {
+    "clusters": 35,
+    "prompts": 126,
+    "acceptanceCriteria": 205
+  },
+  "nextModuleStarted": false,
+  "documentation": {
+    "links": 1802,
+    "issues": 0,
+    "conditions": 54,
+    "matrixRows": 54,
+    "pdd": [
+      35,
+      126,
+      205
+    ],
+    "currentInventory": [
+      8,
+      12
+    ]
+  }
+}

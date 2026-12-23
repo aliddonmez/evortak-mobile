@@ -1,0 +1,2 @@
+# DEV-039 — Kullanıcı UI geri bildirimi
+23 Aralık 2026. Kullanıcı bildirim testlerinin geçtiğini söyledi; ad düzenleme satırını büyük, Hesabın başlığını gereksiz ve bildirim girişini sönük buldu. İsim yanında küçük düzenleme eylemi, daha görünür bildirimler ve Bugün zilinden erişim istiyor. [EV-37 v1.0](kumeler/37-hesap-bildirim-ui.md) üç prompt/beş AC koddan önce; mevcut veri/işlev/alarmlar ve öğretmen/PDD düzeni korunur. Hedefli UI/hesap/alarm testleri; backend değişmeden native veri koruyan güncelleme. Sonraki modül başlatılmaz.

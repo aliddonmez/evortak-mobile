@@ -1,0 +1,20 @@
+# EV-37 — Hesap ve bildirim girişinin UI düzeltmesi
+
+23 Aralık 2026 · v1.0, DEV-039 koddan önce. Kullanıcı DEV-038 testlerini geçti bildirdi; bu tur yalnız üç UI isteğidir. AGENTS, UR-01/K-01-05, UR-10/K-10-04, DR-03/07/08 ve mevcut SwiftStyle/HTML referansı korunur. Yeni veri/ekran yok; 10/13 değişmez, backend/alarm kuralları değişmez.
+
+### P-EV-37.1 — Sade hesap kimliği
+Hesabım altında yinelenen Hesabın başlığını kaldır. Adı tek satır bloğunda isim + yanında küçük Düzenle/pencil butonu göster; 44pt erişilebilir dokunma alanı, tooltip ve uzun ad/320/2x sarımı olsun. Aynı AccountNameEditor/save/iptal/UID koruması; ad repository/iş kuralı değişmez. AC-37.1/2.
+### P-EV-37.2 — Görünür ve tekil bildirim girişi
+Ortak NotificationEntry view bileşeniyle Hesabım'da belirgin renkli satır, Bugün zilinde unread badge ve aynı merkeze route. Yerel alarm merkez içindeki mevcut ayrı girişten açılır. Doğrulanmış inbox yoksa zil eski yerel alarm ayarını açar; misafir/verified sınırı korunur. Hesap kaybında route guard eski sayfayı gizler. AC-37.3/4.
+### P-EV-37.3 — Hedefli doğrulama ve sürüm
+Hesap ad editörü/iptal, ortak entry/badge/route/alarm/hesap guard ve 320/2x testleri; etkilenen mevcut hesap/alarm regresyonu + analiz. Backend değişmediğinden rules/full finans paketi/yayın yok. Normal imzalı native update ve kişisel hash; belgeler/iz güncel, kısa görsel kullanıcı kontrolü. AC-37.5.
+
+| Kabul | Ölçülebilir sonuç |
+|---|---|
+| AC-EV-37.1 | Hesabın başlığı ve ayrı büyük ad düzenleme satırı yok; isim yanındaki Düzenle çalışır |
+| AC-EV-37.2 | Uzun ad/320/2x taşmaz, tooltip/44pt korunur, iptal yazmaz |
+| AC-EV-37.3 | Bugün zili doğrulanmış hesapta bildirim merkezini, unread badge'i gösterir; Hesabım girişi belirgin |
+| AC-EV-37.4 | Aynı guarded merkez kullanılır; yerel alarm ayrı erişilir; inbox yoksa eski zil davranışı; OS/bulut tercihleri karışmaz |
+| AC-EV-37.5 | Gerçek hedefli test/analiz/native/veri/belge kanıtı; yeni backend/ekran/yapı sayılmaz |
+
+Çıktı: AccountPage/NotificationEntry/TaskPage/EvOrtakApp composition, ilgili test/docs. Genel uygulamayı baştan tasarlama, backend/OS izni/finans/Swift/Storage/ücretli servis/Git dışarıda.

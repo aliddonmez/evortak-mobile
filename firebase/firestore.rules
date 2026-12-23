@@ -1,0 +1,779 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // P-EV-15.2: only this slice's paths are enabled; all others default-deny.
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+    function verified() {
+      return request.auth != null && request.auth.token.email_verified == true;
+    }
+    function validId(id) {
+      return id is string && id.size() > 0 && id.size() <= 1500 && !id.matches('.*/.*');
+    }
+    function validName(name, minimum, maximum) {
+      return name is string && name.size() >= minimum && name.size() <= maximum
+        && name.matches('^\\S(?:[\\s\\S]*\\S)?$');
+    }
+    // P-EV-16.2: a closed household never grants active membership.
+    function active(home) {
+      return exists(/databases/$(database)/documents/households/$(home))
+        && !get(/databases/$(database)/documents/households/$(home)).data.keys().hasAny(['deletedAt']);
+    }
+    function homeOwner(home) {
+      return member(home) && get(/databases/$(database)/documents/households/$(home)).data.ownerID == request.auth.uid;
+    }
+    function closedAfter(home) {
+      return getAfter(/databases/$(database)/documents/households/$(home)).data.keys().hasAny(['deletedAt']);
+    }
+    function removal(home, uid) {
+      return homeOwner(home) && financeClear(home,uid) && uid != request.auth.uid
+        && !(uid in getAfter(/databases/$(database)/documents/households/$(home)).data.memberIDs);
+    }
+    // P-EV-16.5: voluntary departure can target only this non-owner UID.
+    function leaving(home, uid) {
+      return owner(uid) && member(home) && financeClear(home,uid)
+        && get(/databases/$(database)/documents/households/$(home)).data.ownerID != uid
+        && !(uid in getAfter(/databases/$(database)/documents/households/$(home)).data.memberIDs);
+    }
+    function member(home) {
+      return verified() && active(home)
+        && exists(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current)
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.householdID == home
+        && request.auth.uid in get(/databases/$(database)/documents/households/$(home)).data.memberIDs;
+    }
+    function accepted(token, uid, home) {
+      let previous = get(/databases/$(database)/documents/invitations/$(token)).data;
+      let next = getAfter(/databases/$(database)/documents/invitations/$(token)).data;
+      return token.matches('^[0-9a-f]{64}$')
+        && active(home) && previous.status == 'active' && previous.expiresAt > request.time
+        && previous.householdID == home && currentInvitation(previous)
+        && next.status == 'accepted' && next.usedBy == uid && next.usedAt == request.time;
+    }
+    // P-EV-36.2: recipient-private facts, authenticated by their atomic source.
+    function notificationKey(d) {
+      return d.type+':'+string(d.homeID.size())+':'+d.homeID+':'+d.sourceID+':'+string(d.sourceRevision);
+    }
+    function notificationTask(d) {
+      let p=/databases/$(database)/documents/households/$(d.homeID)/tasks/$(d.sourceID);
+      let existed=exists(p);
+      let old=existed?get(p).data:{};
+      let next=getAfter(p).data;
+      return next._revision==d.sourceRevision
+        && (!existed || old._revision<next._revision)
+        && (d.type=='taskAssigned'
+          ? (!next.done && next.get('assignedTo',null)==d.recipientUID && (!existed || (!old.done && old.get('assignedTo',null)!=d.recipientUID)))
+          : (existed && !old.done && old.get('assignedTo',null)==d.recipientUID
+            && (d.type=='taskClaimed'
+              ? (!next.done && old.get('claimedBy',null)==null && next.get('claimedBy',null)==request.auth.uid)
+              : (d.type=='taskCompleted' && next.done && next.completedBy==request.auth.uid && next.completedAt==request.time))));
+    }
+    function notificationPayment(d) {
+      let p=/databases/$(database)/documents/households/$(d.homeID)/expenses/$(d.sourceID);
+      let old=get(p).data;let next=getAfter(p).data;
+      let e=next.history[next.history.size()-1];
+      let pay=next.payments[e.paymentId];
+      return next.revision==d.sourceRevision && next.revision==old.revision+1
+        && next.history.size()==old.history.size()+1 && next.updatedAt==request.time
+        && e.actor==request.auth.uid && d.type=='payment_'+e.kind
+        && e.kind in ['report','approve','reject','withdraw','requestReversal','acceptReversal','rejectReversal']
+        && ((pay.debtor==request.auth.uid && d.recipientUID==pay.creditor)
+          || (pay.creditor==request.auth.uid && d.recipientUID==pay.debtor));
+    }
+    function notificationJoin(d) {
+      let p=/databases/$(database)/documents/invitations/$(d.sourceID);
+      let old=get(p).data;let next=getAfter(p).data;
+      return d.sourceRevision==1 && old.status=='active' && old.householdID==d.homeID
+        && old.createdBy==d.recipientUID && next.status=='accepted'
+        && next.usedBy==request.auth.uid && next.usedAt==request.time
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.inviteID==d.sourceID
+        && get(/databases/$(database)/documents/households/$(d.homeID)).data.ownerID==d.recipientUID;
+    }
+    function notificationCreate(uid,id) {
+      let d=request.resource.data;
+      return verified() && d.keys().hasOnly(['id','recipientUID','homeID','type','sourceID','sourceRevision','actorUID','createdAt','readAt','hiddenAt'])
+        && d.size()==10 && validId(d.homeID) && validId(d.sourceID) && d.sourceRevision is int && d.sourceRevision>0
+        && d.recipientUID==uid && d.actorUID==request.auth.uid && uid!=request.auth.uid
+        && d.id==id && id==notificationKey(d) && d.createdAt==request.time && d.readAt==null && d.hiddenAt==null
+        && (d.type=='invitationAccepted' ? notificationJoin(d)
+          : (member(d.homeID) && uid in get(/databases/$(database)/documents/households/$(d.homeID)).data.memberIDs
+            && (d.type.matches('^adminTransfer_.*$') ? notificationAdmin(d) : (d.type in ['taskAssigned','taskClaimed','taskCompleted'] ? notificationTask(d) : notificationPayment(d)))));
+    }
+    match /users/{uid}/notifications/{id} {
+      allow read: if verified() && owner(uid);
+      allow create: if notificationCreate(uid,id);
+      allow update: if verified() && owner(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['readAt','hiddenAt'])
+        && (request.resource.data.readAt==resource.data.readAt || (resource.data.readAt==null && request.resource.data.readAt==request.time))
+        && (request.resource.data.hiddenAt==resource.data.hiddenAt || request.resource.data.hiddenAt==null || request.resource.data.hiddenAt==request.time);
+      allow delete: if false;
+    }
+    match /users/{uid}/notificationPreferences/current {
+      allow read: if verified() && owner(uid);
+      allow create, update: if verified() && owner(uid)
+        && request.resource.data.keys().hasOnly(['uid','schemaVersion','revision','inAppEnabled','taskChanges','payments','invitations','updatedAt'])
+        && request.resource.data.size()==8 && request.resource.data.uid==uid && request.resource.data.schemaVersion==1
+        && request.resource.data.revision is int && request.resource.data.revision==(resource==null ? 1 : resource.data.revision+1)
+        && request.resource.data.inAppEnabled is bool && request.resource.data.taskChanges is bool
+        && request.resource.data.payments is bool && request.resource.data.invitations is bool
+        && request.resource.data.updatedAt==request.time;
+      allow delete: if false;
+    }
+    // P-EV-38.2: immutable requests and a single pending household pointer.
+    function adminPath(home,id) {return /databases/$(database)/documents/households/$(home)/adminTransfers/$(id);}
+    function adminMemberKey(uid,home) {
+      let d=get(/databases/$(database)/documents/users/$(uid)/membership/current).data;
+      return d.householdID==home ? d.get('inviteID','') : '!different-home';
+    }
+    function adminFinanceUnchanged(home) {
+      let p=/databases/$(database)/documents/households/$(home)/finance/state;
+      return exists(p)?get(p).data==getAfter(p).data:!existsAfter(p);
+    }
+    function adminCreating(home,id,d) {
+      let p=/databases/$(database)/documents/households/$(home);
+      let old=get(p).data;let next=getAfter(p).data;
+      return homeOwner(home) && d.size()==10
+        && d.keys().hasOnly(['id','homeID','fromUID','toUID','targetMembershipKey','status','revision','createdAt','decidedAt','decidedBy'])
+        && validId(id) && d.id==id && d.homeID==home && d.fromUID==request.auth.uid
+        && validId(d.toUID) && d.toUID!=d.fromUID && d.toUID in old.memberIDs
+        && d.targetMembershipKey is string && d.targetMembershipKey.matches('^([0-9a-f]{64})?$')
+        && d.targetMembershipKey==adminMemberKey(d.toUID,home)
+        && d.status=='pending' && d.revision is int && d.revision==1 && d.createdAt==request.time && d.decidedAt==null && d.decidedBy==null
+        && old.get('adminTransferId',null)==null && next.get('adminTransferId',null)==id && next.ownerID==old.ownerID;
+    }
+    function adminDeciding(home,id,o,d) {
+      let p=/databases/$(database)/documents/households/$(home);
+      let old=get(p).data;let next=getAfter(p).data;
+      return o.status=='pending' && o.revision==1 && old.get('adminTransferId',null)==id && old.ownerID==o.fromUID
+        && d.diff(o).affectedKeys().hasOnly(['status','revision','decidedAt','decidedBy'])
+        && d.revision is int && d.revision==2 && d.decidedAt==request.time && d.decidedBy==request.auth.uid
+        && next.get('adminTransferId',null)==null
+        && (d.status=='cancelled'
+          ? (request.auth.uid==o.fromUID && next.ownerID==old.ownerID && next.get('adminEpoch','')==old.get('adminEpoch',''))
+          : (d.status in ['accepted','rejected'] && request.auth.uid==o.toUID
+            && o.targetMembershipKey==adminMemberKey(request.auth.uid,home)
+            && (d.status=='accepted' ? (next.ownerID==o.toUID && next.get('adminEpoch','')==id)
+              : (next.ownerID==old.ownerID && next.get('adminEpoch','')==old.get('adminEpoch','')))));
+    }
+    function adminPointerOffer(home,old,next) {
+      let id=next.get('adminTransferId',null);
+      let d=getAfter(adminPath(home,id)).data;
+      return validId(id) && old.ownerID==request.auth.uid && !exists(adminPath(home,id))
+        && next.diff(old).affectedKeys().hasOnly(['adminTransferId'])
+        && d.id==id && d.fromUID==old.ownerID && d.homeID==home && d.status=='pending' && d.revision==1;
+    }
+    function adminPointerDecision(home,old,next) {
+      let id=old.adminTransferId;let o=get(adminPath(home,id)).data;let d=getAfter(adminPath(home,id)).data;
+      return next.get('adminTransferId',null)==null && o.status=='pending' && o.fromUID==old.ownerID
+        && d.revision==2 && d.decidedAt==request.time && d.decidedBy==request.auth.uid
+        && (d.status=='accepted'
+          ? (request.auth.uid==o.toUID && next.ownerID==o.toUID && next.get('adminEpoch','')==id)
+          : (next.ownerID==old.ownerID && next.get('adminEpoch','')==old.get('adminEpoch','')
+            && ((d.status=='rejected' && request.auth.uid==o.toUID) || (d.status=='cancelled' && request.auth.uid==o.fromUID))));
+    }
+    function adminHomeChange(home) {
+      let old=resource.data;let next=request.resource.data;
+      return member(home) && next.diff(old).affectedKeys().hasOnly(['adminTransferId','ownerID','adminEpoch'])
+        && next.diff(old).affectedKeys().hasAny(['adminTransferId']) && adminFinanceUnchanged(home)
+        && (old.get('adminTransferId',null)==null ? adminPointerOffer(home,old,next) : adminPointerDecision(home,old,next));
+    }
+    match /households/{home}/adminTransfers/{id} {
+      allow read: if member(home);
+      allow create: if adminCreating(home,id,request.resource.data);
+      allow update: if member(home) && adminDeciding(home,id,resource.data,request.resource.data);
+      allow delete: if false;
+    }
+    // P-EV-38.3: old manager capabilities cannot revive after an A->B->A cycle.
+    function currentInvitation(d) {
+      let h=get(/databases/$(database)/documents/households/$(d.householdID)).data;
+      return d.createdBy==h.ownerID && d.get('ownerEpoch','')==h.get('adminEpoch','');
+    }
+    function notificationAdmin(d) {
+      let p=adminPath(d.homeID,d.sourceID);let next=getAfter(p).data;
+      return next.revision==d.sourceRevision && d.type=='adminTransfer_'+next.status
+        && (d.sourceRevision==1
+          ? (!exists(p) && next.status=='pending' && next.fromUID==request.auth.uid && next.toUID==d.recipientUID && next.createdAt==request.time)
+          : (get(p).data.status=='pending' && next.revision==2 && next.decidedBy==request.auth.uid && next.decidedAt==request.time
+            && (next.status=='cancelled' ? d.recipientUID==next.toUID : (next.status in ['accepted','rejected'] && d.recipientUID==next.fromUID))));
+    }
+    // BEGIN EV-31 FINANCE
+    function financeMember(home) {
+      return verified() && financeMembership(home);
+    }
+    function financeMembership(home) {
+      let uid=request.auth.uid;
+      let h=get(/databases/$(database)/documents/households/$(home)).data;
+      let m=get(/databases/$(database)/documents/users/$(uid)/membership/current).data;
+      return m.householdID==home && !h.keys().hasAny(['deletedAt']) && uid in h.memberIDs;
+    }
+    function financePath(home) { return /databases/$(database)/documents/households/$(home)/finance/state; }
+    function financeClear(home, uid) {
+      return !exists(financePath(home)) || get(financePath(home)).data.counts.get(uid,0) == 0;
+    }
+    function financeAllClear(home) {
+      return !exists(financePath(home)) || get(financePath(home)).data.counts.values().toSet().hasOnly([0]);
+    }
+    function expensePath(home, id) { return /databases/$(database)/documents/households/$(home)/expenses/$(id); }
+    function emptyMoney(m) { return m is map && m.values().toSet().hasOnly([0]); }
+    function monthDays(y,m) { return m==2 ? ((y%400==0 || (y%4==0 && y%100!=0)) ? 29 : 28) : (m in [4,6,9,11] ? 30 : 31); }
+    function fDate(d) {
+      return d.year is int && d.month is int && d.day is int && d.anchor is int
+        && ((d.year==0 && d.month==0 && d.day==0 && !d.monthly && d.anchor==0)
+          || (d.year>=2000 && d.year<=2100 && d.month>=1 && d.month<=12 && d.day>=1 && d.day<=monthDays(d.year,d.month) && d.anchor>=1 && d.anchor<=31));
+    }
+    function fAllocationAt(d,i) {
+      let uid=d.participants[i];let amount=d.shares[uid];let through=d.cumulative[i];
+      let before=i==0?0:d.cumulative[i-1];let first=d.shares[d.participants[0]];
+      let prior=i==0?amount:d.shares[d.participants[i-1]];
+      return validName(d.names[uid],1,200) && amount is int && amount>=0 && through is int && through==before+amount
+        && (d.split=='custom' || (amount in [first,first-1] && amount<=prior))
+        && (uid==d.payer || ((uid in d.locks)==(d.paid && !d.cancelled && amount>0)));
+    }
+    function fAllocation(d) {
+      return d.participants.size()>0 && d.total>0 && d.total<=9007199254740991
+        && d.cumulative[d.cumulative.size()-1]==d.total
+        && ((d.payer in d.locks)==(d.locks.removeAll([d.payer]).size()>0));
+    }
+    function fShape(d,id) {
+      return d.size()==31
+        && d.id==id && d.names is map && d.names.size()<=1000 && d.names.values().join('').size()<=40000
+        && d.participants.size()<=12 && d.participants.toSet().size()==d.participants.size()
+        && d.shares.keys().toSet()==d.participants.toSet() && d.cumulative.size()==d.participants.size()
+        && d.split in ['equal','custom'] && d.total is int && d.monthly is bool
+        && d.payments.size()<=500 && d.locks.size()<=13 && d.locks.toSet().size()==d.locks.size() && d.locks.hasOnly(d.participants.concat([d.payer]))
+        && d.revision is int && validId(d.lastOp) && d.updatedAt==request.time
+        && (!d.draft || (!d.paid && d.total==0 && d.participants.size()==0 && d.locks.size()==0));
+    }
+    function fDetails(d) {
+      return validName(d.names[d.creator],1,200) && validName(d.names[d.payer],1,200) && validName(d.title,1,500) && d.category in ['Market','Aidat','Elektrik','Su','Doğalgaz','İnternet','Diğer']
+        && d.names.keys().hasAll(d.participants.concat([d.creator,d.payer])) && !d.names.values().hasAny(['']) && fDate(d);
+    }
+    function fEvent(d,old) {
+      let e=d.history[d.history.size()-1];
+      return e.keys().hasOnly(['op','actor','kind','requestKey','paymentId','at']) && e.op==d.lastOp && e.actor==request.auth.uid
+        && d.history.size()<=1000 && d.opIds.size()==d.history.size() && e.requestKey is string && e.requestKey.size()<=20000 && e.paymentId is string && e.at is int && e.at>=0
+        && !(e.op in old.get('opIds',[])) && d.opIds==old.get('opIds',[]).concat([e.op])
+        && d.history==old.get('history',[]).concat([e]) && d.revision==old.get('revision',0)+1;
+    }
+    function fProofPath(home,id,i) {return /databases/$(database)/documents/households/$(home)/financeChecks/$(id+'_'+string(i));}
+    function fProofEnd(home,d,old) {
+      let n=d.participants.size()>old.participants.size()?d.participants.size():old.participants.size();
+      return n==0 ? true : getAfter(fProofPath(home,d.id,n-1)).data.operation==d.lastOp;
+    }
+    function fNextState(home,d,old) {
+      let path=financePath(home);let after=getAfter(path).data;
+      let previous=exists(path)?get(path).data:{'revision':0,'counts':{}};
+      let kind=d.history[d.history.size()-1].kind;
+      return after.lastOp==d.lastOp && after.expenseId==d.id && after.revision==previous.revision+1
+        && fCounter(d.payer,previous.counts,after.counts,old.locks,d.locks)
+        && (old.payer==d.payer || fCounter(old.payer,previous.counts,after.counts,old.locks,d.locks))
+        && (kind in ['create','edit','cancel','billPaid','prepare'] ? fProofEnd(home,d,old) : getAfter(fProofPath(home,d.id,-1)).data.operation==d.lastOp);
+    }
+    function fParties(home,d) { return get(/databases/$(database)/documents/households/$(home)).data.memberIDs.hasAll(d.participants.concat([d.payer])); }
+    function fNoPayments(d) { return emptyMoney(d.approved) && emptyMoney(d.pending) && emptyMoney(d.reversing); }
+    function fNextBill(home,d,id) {
+      let p=get(expensePath(home,d.base)).data;
+      let m=p.month==12?1:p.month+1;
+      let y=p.year+(p.month==12?1:0);
+      return p.creator==request.auth.uid && p.monthly && !p.draft && !p.cancelled
+        && d.series==p.series && d.title==p.title && d.category==p.category && d.payer==p.payer
+        && d.year==y && d.month==m && d.anchor==p.anchor && d.day==(p.anchor<monthDays(y,m)?p.anchor:monthDays(y,m))
+        && d.monthly && d.split=='equal' && id==p.series+'_'+string(y)+'_'+string(m) && d.draft && d.total==0 && !d.paid;
+    }
+    function fBalance(new,old,uid,field,delta) {
+      return new[field].diff(old[field]).affectedKeys().hasOnly([uid]) && new[field].get(uid,0) is int
+        && new[field].get(uid,0)>=0 && new[field].get(uid,0)==old[field].get(uid,0)+delta;
+    }
+    function fPayment(home,d,o) {
+      let e=d.history[d.history.size()-1]; let id=e.paymentId;
+      let p=d.payments[id]; let before=o.payments.get(id,{}); let kind=e.kind;
+      let amount=p.amount; let uid=p.debtor;
+      let approvedDelta=kind=='approve'?amount:(kind=='acceptReversal'?-amount:0);
+      let pendingDelta=kind=='report'?amount:(kind in ['approve','reject','withdraw']?-amount:0);
+      let reverseDelta=kind=='requestReversal'?1:(kind in ['acceptReversal','rejectReversal']?-1:0);
+      return d.payments.diff(o.payments).affectedKeys().hasOnly([id]) && validId(id)
+        && p.keys().hasOnly(['id','debtor','creditor','amount','status','reversal','requester','revision']) && p.id==id
+        && p.debtor!=p.creditor && p.creditor==d.payer && p.debtor in d.participants
+        && get(/databases/$(database)/documents/households/$(home)).data.memberIDs.hasAll([p.debtor,p.creditor])
+        && amount is int && amount>0 && amount<=d.shares[uid] && p.revision is int
+        && p.status in ['pending','approved','rejected','withdrawn','reversed'] && p.reversal in ['none','pending','rejected','accepted'] && p.requester is string
+        && ((kind=='report' && !(id in o.payments) && p.debtor==request.auth.uid && p.status=='pending' && p.reversal=='none' && p.requester=='' && p.revision==0 && amount<=o.shares[uid]-o.approved.get(uid,0)-o.pending.get(uid,0))
+          || (id in o.payments && p.id==before.id && p.debtor==before.debtor && p.creditor==before.creditor && amount==before.amount && p.revision==before.revision+1 && (
+            (kind in ['approve','reject','withdraw'] && before.status=='pending' && p.reversal==before.reversal && p.requester==before.requester
+              && ((kind=='approve' && request.auth.uid==p.creditor && p.status=='approved') || (kind=='reject' && request.auth.uid==p.creditor && p.status=='rejected') || (kind=='withdraw' && request.auth.uid==p.debtor && p.status=='withdrawn')))
+            || (kind=='requestReversal' && before.status=='approved' && before.reversal!='pending' && request.auth.uid in [p.debtor,p.creditor] && p.status=='approved' && p.reversal=='pending' && p.requester==request.auth.uid)
+            || (kind in ['acceptReversal','rejectReversal'] && before.status=='approved' && before.reversal=='pending' && request.auth.uid in [p.debtor,p.creditor] && request.auth.uid!=before.requester && p.requester==before.requester && ((kind=='acceptReversal' && p.status=='reversed' && p.reversal=='accepted') || (kind=='rejectReversal' && p.status=='approved' && p.reversal=='rejected')))
+          )))
+        && fBalance(d,o,uid,'approved',approvedDelta) && fBalance(d,o,uid,'pending',pendingDelta) && fBalance(d,o,uid,'reversing',reverseDelta)
+        && d.approved.get(uid,0)+d.pending.get(uid,0)<=d.shares[uid]
+        && d.locks.removeAll([uid,d.payer])==o.locks.removeAll([uid,d.payer])
+        && ((uid in d.locks)==(d.approved.get(uid,0)<d.shares[uid] || d.reversing.get(uid,0)>0))
+        && ((d.payer in d.locks)==(d.locks.removeAll([d.payer]).size()>0));
+    }
+    function fCreate(home,id,d) { return d.creator==request.auth.uid && d.names.keys().hasOnly(d.participants.concat([d.creator,d.payer])) && !d.cancelled
+        && d.payments=={} && d.approved=={} && d.pending=={} && d.reversing=={}
+        && fParties(home,d) && fDetails(d)
+        && ((d.history[0].kind=='create' && !d.draft && d.base=='' && d.series==id && (!d.paid || d.payer==request.auth.uid) && fAllocation(d))
+          || (d.history[0].kind=='prepare' && fNextBill(home,d,id))); }
+    function fChange(home,id,d,o) { return !o.cancelled && (
+          (d.history[d.history.size()-1].kind=='edit' && o.creator==request.auth.uid && fNoPayments(o)
+            && d.diff(o).affectedKeys().hasOnly(['title','category','payer','names','participants','shares','cumulative','total','split','year','month','day','monthly','anchor','draft','approved','pending','reversing','locks','revision','history','opIds','lastOp','updatedAt'])
+            && d.names.diff(o.names).affectedKeys().hasOnly(d.participants.concat([d.creator,d.payer])) && !d.draft && d.approved=={} && d.pending=={} && d.reversing=={}
+            && (o.base=='' || (d.year==o.year && d.month==o.month))
+            && fDetails(d) && (!o.paid || d.payer==o.payer || d.payer==request.auth.uid) && fParties(home,d) && fAllocation(d))
+          || (d.history[d.history.size()-1].kind=='cancel' && o.creator==request.auth.uid && fNoPayments(o) && d.cancelled && d.locks.size()==0
+            && d.diff(o).affectedKeys().hasOnly(['cancelled','locks','revision','history','opIds','lastOp','updatedAt']))
+          || (d.history[d.history.size()-1].kind=='billPaid' && o.payer==request.auth.uid && !o.paid && !o.draft && d.paid
+            && d.diff(o).affectedKeys().hasOnly(['paid','locks','revision','history','opIds','lastOp','updatedAt']) && fParties(home,d) && fAllocation(d))
+          || (o.paid && !o.draft
+            && d.diff(o).affectedKeys().hasOnly(['payments','approved','pending','reversing','locks','revision','history','opIds','lastOp','updatedAt'])
+            && getAfter(fProofPath(home,id,-1)).data.operation==d.lastOp)
+        ); }
+    match /households/{home}/expenses/{id} {
+      allow read: if financeMember(home);
+      allow create: if financeMember(home) && fShape(request.resource.data,id) && fEvent(request.resource.data,{})
+        && fNextState(home,request.resource.data,{'participants':[],'payer':request.resource.data.payer,'locks':[]})
+        && getAfter(fProofPath(home,id,-2)).data.operation==request.resource.data.lastOp;
+      allow update: if financeMember(home) && fShape(request.resource.data,id) && fEvent(request.resource.data,resource.data)
+        && fNextState(home,request.resource.data,resource.data)
+        && getAfter(fProofPath(home,id,-2)).data.operation==request.resource.data.lastOp;
+      allow delete: if false;
+    }
+    function fCounter(uid,before,after,oldLocks,newLocks) {
+      let n=after.get(uid,0);let previous=before.get(uid,0);
+      return n is int && n>=0 && n==previous+(uid in newLocks?1:0)-(uid in oldLocks?1:0);
+    }
+    match /households/{home}/finance/{id} {
+      allow read: if financeMember(home);
+      function stateChange() {
+        let d=request.resource.data;
+        let path=expensePath(home,d.expenseId);
+        let e=getAfter(path).data;
+        let old=exists(path)?get(path).data:{'locks':[],'participants':[],'payer':e.payer,'revision':0,'lastOp':''};
+        let previous=exists(financePath(home))?get(financePath(home)).data:{'counts':{},'revision':0};
+        let oldCounts=previous.counts;
+        return id=='state' && d.keys().hasOnly(['revision','expenseId','lastOp','counts']) && d.revision is int && d.revision==previous.revision+1
+          && d.counts is map && validId(d.expenseId) && e.id==d.expenseId && e.lastOp==d.lastOp && e.revision==old.revision+1 && e.lastOp!=old.lastOp
+          && (e.history[e.history.size()-1].kind in ['create','edit','cancel','billPaid','prepare']
+            ? d.counts.diff(oldCounts).affectedKeys().hasOnly(old.participants.concat(e.participants).concat([old.payer,e.payer]))
+            : d.counts.diff(oldCounts).affectedKeys().hasOnly([e.payer,e.payments[e.history[e.history.size()-1].paymentId].debtor]));
+      }
+      allow create, update: if financeMember(home) && stateChange();
+      allow delete: if false;
+    }
+    match /households/{home}/financeChecks/{check} {
+      function proof() {
+        let p=request.resource.data;let path=expensePath(home,p.expenseId);let e=getAfter(path).data;
+        let old=exists(path)?get(path).data:{'participants':[],'locks':[],'revision':0};
+        let i=p.index;let n=e.participants.size()>old.participants.size()?e.participants.size():old.participants.size();
+        let before=exists(financePath(home))?get(financePath(home)).data.counts:{};
+        let after=getAfter(financePath(home)).data.counts;
+        let kind=e.history[e.history.size()-1].kind;
+        return p.size()==3 && p.index is int && i>=0 && i<n && i<12 && p.operation==e.lastOp && e.revision==old.revision+1
+          && kind in ['create','edit','cancel','billPaid'] && check==p.expenseId+'_'+string(i)
+          && (i==0?true:getAfter(fProofPath(home,p.expenseId,i-1)).data.operation==p.operation)
+          && (i<e.participants.size() && kind!='cancel'?fAllocationAt(e,i):true)
+          && (i<old.participants.size()?fCounter(old.participants[i],before,after,old.locks,e.locks):true)
+          && (i<e.participants.size()?fCounter(e.participants[i],before,after,old.locks,e.locks):true);
+      }
+      function paymentProof() {
+        let p=request.resource.data;let e=getAfter(expensePath(home,p.expenseId)).data;let old=get(expensePath(home,p.expenseId)).data;
+        let before=get(financePath(home)).data.counts;let after=getAfter(financePath(home)).data.counts;
+        let debtor=e.payments[e.history[e.history.size()-1].paymentId].debtor;
+        return p.size()==3 && p.index==-1 && check==p.expenseId+'_-1' && p.operation==e.lastOp && e.revision==old.revision+1
+          && fPayment(home,e,old) && fCounter(debtor,before,after,old.locks,e.locks) && fCounter(e.payer,before,after,old.locks,e.locks);
+      }
+      function lifecycleProof() {
+        let p=request.resource.data;let path=expensePath(home,p.expenseId);let e=getAfter(path).data;
+        return p.size()==3 && p.index==-2 && check==p.expenseId+'_-2' && p.operation==e.lastOp
+          && (exists(path) ? (e.revision==get(path).data.revision+1 && fChange(home,p.expenseId,e,get(path).data)) : (e.revision==1 && fCreate(home,p.expenseId,e)));
+      }
+      allow create,update: if financeMember(home) && (request.resource.data.index==-2 ? lifecycleProof() : (request.resource.data.index==-1 ? paymentProof() : proof()));
+      allow delete,read: if false;
+    }
+    // END EV-31 FINANCE
+    match /users/{uid}/membership/current {
+      allow get: if owner(uid);
+      allow create: if owner(uid) && verified()
+        && validId(request.resource.data.householdID)
+        && (
+          (request.resource.data.keys().hasOnly(['householdID'])
+            && !exists(/databases/$(database)/documents/households/$(request.resource.data.householdID))
+            && getAfter(/databases/$(database)/documents/households/$(request.resource.data.householdID)).data.ownerID == uid
+            && getAfter(/databases/$(database)/documents/households/$(request.resource.data.householdID)).data.memberIDs == [uid])
+          ||
+          (request.resource.data.keys().hasAll(['householdID', 'inviteID'])
+            && request.resource.data.keys().hasOnly(['householdID', 'inviteID'])
+            && request.resource.data.inviteID is string
+            && accepted(request.resource.data.inviteID, uid, request.resource.data.householdID)
+            && uid in getAfter(/databases/$(database)/documents/households/$(request.resource.data.householdID)).data.memberIDs)
+        );
+      // P-EV-16.2: self cleanup of closed homes, or atomic owner removal only.
+      allow get: if verified() && homeOwner(resource.data.householdID);
+      allow delete: if verified() && (
+        (owner(uid) && (closedAfter(resource.data.householdID)))
+        || removal(resource.data.householdID, uid)
+        || (leaving(resource.data.householdID, uid)
+          && !existsAfter(/databases/$(database)/documents/households/$(resource.data.householdID)/members/$(uid)))
+      );
+    }
+    match /households/{home} {
+      // Existing members may read the closing marker to clear their own pointer.
+      allow get: if verified()
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.householdID == home
+        && request.auth.uid in resource.data.memberIDs;
+      allow create: if verified()
+        && request.resource.data.keys().hasAll(['name', 'ownerID', 'memberIDs', 'createdAt'])
+        && request.resource.data.keys().hasOnly(['name', 'ownerID', 'memberIDs', 'createdAt'])
+        && validName(request.resource.data.name, 2, 60)
+        && request.resource.data.ownerID == request.auth.uid
+        && request.resource.data.memberIDs == [request.auth.uid]
+        && request.resource.data.createdAt == request.time
+        && !exists(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current)
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.householdID == home;
+      allow update: if verified()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIDs'])
+        && !(request.auth.uid in resource.data.memberIDs)
+        && request.resource.data.memberIDs == resource.data.memberIDs.concat([request.auth.uid])
+        && !exists(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current)
+        && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.householdID == home
+        && accepted(getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.inviteID, request.auth.uid, home);
+      // P-EV-16.2: removing exactly one non-owner requires both related deletions.
+      function ownerRemovesMember() {
+        let next = request.resource.data.memberIDs;
+        let removed = resource.data.memberIDs.removeAll(next);
+        return homeOwner(home)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIDs'])
+          && removed.size() == 1 && removed[0] != request.auth.uid && financeClear(home,removed[0])
+          && next == resource.data.memberIDs.removeAll(removed)
+          && get(/databases/$(database)/documents/users/$(removed[0])/membership/current).data.householdID == home
+          && !existsAfter(/databases/$(database)/documents/users/$(removed[0])/membership/current)
+          && !existsAfter(/databases/$(database)/documents/households/$(home)/members/$(removed[0]));
+      }
+      // P-EV-38.2: role/lock updates are authorized by their atomic request.
+      allow update: if adminHomeChange(home);
+      // P-EV-16.5: list removal alone is insufficient to leave.
+      allow update: if verified() && leaving(home, request.auth.uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['memberIDs'])
+        && request.resource.data.memberIDs == resource.data.memberIDs.removeAll([request.auth.uid])
+        && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current)
+        && !existsAfter(/databases/$(database)/documents/households/$(home)/members/$(request.auth.uid));
+      allow update: if verified() && ownerRemovesMember();
+      allow update: if homeOwner(home) && financeAllClear(home)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deletedAt'])
+        && request.resource.data.deletedAt == request.time
+        && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current);
+
+    }
+    match /households/{home}/members/{uid} {
+      allow read: if member(home);
+      allow delete: if verified() && (removal(home, uid) || leaving(home, uid))
+        && !existsAfter(/databases/$(database)/documents/users/$(uid)/membership/current);
+      allow create, update: if member(home) && owner(uid)
+        && request.resource.data.keys().hasOnly(['displayName'])
+        && validName(request.resource.data.displayName, 1, 40);
+    }
+    // P-EV-34.2: task and historical fact must commit at the same revision.
+    function completionPath(home,id) { return /databases/$(database)/documents/households/$(home)/taskCompletions/$(id); }
+    function historyCompleted(home,id,next) {
+      return next.get('completionId',null)==id+'_'+string(next._revision)
+        && getAfter(/databases/$(database)/documents/households/$(home)/tasks/_state).data.get('historyTaskId',null)==id;
+    }
+    function historyUndone(home,id,old,next) {
+      return next.get('completionId',null)==null && (old.get('completionId',null)==null ||
+        getAfter(/databases/$(database)/documents/households/$(home)/tasks/_state).data.get('historyTaskId',null)==id);
+    }
+    function historyState(home,d) {
+      let id=d.get('historyTaskId',null);
+      return id==null || (validId(id) && historyStateLink(home,id,d.revision));
+    }
+    function historyStateLink(home,id,revision) {
+      let path=/databases/$(database)/documents/households/$(home)/tasks/$(id);
+      let old=get(path).data;let next=getAfter(path).data;
+      return next._revision==revision &&
+        ((!old.done && next.done && historyStateComplete(home,id,next,revision)) ||
+          (old.done && !next.done && old.get('completionId',null)!=null && historyStateUndo(home,id,old.completionId,revision)));
+    }
+    function historyStateComplete(home,id,next,revision) {
+      let h=getAfter(completionPath(home,next.completionId)).data;
+      return h.taskId==id && h.createdRevision==revision && h.revision==revision
+        && h.completedAt==request.time && h.completedBy==request.auth.uid && h.undoneAt==null;
+    }
+    function historyStateUndo(home,id,event,revision) {
+      let h=getAfter(completionPath(home,event)).data;
+      return h.taskId==id && h.revision==revision && h.undoneAt==request.time && h.undoneBy==request.auth.uid;
+    }
+    match /households/{home}/taskCompletions/{event} {
+      function taskPath(id) {return /databases/$(database)/documents/households/$(home)/tasks/$(id);}
+      function revision(n) {
+        let path=taskPath('_state');
+        return n is int && n==(exists(path)?get(path).data.revision+1:1) && n==getAfter(path).data.revision;
+      }
+      function creating() {
+        let d=request.resource.data;let old=get(taskPath(d.taskId)).data;let next=getAfter(taskPath(d.taskId)).data;
+        return d.size()==16 && d.keys().hasOnly(['id','taskId','title','assignedTo','claimedBy','completedBy','completedByName','dueAt','repetition','rotationMemberIds','rotationIndex','completedAt','undoneAt','undoneBy','createdRevision','revision'])
+          && validId(event) && validId(d.taskId) && d.id==event && event==d.taskId+'_'+string(d.createdRevision)
+          && revision(d.revision) && d.createdRevision==d.revision
+          && !old.done && next.done && next.get('completionId',null)==event && next._revision==d.revision
+          && d.title==old.title && d.dueAt==old.dueAt
+          && d.assignedTo==old.get('assignedTo',null) && d.claimedBy==old.get('claimedBy',null)
+          && d.repetition==old.get('repetition',null) && d.rotationMemberIds==old.get('rotationMemberIds',null) && d.rotationIndex==old.get('rotationIndex',null)
+          && d.completedBy==request.auth.uid && d.completedBy==next.completedBy && d.completedByName==next.completedByName
+          && d.completedAt==request.time && d.completedAt==next.completedAt && d.undoneAt==null && d.undoneBy==null;
+      }
+      function undoing() {
+        let old=resource.data;let d=request.resource.data;
+        let before=get(taskPath(old.taskId)).data;let next=getAfter(taskPath(old.taskId)).data;
+        return old.undoneAt==null && d.diff(old).affectedKeys().hasOnly(['undoneAt','undoneBy','revision'])
+          && revision(d.revision) && d.undoneAt==request.time && d.undoneBy==request.auth.uid
+          && before.done && before.get('completionId',null)==event && !next.done && next.get('completionId',null)==null && next._revision==d.revision;
+      }
+      allow read: if member(home);
+      allow create: if member(home) && creating();
+      allow update: if member(home) && undoing();
+      allow delete: if false;
+    }
+    // P-EV-21.2: reciprocal recurring occurrences in one revision-protected batch.
+    match /households/{home}/tasks/{task} {
+      function nextTaskRevision() {
+        let path = /databases/$(database)/documents/households/$(home)/tasks/_state;
+        let next = getAfter(path).data;
+        return next.keys().hasAll(['schemaVersion', 'revision'])
+          && next.keys().hasOnly(['schemaVersion', 'revision','historyTaskId'])
+          && next.schemaVersion == 1 && next.revision is int && next.revision > 0
+          && next.revision == (exists(path) ? get(path).data.revision + 1 : 1);
+      }
+      function taskShape() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['id','title','dueAt','done','completedAt','completedBy','completedByName','_revision'])
+          && data.keys().hasOnly(['id','title','dueAt','done','completedAt','completedBy','completedByName','_revision','assignedTo','claimedBy','repetition','nextTaskId','previousTaskId','rotationMemberIds','rotationIndex','completionId'])
+          && validId(task) && data.id == task && validName(data.title,1,500)
+          && (data.dueAt == null || data.dueAt is timestamp) && data.done is bool
+          && (data.get('assignedTo',null) == null || validId(data.assignedTo))
+          && (data.get('claimedBy',null) == null || (!data.done && validId(data.claimedBy)))
+          && (data.get('repetition',null) == null || (data.repetition in ['daily','weekly'] && data.dueAt is timestamp))
+          && (data.get('nextTaskId',null) == null || (data.done && data.get('repetition',null) != null && validId(data.nextTaskId) && data.nextTaskId != task))
+          && (data.get('previousTaskId',null) == null || (validId(data.previousTaskId) && data.previousTaskId != task))
+          && (data.get('completionId',null) == null || (data.done && validId(data.completionId)))
+          && rotationShape(data)
+          && data._revision is int
+          && data._revision == getAfter(/databases/$(database)/documents/households/$(home)/tasks/_state).data.revision;
+      }
+      function openTask() {
+        let data = request.resource.data;
+        return !data.done && data.completedAt == null && data.completedBy == null && data.completedByName == null;
+      }
+      // P-EV-19.3: retained former-member references grant no membership.
+      function validAssignee(retainOld) {
+        let id = request.resource.data.get('assignedTo',null);
+        return id == null || id in get(/databases/$(database)/documents/households/$(home)).data.memberIDs
+          || (retainOld && id == resource.data.get('assignedTo',null));
+      }
+      function sameAssignment() {
+        return request.resource.data.get('assignedTo',null) == resource.data.get('assignedTo',null);
+      }
+      function claimTransition() {
+        let old = resource.data.get('claimedBy',null);
+        let next = request.resource.data.get('claimedBy',null);
+        return !resource.data.done && openTask() && sameAssignment()
+          && sameLinksAndRepeat() && sameRotation()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['claimedBy','_revision','assignedTo','repetition','nextTaskId','previousTaskId','rotationMemberIds','rotationIndex'])
+          && ((old == null && next == request.auth.uid) || (old == request.auth.uid && next == null));
+      }
+      function completing() {
+        let data = request.resource.data;
+        return !resource.data.done && data.done && historyCompleted(home,task,data) && data.title == resource.data.title && data.dueAt == resource.data.dueAt
+          && sameAssignment() && samePrevious() && sameRepeat() && sameRotation() && validRotationMembers(false) && data.get('claimedBy',null) == null
+          && (resource.data.get('repetition',null) == null ? data.get('nextTaskId',null) == null : validSuccessor(data.nextTaskId))
+          && data.completedAt == request.time && data.completedBy == request.auth.uid
+          && (data.completedByName == null || (validName(data.completedByName,1,40)
+            && data.completedByName == get(/databases/$(database)/documents/households/$(home)/members/$(request.auth.uid)).data.displayName));
+      }
+      // P-EV-23.2: structural history is readable; active members gate new/advanced turns.
+      function noRotation(data) { return data.get('rotationMemberIds',null) == null && data.get('rotationIndex',null) == null; }
+      function rotationShape(data) {
+        let order = data.get('rotationMemberIds',null);
+        let index = data.get('rotationIndex',null);
+        return noRotation(data) || (order is list && order.size() >= 2 && order.size() <= 50
+          && order.toSet().size() == order.size() && index is int && index >= 0 && index < order.size()
+          && data.get('assignedTo',null) == order[index] && data.get('repetition',null) in ['daily','weekly'] && data.dueAt is timestamp);
+      }
+      function sameRotation() {
+        return request.resource.data.get('rotationMemberIds',null) == resource.data.get('rotationMemberIds',null)
+          && request.resource.data.get('rotationIndex',null) == resource.data.get('rotationIndex',null);
+      }
+      function validRotationMembers(retainOld) {
+        let order = request.resource.data.get('rotationMemberIds',null);
+        return order == null || get(/databases/$(database)/documents/households/$(home)).data.memberIDs.hasAll(order)
+          || (retainOld && sameRotation());
+      }
+      function successorRotation(parent, child) {
+        let order = parent.get('rotationMemberIds',null);
+        return order == null ? (noRotation(child) && child.get('assignedTo',null) == parent.get('assignedTo',null))
+          : (child.get('rotationMemberIds',null) == order && child.get('rotationIndex',-1) == (parent.rotationIndex+1)%order.size()
+            && child.get('assignedTo',null) == order[child.rotationIndex]);
+      }
+      function taskPath(id) { return /databases/$(database)/documents/households/$(home)/tasks/$(id); }
+      function sameRepeat() { return request.resource.data.get('repetition',null) == resource.data.get('repetition',null); }
+      function samePrevious() { return request.resource.data.get('previousTaskId',null) == resource.data.get('previousTaskId',null); }
+      function sameLinksAndRepeat() {
+        return samePrevious() && sameRepeat() && request.resource.data.get('nextTaskId',null) == resource.data.get('nextTaskId',null);
+      }
+      function validSuccessor(id) {
+        let child = getAfter(taskPath(id)).data;
+        let parent = request.resource.data;
+        return !exists(taskPath(id)) && child.get('previousTaskId',null) == task
+          && !child.done && child.title == parent.title && child.dueAt > parent.dueAt
+          && child.get('repetition',null) == parent.get('repetition',null)
+          && successorRotation(parent, child)
+          && child.get('claimedBy',null) == null && child.get('nextTaskId',null) == null
+          && child._revision == parent._revision;
+      }
+      function validPredecessor(id) {
+        let old = get(taskPath(id)).data;
+        let parent = getAfter(taskPath(id)).data;
+        let child = request.resource.data;
+        return !old.done && parent.done && parent.get('nextTaskId',null) == task
+          && old.get('repetition',null) != null && parent.get('repetition',null) == old.get('repetition',null)
+          && parent.completedBy == request.auth.uid && parent.completedAt == request.time
+          && child.title == parent.title && child.dueAt > parent.dueAt
+          && child.get('repetition',null) == parent.get('repetition',null)
+          && successorRotation(parent, child)
+          && child._revision == parent._revision;
+      }
+      function detachedPrevious() {
+        let old = resource.data.get('previousTaskId',null);
+        return samePrevious() || (old != null && request.resource.data.get('previousTaskId',null) == null && !existsAfter(taskPath(old)));
+      }
+      function undoChild(id) {
+        let child = get(taskPath(id)).data;
+        let next = request.resource.data;
+        return child.get('previousTaskId',null) == task && !child.done && !existsAfter(taskPath(id))
+          && next.title == child.title && next.get('repetition',null) == child.get('repetition',null)
+          && (next.dueAt == child.dueAt || next.dueAt == resource.data.dueAt);
+      }
+      function undoing() {
+        let next = request.resource.data;
+        let child = resource.data.get('nextTaskId',null);
+        return resource.data.done && openTask() && historyUndone(home,task,resource.data,next) && sameAssignment() && samePrevious()
+          && next.get('claimedBy',null) == null && next.get('nextTaskId',null) == null
+          && (next.get('repetition',null) == null ? noRotation(next) : sameRotation())
+          && (child == null ? (next.title == resource.data.title && next.dueAt == resource.data.dueAt && sameRepeat()) : undoChild(child));
+      }
+      function completedMaintenance() {
+        let old = resource.data;
+        let next = request.resource.data;
+        let child = old.get('nextTaskId',null);
+        return old.get('completionId',null) == next.get('completionId',null) && old.done && next.done && sameAssignment() && next.get('claimedBy',null) == old.get('claimedBy',null)
+          && next.diff(old).affectedKeys().hasOnly(['_revision','assignedTo','claimedBy','repetition','nextTaskId','previousTaskId','rotationMemberIds','rotationIndex'])
+          && detachedPrevious()
+          && (sameRepeat() && sameRotation() && next.get('nextTaskId',null) == child
+            || (child != null && !existsAfter(taskPath(child)) && next.get('nextTaskId',null) == null && next.get('repetition',null) == null && noRotation(next)));
+      }
+      function deleting() {
+        let previous = resource.data.get('previousTaskId',null);
+        let child = resource.data.get('nextTaskId',null);
+        return (child == null || !existsAfter(taskPath(child)) || getAfter(taskPath(child)).data.get('previousTaskId',null) == null)
+          && (previous == null || !existsAfter(taskPath(previous))
+            || (getAfter(taskPath(previous)).data.get('nextTaskId',null) == null
+              && (!getAfter(taskPath(previous)).data.done || getAfter(taskPath(previous)).data.get('repetition',null) == null)));
+      }
+      // P-EV-35.2: dispatch by transition; keep all existing authorization checks
+      // without evaluating unrelated claim/undo branches before completion.
+      function taskTransition() {
+        return resource.data.done
+          ? (request.resource.data.done ? completedMaintenance() : undoing())
+          : (request.resource.data.done ? completing() : (
+            (openTask() && validAssignee(true) && validRotationMembers(true)
+              && detachedPrevious() && request.resource.data.get('claimedBy',null) == resource.data.get('claimedBy',null))
+            || claimTransition()));
+      }
+      allow read: if member(home);
+      allow create: if member(home) && nextTaskRevision() && (task == '_state' ? historyState(home,request.resource.data) : (taskShape() && openTask() && validAssignee(false) && validRotationMembers(false) && request.resource.data.get('claimedBy',null) == null
+        && (request.resource.data.get('previousTaskId',null) == null || validPredecessor(request.resource.data.previousTaskId))));
+      allow update: if member(home) && nextTaskRevision() && (task == '_state' ? historyState(home,request.resource.data) : (taskShape() && taskTransition()));
+      allow delete: if member(home) && task != '_state' && nextTaskRevision() && deleting();
+    }
+    // P-EV-17.2: independent shopping revision; old batches cannot overwrite.
+    match /households/{home}/shopping/{item} {
+      function nextRevision() {
+        let path = /databases/$(database)/documents/households/$(home)/shopping/_state;
+        let next = getAfter(path).data;
+        return next.keys().hasAll(['schemaVersion', 'revision'])
+          && next.keys().hasOnly(['schemaVersion', 'revision'])
+          && next.schemaVersion == 1 && next.revision is int
+          && next.revision > 0
+          && next.revision == (exists(path) ? get(path).data.revision + 1 : 1);
+      }
+      function validItem() {
+        let data = request.resource.data;
+        return data.keys().hasAll(['id', 'name', 'quantity', 'purchased', '_revision'])
+          && data.keys().hasOnly(['id', 'name', 'quantity', 'purchased', '_revision', 'claimedBy'])
+          && data.id == item && validId(item)
+          && validName(data.name, 1, 500) && validName(data.quantity, 1, 200)
+          && data.purchased is bool && (data.get('claimedBy',null) == null || (!data.purchased && validId(data.claimedBy))) && data._revision is int
+          && data._revision == getAfter(/databases/$(database)/documents/households/$(home)/shopping/_state).data.revision;
+      }
+      allow read: if member(home);
+      // P-EV-26.2: only the actor can claim/release; purchase consumes the claim.
+      function transition() {
+        let old = resource.data;
+        let next = request.resource.data;
+        let before = old.get('claimedBy',null);
+        let after = next.get('claimedBy',null);
+        let sameDetails = next.name == old.name && next.quantity == old.quantity;
+        return (next.purchased == old.purchased && before == after)
+          || (sameDetails && !old.purchased && !next.purchased
+            && ((before == null && after == request.auth.uid) || (before == request.auth.uid && after == null)))
+          || (sameDetails && next.purchased != old.purchased && after == null);
+      }
+      allow create: if member(home) && nextRevision()
+        && (item == '_state' || (validItem() && request.resource.data.get('claimedBy',null) == null));
+      allow update: if member(home) && nextRevision()
+        && (item == '_state' || (validItem() && transition()));
+      allow delete: if member(home) && item != '_state' && nextRevision();
+    }
+    match /invitations/{token} {
+      allow get: if verified() && (
+        (resource.data.status == 'active' && resource.data.expiresAt > request.time && active(resource.data.householdID) && currentInvitation(resource.data))
+        || resource.data.createdBy == request.auth.uid
+        || resource.data.get('usedBy', '') == request.auth.uid);
+      allow list: if verified() && resource.data.createdBy == request.auth.uid;
+      // P-EV-16.3: inactive history only; active links require explicit revocation.
+      allow delete: if verified() && resource.data.createdBy == request.auth.uid
+        && homeOwner(resource.data.householdID)
+        && (resource.data.status != 'active' || resource.data.expiresAt <= request.time || !currentInvitation(resource.data));
+      allow create: if verified() && token.matches('^[0-9a-f]{64}$')
+        && request.resource.data.keys().hasAll(['householdID', 'householdName', 'createdBy', 'createdAt', 'expiresAt', 'status'])
+        && request.resource.data.keys().hasOnly(['householdID', 'householdName', 'createdBy', 'createdAt', 'expiresAt', 'status','ownerEpoch'])
+        && validId(request.resource.data.householdID)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.get('ownerEpoch','')==get(/databases/$(database)/documents/households/$(request.resource.data.householdID)).data.get('adminEpoch','')
+        && request.resource.data.status == 'active'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt is timestamp
+        && request.resource.data.expiresAt > request.time
+        && request.resource.data.expiresAt <= request.time + duration.value(7, 'd')
+        && member(request.resource.data.householdID)
+        && get(/databases/$(database)/documents/households/$(request.resource.data.householdID)).data.ownerID == request.auth.uid
+        && request.resource.data.householdName == get(/databases/$(database)/documents/households/$(request.resource.data.householdID)).data.name;
+      allow update: if verified() && resource.data.status == 'active' && (
+        (resource.data.createdBy == request.auth.uid
+          && member(resource.data.householdID)
+          && get(/databases/$(database)/documents/households/$(resource.data.householdID)).data.ownerID == request.auth.uid
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+          && request.resource.data.status == 'revoked')
+        ||
+        (resource.data.expiresAt > request.time && currentInvitation(resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'usedBy', 'usedAt'])
+          && request.resource.data.status == 'accepted'
+          && request.resource.data.usedBy == request.auth.uid
+          && request.resource.data.usedAt == request.time
+          && !exists(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current)
+          && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.householdID == resource.data.householdID
+          && getAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.inviteID == token
+          && request.auth.uid in getAfter(/databases/$(database)/documents/households/$(resource.data.householdID)).data.memberIDs)
+      );
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "development": "DEV-040",
+  "pdd": "EV-38 v1.1",
+  "date": "2026-12-23",
+  "rules_sha256": "80a89e6da2596668cac145764670b04af38d2383019970550beee77a4e5b85eb",
+  "backend": {
+    "project": "demo-evortak",
+    "passed": 600,
+    "suites": [
+      {
+        "suite": "check_admin_transfer_rules.py",
+        "passed": 84
+      },
+      {
+        "suite": "check_notification_rules.py",
+        "passed": 51
+      },
+      {
+        "suite": "check_finance_rules.py",
+        "passed": 69
+      },
+      {
+        "suite": "check_task_history_rules.py",
+        "passed": 44
+      },
+      {
+        "suite": "check_task_repeat_rules.py",
+        "passed": 259
+      },
+      {
+        "suite": "check_task_rotation_rules.py",
+        "passed": 41
+      },
+      {
+        "suite": "check_shopping_participation_rules.py",
+        "passed": 34
+      },
+      {
+        "suite": "check_bulk_task_repair_rules.py",
+        "passed": 18
+      }
+    ]
+  },
+  "actual_dart_backend_writers": {
+    "passed": 3,
+    "files": [
+      "test/admin_transfer_wire_test.dart",
+      "test/task_wire_backend_test.dart",
+      "test/finance_notification_wire_test.dart"
+    ]
+  },
+  "flutter_targeted": {
+    "unique_passed_across_runs": 90,
+    "new_admin_tests": 13,
+    "latest_affected_subset_passed": 48,
+    "initial_run": "89 pass, 1 test harness scroll finder failure; corrected and passing latest subset; not claimed initially green",
+    "files": [
+      "test/admin_transfer_test.dart",
+      "test/household_domain_test.dart",
+      "test/household_view_models_test.dart",
+      "test/household_management_test.dart",
+      "test/household_finance_feedback_test.dart",
+      "test/household_page_test.dart",
+      "test/notification_test.dart",
+      "test/notification_entry_test.dart",
+      "test/account_page_test.dart"
+    ]
+  },
+  "analysis": "No issues found",
+  "ios": {
+    "normal_signed_build": true,
+    "correct_project_bundle_keychain_verified": true,
+    "update_without_uninstall_and_launch": true,
+    "personal_json_hashes_unchanged": 7,
+    "native_manual_account_test": "pending user; GUI automation unavailable"
+  },
+  "deployment": {
+    "project": "evortak-flutter",
+    "only": "firestore:rules",
+    "complete": true,
+    "production_record_writes": false
+  },
+  "inventory": {
+    "online_structures": 11,
+    "screens": 14,
+    "target_each": 15
+  },
+  "pdd_totals": {
+    "clusters": 39,
+    "prompts": 144,
+    "acceptance_criteria": 238
+  },
+  "manual_acceptance": {
+    "source": "user report",
+    "steps_1_to_8": "passed",
+    "two_device_concurrent_accept_cancel": "pending",
+    "next_module_started": false
+  },
+  "documentation_links": {
+    "checked": 1782,
+    "broken": 0
+  }
+}

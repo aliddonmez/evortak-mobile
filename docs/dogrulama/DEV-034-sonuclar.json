@@ -1,0 +1,31 @@
+{
+  "stage": "DEV-034",
+  "kind": "documentation-only",
+  "current": {
+    "structures": 7,
+    "screenTypes": 11
+  },
+  "target": {
+    "structures": 15,
+    "screenTypes": 15
+  },
+  "plannedAdditions": {
+    "structures": 8,
+    "screenTypes": 4
+  },
+  "uniqueTargetPaths": 15,
+  "phaseArithmetic": "passed",
+  "sourceFilesUnchanged": 129,
+  "applicationTestsRerun": false,
+  "deployment": false,
+  "receiptUpload": "deferred",
+  "paidPlanOpened": false,
+  "nextCodingPhase": "task detail and completion history",
+  "documentation": {
+    "localLinksChecked": 1702,
+    "issues": 0,
+    "clusters": 33,
+    "prompts": 117,
+    "acceptanceCriteria": 191
+  }
+}
