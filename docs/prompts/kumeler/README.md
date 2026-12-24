@@ -121,3 +121,7 @@ DEV-041: [EV-39 v1.2](39-finans-v2.md), koddan önce 7 prompt/18 AC. Canonical f
 DEV-042: [EV-40](40-finans-bildirim-ui.md), koddan önce 4 prompt/5 AC; güncel 41 küme/155 prompt/261 AC. [Kanıt](../../dogrulama/DEV-042.md).
 
 DEV-043: [EV-41 v1.1](41-ev-arsivi.md), koddan önce 5 prompt/10 AC; güncel **42/160/271**. [Gerçek testler ve açık onaylı canlı yayın](../../dogrulama/DEV-043.md); manuel sonra beklenir.
+
+DEV-044: [EV-42](42-genel-ui-deneyimi.md) koddan önce5 prompt/10 AC; genel UI ve gezinme. Güncel43/165/281;15/15 aynı. [Gerçek sonuç](../../dogrulama/DEV-044.md).
+
+DEV-045: [EV-43](43-evim-hesabim-duzeni.md), koddan önce3P/6AC;44/168/287, teknik15/15 aynı. [Sonuç](../../dogrulama/DEV-045.md).

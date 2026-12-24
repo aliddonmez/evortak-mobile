@@ -53,3 +53,9 @@ Temiz checkout'ta yerel Firebase seçenekleri yeniden hazırlanmalıdır; özel 
 Finans V2 tamamlandı; 14 yapı/14 ekran, 40 küme/151 prompt/256 AC. [Göç/para sözleşmesi](docs/modules/finans-v2.md), [gerçek kanıt](docs/dogrulama/DEV-041.md), [tek manuel](docs/dogrulama/FINANS-V2-MANUEL-TESTLER.md). Manuel ve modül sonu GitHub push onayı bekler; önceki ara commit 645e6be yeni finansı içermez. Fiș/sonraki arşiv/final şartlar açık. Özel yapılandırma/veri/anahtarlar paylaşım dışında kalır.
 
 DEV-043: D12/E15 kod/test/imzalı sürüm ve açık onaylı canlı rules yayını tamam. Sade dokuz adımlı manuel arşiv testi kullanıcı bildirimiyle geçti. Teknik envanter 15 yapı/15 ekran; final rapor/sunum/fiş/koşullu kabul şartları tamamlandı sayılmaz. [Kanıt](docs/dogrulama/DEV-043.md), [güvenli manuel](docs/dogrulama/EV-ARSIVI-MANUEL-TESTLER.md). Onaysız push yok.
+
+DEV-044 güncel: Arşiv kullanıcı kabulü ve9261e42 gönderimi tamam. Genel UI kullanıcının yeni talebiyle uygulandı;43 küme/165 prompt/281 AC ve15/15 aynı. [Gerçek test/native/veri kanıtı](docs/dogrulama/DEV-044.md), [kısa görsel kabul](docs/dogrulama/GENEL-UI-MANUEL-TESTLER.md). Final teslim aşaması ve yeni UI GitHub gönderimi başlatılmadı; eski tarihli envanter/bekleme notları kendi aşamasını anlatır.
+
+DEV-045: Evim/Hesabım ayrılmış ayar düzeltmesi hazır;44/168/287,15/15 aynı. [Son gerçek kanıt](docs/dogrulama/DEV-045.md). DEV-044/045 görsel kabul ve GitHub onayı bekler; final teslim değildir.
+
+DEV-044/045 son UI görünümü kullanıcı tarafından kabul edildi; paylaşılabilir kod/test/PDD belgelerinin GitHub gönderimine açık talimat verildi. Önceki bekleme notları kendi aşamasının tarihçesidir; final teslim/koşullu test kabulü ayrı kalır.

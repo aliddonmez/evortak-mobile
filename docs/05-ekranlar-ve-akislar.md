@@ -161,3 +161,8 @@ DEV-042: Masraflar kompakt kart/borç-alacak özeti ve ikon yenile; chip yığı
 
 ## DEV-043 — E15 salt okunur ev arşivleri
 Hesabım→Ev arşivleri aktif ev bulunmadan da açılır. Arşiv seçimi, kategori seçimi ve açılır ayrıntılar tek kullanıcı amacı/ekran sayılır. Son üyede Evim→Evi arşivle açık Arşivle/Vazgeç onayı; kaynaklar silinmez. 320/2x/UID değişimi/boş/hata/yenile testli. Yeniden aç/paylaş/export/finans işlem düğmesi yok. [Tek güvenli manuel](dogrulama/EV-ARSIVI-MANUEL-TESTLER.md); gerçek ana ev kapatılmaz. Canlı rules yayını açık kullanıcı onayıyla tamam; teknik envanter15/15, manuel kabul bekler.
+
+## DEV-044 — Genel UI ve beş sekme
+Bugün/Alışveriş/Masraflar/Evim/Hesabım; Evim mevcut E06 amacını tekrar kullanır, ekran sayısını artırmaz. Kişisel/ortak kapsam, hesap/davet ve UID geçişi korunur. Ortak sakin açık/koyu yüzeyler, gerçek liste özetleri ve öncelikli eylemler; [UI özeti](modules/arayuz-deneyimi.md), [kontrol/manuel kabul sınırı](dogrulama/DEV-044.md). Teknik15/15 aynı.
+
+DEV-045: E06 Evim ana görünümünde yalnız özet/üyeler ve kısa yönler; Ev ayarları ile owner-only Ev davetleri ayrı alt route olur. Hesabım profil/tercih/ev-geçmiş/yerel açıklama/çıkış sırası. Yardımcı route sayısı envantere eklenmez. [Son görünüm ve gerçek kontrol](dogrulama/DEV-045.md).

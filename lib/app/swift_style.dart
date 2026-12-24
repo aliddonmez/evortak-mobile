@@ -7,15 +7,15 @@ class SwiftPalette {
   SwiftPalette(BuildContext context)
     : dark = Theme.of(context).brightness == Brightness.dark;
   final bool dark;
-  Color get accent => dark ? const Color(0xff9ebaff) : const Color(0xff245ee0);
+  Color get accent => dark ? const Color(0xffadc3ff) : const Color(0xff315cce);
   Color get background =>
-      dark ? const Color(0xff1a1f2e) : const Color(0xfff6f9ff);
-  Color get card => dark ? const Color(0xff262638) : Colors.white;
-  Color get soft => dark ? const Color(0xff293854) : const Color(0xffebf2ff);
-  Color get grouped => dark ? CupertinoColors.black : const Color(0xfff2f2f7);
-  Color get groupedCard => dark ? const Color(0xff1c1c1e) : Colors.white;
+      dark ? const Color(0xff141b29) : const Color(0xfff5f7fb);
+  Color get card => dark ? const Color(0xff202b3c) : Colors.white;
+  Color get soft => dark ? const Color(0xff263958) : const Color(0xffe9effc);
+  Color get grouped => background;
+  Color get groupedCard => card;
   Color get secondary =>
-      dark ? const Color(0xffa4a4ad) : const Color(0xff6c6c70);
+      dark ? const Color(0xffb2bfd2) : const Color(0xff58677d);
   Color get onAccent => dark ? const Color(0xff12264f) : Colors.white;
 }
 
@@ -29,13 +29,16 @@ class AreaPicker extends StatelessWidget {
     width: double.infinity,
     child: CupertinoSlidingSegmentedControl<WorkArea>(
       groupValue: value,
+      backgroundColor: SwiftPalette(context).soft,
+      thumbColor: SwiftPalette(context).card,
+      padding: const EdgeInsets.all(4),
       children: const {
         WorkArea.shared: Padding(
-          padding: EdgeInsets.symmetric(vertical: 5),
+          padding: EdgeInsets.symmetric(vertical: 9, horizontal: 6),
           child: Text('Evimiz'),
         ),
         WorkArea.personal: Padding(
-          padding: EdgeInsets.symmetric(vertical: 5),
+          padding: EdgeInsets.symmetric(vertical: 9, horizontal: 6),
           child: Text('Bana özel'),
         ),
       },
@@ -124,17 +127,17 @@ class GroupedSection extends StatelessWidget {
   Widget build(BuildContext context) {
     final palette = SwiftPalette(context);
     return Padding(
-      padding: const EdgeInsets.only(bottom: 26),
+      padding: const EdgeInsets.only(bottom: 20),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (title != null)
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+              padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
               child: Text(
                 title!,
                 style: TextStyle(
-                  fontSize: 16,
+                  fontSize: 13,
                   fontWeight: FontWeight.w600,
                   color: palette.secondary,
                 ),
@@ -143,7 +146,10 @@ class GroupedSection extends StatelessWidget {
           DecoratedBox(
             decoration: BoxDecoration(
               color: palette.groupedCard,
-              borderRadius: BorderRadius.circular(28),
+              borderRadius: BorderRadius.circular(20),
+              border: Border.all(
+                color: palette.secondary.withValues(alpha: 0.10),
+              ),
             ),
             child: Column(
               children: [

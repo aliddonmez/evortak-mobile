@@ -262,3 +262,7 @@ GitHub ara sürümü 645e6be kullanıcı onayıyla daha önce gönderildi. DEV-0
 DEV-042: Koddan önce EV-40 dört prompt/beş AC; mevcut UR-07/08/10 UI düzeni, para/rol/backend/OS sınırları aynı. [54 hedefli UI testi ve native/veri kanıtı](dogrulama/DEV-042.md). 41/155/261; 14/14, final 15/15 değil. İki cihaz/OS kabulü açık.
 
 DEV-043: UR-11/K-11-04/DR→koddan önce EV-41 5P/10AC→domain/Repository/VM/E15+immutable D12→[gerçek test/envanter ve açık onaylı yayın](dogrulama/DEV-043.md). 15/15 teknik koşulu gerçek kaynak/ekran ve açık onaylı canlı rules yayınıyla sağlandı; manuel kabul bekler, tam proje/final kabulü iddia edilmez. Fiş, eski iki cihaz/OS ve açık eski kaybolma nedeni ayrıca korunur.
+
+DEV-044: Kullanıcı genel görsel iyileştirmeyi açıkça istedi. Öğretmen → UR/DR-06/07/08 → koddan önce EV-42 → yalnız sunum/gezinme → [gerçek kontrol](dogrulama/DEV-044.md). 43 küme/165 prompt/281 AC;12 UR/56 K/8 DR ve gerçek15/15 aynı. Arşiv manuel kullanıcı kabulü ve9261e42 gönderimi geçti; yeni UI görsel kabulü bekler. Fiş/iki cihaz/gerçek OS/DEV-037/final teslim açıkları ayrıca korunur.
+
+DEV-045: Kullanıcının Evim/Hesabım geri bildirimi → UR-01/02/03/10/11,DR-05/06/07/08 → koddan önce EV-43(3P/6AC) → UI alt gezinme/hesap grupları → [gerçek53 test/native/veri koruma](dogrulama/DEV-045.md).44/168/287;15/15 aynı, yardımcı sayfalarla sayım artırılmadı. Yeni görsel kullanıcı kabulü ve final şartlar bekler.

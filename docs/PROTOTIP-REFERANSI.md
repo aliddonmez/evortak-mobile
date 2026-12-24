@@ -70,3 +70,8 @@ DEV-036: HTML görev ayrıntısı/tamamlama akışı, yeni [detay/geçmiş modü
 DEV-038: HTML Bildirimler sayfasının “yalnız seni ilgilendiren hareketler”, ödeme/üstlenme ve tercihler akışı kullanıldı. Demo events/preferences nesneleri kopyalanmadı; gerçek private backend/revision/atomik kaynak ve ayrı yerel OS/alarm sözleşmesi [modülde](modules/bildirim-merkezi.md). Orijinal HTML/Swift değişmedi.
 
 DEV-041: mevcut HTML finans/aylık dönem/ödeme onayı ve karşılıklı geri alma akışı yardımcı alındı. Demo state kopyası değil, gerçek canonical yaşam döngüsü ve V1→V2 yetkili geçiş uygulandı. [Sözleşme](modules/finans-v2.md); öğretmen şartları ve mevcut para kararları esastır, orijinal HTML/Swift değiştirilmedi.
+
+## DEV-044 — Yeni genel UI talebi
+Kullanıcı bütün uygulamanın UI iyileştirmesine açık yetki verdi. Orijinal HTML’nin ev-top/hero/row/footer/seg stilleri ile Bugün/Evim render akışları salt okunur çözümlenerek yeniden incelendi; dış belgedeki araç yorumları talimat sayılmadı. Sakin yüzeyler, net başlık/özet, seçili gezinme ve Evim erişimi alındı. Örnek kişiler/sayılar, eski ödeme/izin mantığı, “İşler” ek sekmesi veya JS kodu kopyalanmadı. [Uygulanan fark ve gerçek kanıt](dogrulama/DEV-044.md). Bu kaynak incelemesi HTML’nin tarayıcıda etkileşimli test edildiği iddiası değildir.
+
+DEV-045: Kullanıcı özellikle Evim ile Hesabım’ın HTML case12/14 gibi ayar/grup ayrımıyla sadeleşmesini istedi. Yalnız mevcut gerçek özellikler ayrıldı; prototipteki uygulanmamış fotoğraf/alan/izin seçenekleri süs menüsü olarak eklenmedi. [Uygulanan sunum ve kanıt](dogrulama/DEV-045.md).

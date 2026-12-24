@@ -1,0 +1,54 @@
+{
+  "development": "DEV-045",
+  "pdd": "EV-43 v1.0 before code",
+  "scope": "Evim/Hesabim presentation and scope-bound subsections",
+  "flutter": {
+    "unique_passed_across_runs": 53,
+    "existing_passed": 45,
+    "new_passed": 8,
+    "combined_last_run": {
+      "passed": 51,
+      "failed": 2
+    },
+    "failed_two_rerun": {
+      "passed": 2,
+      "failed": 0
+    },
+    "single_full_green_combined_claimed": false
+  },
+  "analysis": "No issues found (1.5s)",
+  "native": {
+    "signed_build": true,
+    "bundle_project_keychain_checked": true,
+    "update_without_uninstall_and_launch": true,
+    "personal_json_hashes_unchanged": 7
+  },
+  "visual": {
+    "fixture_images": 4,
+    "manual_acceptance": "passed by user visual feedback on final DEV-045 layout; not a blanket pass of conditional functional tests",
+    "real_user_data_written": false
+  },
+  "backend": {
+    "changed": false,
+    "deployed": false,
+    "regression_rerun": false,
+    "rules_sha256": "6379de11e6a04f55f1d2f0fd27ea34839c5d70259d8c52a45fa11ce677ff5380"
+  },
+  "inventory": {
+    "structures": 15,
+    "screens": 15,
+    "auxiliary_routes_counted_as_extra_screens": false
+  },
+  "pdd_totals": {
+    "clusters": 44,
+    "prompts": 168,
+    "acceptance_criteria": 287
+  },
+  "next_phase_started": false,
+  "documentation_links": {
+    "checked": 1088,
+    "broken": 0
+  },
+  "git_commit_push_at_test_time": false,
+  "ui_delivery_user_authorized": true
+}

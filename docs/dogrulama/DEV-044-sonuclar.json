@@ -1,0 +1,54 @@
+{
+  "development": "DEV-044",
+  "pdd": "EV-42 v1.0, written before implementation",
+  "scope": "presentation/navigation only",
+  "flutter": {
+    "unique_passed_across_runs": 105,
+    "existing": 95,
+    "new_ui": 10,
+    "single_full_green_run_claimed": false
+  },
+  "analysis": "No issues found (1.6s)",
+  "native": {
+    "signed_build": true,
+    "bundle_project_keychain_checked": true,
+    "update_without_uninstall_and_launch": true,
+    "personal_json_hashes_unchanged": 7,
+    "new_five_tab_native_frame_observed": true
+  },
+  "visual": {
+    "widget_images": 10,
+    "fixtures_only": true,
+    "native_user_image_shipped": false,
+    "manual_acceptance": "passed by user visual feedback on final DEV-045 layout; not a blanket pass of conditional functional tests"
+  },
+  "backend": {
+    "changed": false,
+    "deployed": false,
+    "regression_rerun": false,
+    "rules_sha256": "6379de11e6a04f55f1d2f0fd27ea34839c5d70259d8c52a45fa11ce677ff5380"
+  },
+  "pdd_totals": {
+    "clusters": 43,
+    "prompts": 165,
+    "acceptance_criteria": 281
+  },
+  "inventory": {
+    "structures": 15,
+    "screens": 15,
+    "final_teacher_acceptance": false
+  },
+  "next_final_phase_started": false,
+  "documentation_links": {
+    "checked": 1311,
+    "broken": 0
+  },
+  "validation": {
+    "git_diff_check": "passed",
+    "scope_guard_backend_domain_platform_unchanged": true,
+    "test_evidence": "95 existing +10 new unique passed across multiple runs; initial failures/capture interruptions recorded in DEV-044.md",
+    "manual_visual_acceptance": "passed by user report"
+  },
+  "git_commit_push_at_test_time": false,
+  "ui_delivery_user_authorized": true
+}

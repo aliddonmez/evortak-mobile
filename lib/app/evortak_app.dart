@@ -1,3 +1,4 @@
+import '../core/presentation/experience_widgets.dart';
 import 'finance_workspace.dart';
 import 'notification_workspace.dart';
 import '../features/admin_transfers/presentation/admin_transfer_page.dart';
@@ -26,7 +27,7 @@ import '../features/tasks/application/task_view_model.dart';
 import '../features/tasks/presentation/task_page.dart';
 
 // P-EV-30.1: navigation identity shared with incoming invitation routing.
-enum AppTab { tasks, shopping, expenses, account }
+enum AppTab { tasks, shopping, expenses, home, account }
 
 class EvOrtakApp extends StatelessWidget {
   const EvOrtakApp({
@@ -87,7 +88,7 @@ class EvOrtakApp extends StatelessWidget {
 
   ThemeData _theme(Brightness brightness) {
     final dark = brightness == Brightness.dark;
-    final accent = dark ? const Color(0xff9ebaff) : const Color(0xff245ee0);
+    final accent = dark ? const Color(0xffadc3ff) : const Color(0xff315cce);
     return ThemeData(
       brightness: brightness,
       useMaterial3: false,
@@ -97,14 +98,15 @@ class EvOrtakApp extends StatelessWidget {
         brightness: brightness,
       ).copyWith(primary: accent),
       scaffoldBackgroundColor: dark
-          ? const Color(0xff1a1f2e)
-          : const Color(0xfff6f9ff),
+          ? const Color(0xff141b29)
+          : const Color(0xfff5f7fb),
       appBarTheme: AppBarTheme(
         backgroundColor: dark
-            ? const Color(0xff1c1c1e)
-            : const Color(0xfff2f2f7),
+            ? const Color(0xff141b29)
+            : const Color(0xfff5f7fb),
         foregroundColor: accent,
         elevation: 0,
+        scrolledUnderElevation: 0,
         centerTitle: true,
         titleTextStyle: TextStyle(
           color: dark ? Colors.white : Colors.black,
@@ -118,7 +120,29 @@ class EvOrtakApp extends StatelessWidget {
         primaryColor: accent,
       ),
       textButtonTheme: TextButtonThemeData(
-        style: TextButton.styleFrom(foregroundColor: accent),
+        style: TextButton.styleFrom(
+          foregroundColor: accent,
+          minimumSize: const Size(44, 44),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
+      cardTheme: CardThemeData(
+        color: dark ? const Color(0xff202b3c) : Colors.white,
+        elevation: 0,
+        margin: const EdgeInsets.only(bottom: 12),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+      ),
+      listTileTheme: const ListTileThemeData(
+        contentPadding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      ),
+      dividerTheme: DividerThemeData(
+        color: accent.withValues(alpha: 0.10),
+        thickness: 0.7,
+      ),
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(minimumSize: const Size(44, 44)),
       ),
       inputDecorationTheme: const InputDecorationTheme(
         border: InputBorder.none,
@@ -163,6 +187,65 @@ class _Home extends StatefulWidget {
 
 class _HomeState extends State<_Home> {
   late int _index = widget.initialTab;
+  bool _homeVisited = false;
+
+  void _select(int value) {
+    setState(() {
+      _index = value;
+      if (value == AppTab.home.index) _homeVisited = true;
+    });
+    widget.onTabChanged?.call(value);
+  }
+
+  Widget _homeArea(BuildContext context) {
+    if (!_homeVisited && _index != AppTab.home.index) {
+      return const SizedBox.shrink();
+    }
+    final models = widget.households?.models;
+    final user = widget.account?.account;
+    if (user?.verified == true &&
+        models != null &&
+        models.home.userId == user!.id &&
+        widget.inbox != null) {
+      return HouseholdPage(
+        key: ValueKey('home-tab:${user.id}'),
+        home: models.home,
+        invitations: models.invitations,
+        inbox: widget.inbox!,
+        adminTransfers: models.adminTransfers,
+        archives: models.archives,
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('Evim')),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(20),
+          children: [
+            const PageIntro(
+              title: 'Birlikte daha kolay.',
+              subtitle: 'Evin, üyelerin ve ortak düzenin burada.',
+            ),
+            NavigationTile(
+              title: user == null ? 'Evine bağlan' : 'Hesabını kontrol et',
+              subtitle: user == null
+                  ? 'Giriş yap veya hesap oluştur; sonra evini oluştur ya da davetle katıl.'
+                  : user.verified
+                  ? 'Ev bağlantısı hazırlanıyor. Hesabım bölümünden kontrol edebilirsin.'
+                  : 'Ortak evini kullanmak için e-posta adresini doğrula.',
+              icon: CupertinoIcons.house,
+              onTap: () => _select(AppTab.account.index),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              'Kişisel listelerin evine otomatik aktarılmaz.',
+              style: TextStyle(color: SwiftPalette(context).secondary),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Future<void> _openNotification(
     BuildContext context,
@@ -249,6 +332,11 @@ class _HomeState extends State<_Home> {
           notifications: widget.notifications,
           onNotificationOpen: _openNotification,
           signedIn: widget.account?.account != null,
+          displayName: widget.account?.account?.displayName,
+          homeName: widget.households?.models?.home.household?.name,
+          onHome: widget.account == null
+              ? null
+              : () => _select(AppTab.home.index),
         ),
         ShoppingPage(
           model: widget.shopping,
@@ -268,6 +356,7 @@ class _HomeState extends State<_Home> {
             },
           ),
         ),
+        if (widget.account != null) _homeArea(context),
         if (widget.account != null)
           AccountPage(
             model: widget.account!,
@@ -286,10 +375,14 @@ class _HomeState extends State<_Home> {
           50 *
           (MediaQuery.textScalerOf(context).scale(10) / 10).clamp(1.0, 2.0),
       activeColor: SwiftPalette(context).accent,
-      onTap: (value) {
-        setState(() => _index = value);
-        widget.onTabChanged?.call(value);
-      },
+      onTap: _select,
+      backgroundColor: SwiftPalette(context).card,
+      inactiveColor: SwiftPalette(context).secondary,
+      border: Border(
+        top: BorderSide(
+          color: SwiftPalette(context).secondary.withValues(alpha: 0.10),
+        ),
+      ),
       items: [
         const BottomNavigationBarItem(
           icon: Icon(CupertinoIcons.sun_max),
@@ -306,6 +399,12 @@ class _HomeState extends State<_Home> {
           activeIcon: Icon(CupertinoIcons.doc_text_fill),
           label: 'Masraflar',
         ),
+        if (widget.account != null)
+          const BottomNavigationBarItem(
+            icon: Icon(CupertinoIcons.house),
+            activeIcon: Icon(CupertinoIcons.house_fill),
+            label: 'Evim',
+          ),
         if (widget.account != null)
           const BottomNavigationBarItem(
             icon: Icon(CupertinoIcons.person_crop_circle),

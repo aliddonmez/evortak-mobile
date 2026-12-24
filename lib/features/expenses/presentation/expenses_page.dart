@@ -1,3 +1,4 @@
+import '../../../core/presentation/experience_widgets.dart';
 import '../../../app/finance_workspace.dart';
 import 'finance_panel.dart';
 
@@ -61,88 +62,87 @@ class ExpensesPage extends StatelessWidget {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 760),
                 child: ListView(
-                  padding: const EdgeInsets.all(24),
+                  padding: const EdgeInsets.all(20),
                   children: [
-                    Icon(
-                      CupertinoIcons.doc_text,
-                      color: palette.accent,
-                      size: 34,
+                    const PageIntro(
+                      title: 'Ortak masraflar',
+                      subtitle: 'Paylar, ödemeler ve faturalar bir arada.',
                     ),
-                    const SizedBox(height: 16),
-                    const Text(
-                      'Ortak masraflar',
-                      style: TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
+                    if (ready) ...[
+                      NavigationTile(
+                        title: 'Paylaşımı hesapla',
+                        subtitle: 'Kaydetmeden önce kişi paylarını önizle.',
+                        icon: CupertinoIcons.divide,
+                        onTap: () => Navigator.push<void>(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => ExpensePlannerPage(home: home!),
+                          ),
+                        ),
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Hesap belli, evde hayat kolay.',
-                      style: TextStyle(color: palette.secondary, fontSize: 16),
-                    ),
-                    const SizedBox(height: 24),
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        color: palette.card,
-                        borderRadius: BorderRadius.circular(24),
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Text(
-                            ready
-                                ? 'Masraf paylaşımını planla'
-                                : 'Evinle bağlantı kur',
-                            style: const TextStyle(
-                              fontSize: 20,
-                              fontWeight: FontWeight.w600,
+                      const SizedBox(height: 4),
+                    ] else
+                      Container(
+                        padding: const EdgeInsets.all(20),
+                        decoration: BoxDecoration(
+                          color: palette.card,
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Text(
+                              ready
+                                  ? 'Masraf paylaşımını planla'
+                                  : 'Evinle bağlantı kur',
+                              style: const TextStyle(
+                                fontSize: 20,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            ready
-                                ? 'Evindeki kişileri seç; toplam tutarı eşit veya özel paylarla böl.'
-                                : notice,
-                          ),
-                          const SizedBox(height: 16),
-                          if (ready)
-                            CupertinoButton.filled(
-                              onPressed: () {
-                                Navigator.push<void>(
-                                  context,
-                                  MaterialPageRoute(
-                                    builder: (_) =>
-                                        ExpensePlannerPage(home: home!),
-                                  ),
-                                );
-                              },
-                              child: const Text('Paylaşımı hesapla'),
-                            )
-                          else ...[
-                            if (user?.verified == true &&
-                                home != null &&
-                                !home.loaded &&
-                                home.error == null)
-                              const Padding(
-                                padding: EdgeInsets.all(8),
-                                child: CupertinoActivityIndicator(),
-                              ),
-                            if (account != null)
-                              CupertinoButton(
-                                onPressed: onAccount,
-                                child: const Text('Hesabıma git'),
-                              ),
-                            if (user?.verified == true && home != null)
-                              CupertinoButton(
-                                onPressed: home.busy ? null : home.start,
-                                child: const Text('Ev bilgilerini yenile'),
-                              ),
+                            const SizedBox(height: 12),
+                            Text(
+                              ready
+                                  ? 'Evindeki kişileri seç; toplam tutarı eşit veya özel paylarla böl.'
+                                  : notice,
+                            ),
+                            const SizedBox(height: 16),
+                            if (ready)
+                              CupertinoButton.filled(
+                                onPressed: () {
+                                  Navigator.push<void>(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) =>
+                                          ExpensePlannerPage(home: home!),
+                                    ),
+                                  );
+                                },
+                                child: const Text('Paylaşımı hesapla'),
+                              )
+                            else ...[
+                              if (user?.verified == true &&
+                                  home != null &&
+                                  !home.loaded &&
+                                  home.error == null)
+                                const Padding(
+                                  padding: EdgeInsets.all(8),
+                                  child: CupertinoActivityIndicator(),
+                                ),
+                              if (account != null)
+                                CupertinoButton(
+                                  onPressed: onAccount,
+                                  child: const Text('Hesabıma git'),
+                                ),
+                              if (user?.verified == true && home != null)
+                                CupertinoButton(
+                                  onPressed: home.busy ? null : home.start,
+                                  child: const Text('Ev bilgilerini yenile'),
+                                ),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
-                    ),
                     if (ready && finance?.model != null) ...[
                       const SizedBox(height: 24),
                       FinancePanel(

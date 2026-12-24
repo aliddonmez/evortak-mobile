@@ -582,3 +582,21 @@ DEV-042 / EV-40: P-40.1→finance_panel.dart (özet/kart/nav), P-40.2→finance_
 | P-41.5 / AC-41.9/10 | `tool/check_archive_regression.py`, `check_archive_wires.py`, güncel docs ve native | [744 backend/5 gerçek writer/32 Flutter ve gerçek yayın durumu](dogrulama/DEV-043.md) |
 
 Koddan önce 5 prompt/10 AC; v1.1 last closure ayrıntısı ilgili koddan önce. Güncel 42 küme/160 prompt/271 AC; 12 UR/56 K/8 DR. Teknik envanter15/15; ilk inceleme sonrası açık kullanıcı onayı alındı ve canlı rules yayımlandı. Manuel/final kabul bekler.
+
+## DEV-044 — EV-42 UI kaynak–test izi
+| Prompt / AC | Gerçek kaynak | Doğrulama |
+|---|---|---|
+| P-42.1 / AC-42.1/2 | [Ortak stil](../lib/app/swift_style.dart), [uygulama teması](../lib/app/evortak_app.dart), [sunum bileşenleri](../lib/core/presentation/experience_widgets.dart) | experience_ui: açık/koyu kontrast ≥4.5,320/2x; mevcut hesap/form/ev/finans/arşiv UI kontrolleri |
+| P-42.2 / AC-42.3/4 | EvOrtakApp AppTab/_select/_homeArea ve mevcut HouseholdPage | experience_ui misafir ve hesap kaybı; expenses_tab davet+hesap yönü; household_page/account_page/home_archive kapsamı |
+| P-42.3 / AC-42.5/6 | [Bugün](../lib/features/tasks/presentation/task_page.dart), [alışveriş](../lib/features/shopping/presentation/shopping_page.dart) | experience_ui gerçek gelecek görev sayımı/ekle iptali, alışveriş miktar/alındı/geri alma ve alarm durum/izin çağrısı; task_reminders/notification_entry/bulk_task_repair |
+| P-42.4 / AC-42.7/8 | [Hesap](../lib/features/account/presentation/account_page.dart), [Evim](../lib/features/household/presentation/household_page.dart), [masraf](../lib/features/expenses/presentation/expenses_page.dart) ve ortak stil | account_name/household_page/expenses_tab/finance_ui/finance_module/home_archive |
+| P-42.5 / AC-42.9/10 | [Yeni test](../test/experience_ui_test.dart), [EV-42](prompts/kumeler/42-genel-ui-deneyimi.md) ve belgeler | [105 tekil testin farklı koşuları,10 fixture görseli, analiz, imzalı native ve7 hash koruması](dogrulama/DEV-044.md) |
+Koddan önce5 prompt/10 AC;43/165/281. Gerçek kaynak/ekran15/15 aynı. Görsel kullanıcı kabulü ve sonraki final aşaması ayrı.
+
+## DEV-045 — EV-43 kaynak–test izi
+| Prompt / AC | Kaynak | Doğrulama |
+|---|---|---|
+| P-43.1 / AC-43.1/2 | [Evim](../lib/features/household/presentation/household_page.dart), [kapsamlı alt görünüm](../lib/features/household/presentation/household_section_page.dart), aynı InvitationList | home_sections_ui; household_page kopyala/paylaş/iptal/geçmiş/rol/ad/çıkar/ayrıl; home_archive onay iptali |
+| P-43.2 / AC-43.3/4 | [Hesap](../lib/features/account/presentation/account_page.dart); scope-bound alt route/homeID/owner guard | home_sections_ui profil/tercih/çıkış sırası, form validasyonu/yazmadan geri, rol/üyelik/hesap değişimi; account_page/name ve notification_entry |
+| P-43.3 / AC-43.5/6 | [Yeni test](../test/home_sections_ui_test.dart), güncel eski UI testleri ve [EV-43](prompts/kumeler/43-evim-hesabim-duzeni.md) | [53 tekil test/320-2x/4 fixture görsel/analiz/imzalı native/7 hash](dogrulama/DEV-045.md) |
+Koddan önce3P/6AC;44/168/287, teknik15/15 aynı. Kullanıcı görsel kabulü bekler.

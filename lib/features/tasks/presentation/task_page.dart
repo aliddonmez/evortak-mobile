@@ -1,3 +1,4 @@
+import '../../../core/presentation/experience_widgets.dart';
 import '../../../app/notification_workspace.dart';
 import '../../notifications/domain/notification_models.dart';
 import '../../notifications/presentation/notification_entry.dart';
@@ -25,11 +26,16 @@ class TaskPage extends StatefulWidget {
     this.reminders,
     this.notifications,
     this.onNotificationOpen,
+    this.displayName,
+    this.homeName,
+    this.onHome,
   });
   final TaskReminderViewModel? reminders;
   final NotificationWorkspace? notifications;
   final Future<void> Function(BuildContext, InboxNotification)?
   onNotificationOpen;
+  final String? displayName, homeName;
+  final VoidCallback? onHome;
   final bool signedIn;
   final TaskViewModel model;
   final SharedTaskWorkspace? shared;
@@ -121,7 +127,7 @@ class _TaskPageState extends State<TaskPage> {
     padding: const EdgeInsets.all(16),
     decoration: BoxDecoration(
       color: palette.card,
-      borderRadius: BorderRadius.circular(22),
+      borderRadius: BorderRadius.circular(18),
       border: Border.all(color: palette.accent.withValues(alpha: 0.08)),
     ),
     child: Column(
@@ -330,13 +336,27 @@ class _TaskPageState extends State<TaskPage> {
     return '${taskDateLabel(context, timing.dueDate)}$repeat';
   }
 
+  // P-EV-42.3: reminder status is observed, never enabled by presentation.
   @override
-  Widget build(BuildContext context) => widget.shared == null
-      ? _build(context)
-      : ListenableBuilder(
-          listenable: widget.shared!,
-          builder: (context, _) => _build(context),
-        );
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([?widget.shared, ?widget.reminders]),
+    builder: (context, _) => _build(context),
+  );
+
+  String get _reminderStatus {
+    final r = widget.reminders;
+    if (r == null) return 'Hatırlatmalar bu cihazda kullanılamıyor.';
+    if (r.error != null) return r.error!;
+    if (!r.ready) return 'Hatırlatma durumu hazırlanıyor.';
+    if (r.permission == 'denied') {
+      return 'Hatırlatmalar için cihaz izni kapalı.';
+    }
+    if (!r.enabled) return 'Bu cihazda hatırlatmalar kapalı.';
+    if (r.permission != 'allowed') {
+      return 'Hatırlatmalar için cihaz izni bekleniyor.';
+    }
+    return 'Bu cihazda hatırlatmalar açık.';
+  }
 
   Widget _build(BuildContext context) {
     final palette = SwiftPalette(context);
@@ -359,7 +379,7 @@ class _TaskPageState extends State<TaskPage> {
             const SizedBox(width: 6),
             Expanded(
               child: Text(
-                personal ? 'KİŞİSEL ALANIN' : 'EV İŞLERİN',
+                personal ? 'KİŞİSEL ALANIN' : (widget.homeName ?? 'EV İŞLERİN'),
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -392,80 +412,55 @@ class _TaskPageState extends State<TaskPage> {
               ),
           ],
         ),
-        const SizedBox(height: 24),
-        const Text(
-          'Merhaba',
-          style: TextStyle(
-            fontFamily: '.SF Pro Display',
-            fontSize: 34,
-            fontWeight: FontWeight.w700,
-          ),
+        const SizedBox(height: 12),
+        PageIntro(
+          title: widget.displayName?.trim().isNotEmpty == true
+              ? 'Merhaba, ${widget.displayName!.trim().split(' ').first}'
+              : 'Merhaba',
+          subtitle: MaterialLocalizations.of(context)
+              .formatFullDate(DateTime.now()),
         ),
-        const SizedBox(height: 8),
-        Text(
-          'Küçük işler, daha rahat bir ev.',
-          style: TextStyle(fontSize: 17, color: palette.secondary),
-        ),
-        const SizedBox(height: 24),
         AreaPicker(
           value: _area,
           onChanged: (value) => setState(() => _area = value),
         ),
-        const SizedBox(height: 24),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Icon(CupertinoIcons.bell, size: 13, color: palette.secondary),
-            const SizedBox(width: 6),
-            Expanded(
-              child: Text(
-                'Bu cihazda hatırlatmalar etkin değil.',
-                style: TextStyle(fontSize: 13, color: palette.secondary),
+        const SizedBox(height: 16),
+        if (available)
+          ListSummary(
+            title: personal
+                ? 'Kendi ritminde, kendi düzeninde.'
+                : 'Birlikte daha hafif.',
+            pending: model.pending.length,
+            completed: model.completed.length,
+            pendingLabel: 'bekleyen iş',
+            completedLabel: 'tamamlanan',
+          ),
+        if (widget.onHome != null) ...[
+          const SizedBox(height: 12),
+          NavigationTile(
+            title: 'Evim',
+            subtitle: widget.homeName ?? 'Üyeler, davetler ve ev düzenin',
+            icon: CupertinoIcons.house,
+            onTap: widget.onHome,
+          ),
+        ],
+        if (widget.reminders != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: _reminders,
+              icon: Icon(
+                CupertinoIcons.bell,
+                size: 15,
+                color: palette.secondary,
+              ),
+              label: Text(
+                _reminderStatus,
+                style: TextStyle(fontSize: 12, color: palette.secondary),
               ),
             ),
-          ],
-        ),
-        const SizedBox(height: 24),
-        Container(
-          padding: const EdgeInsets.all(24),
-          decoration: BoxDecoration(
-            color: palette.soft,
-            borderRadius: BorderRadius.circular(24),
           ),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      personal
-                          ? 'Kendine biraz alan aç.'
-                          : 'Bugünü birlikte kolaylaştıralım.',
-                      style: const TextStyle(
-                        fontSize: 22,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      !available
-                          ? 'Ortak görevler için evine bağlan.'
-                          : model.pending.isEmpty
-                          ? 'Bekleyen iş kalmadı.'
-                          : '${model.pending.length} iş seni bekliyor.',
-                      style: TextStyle(fontSize: 15, color: palette.secondary),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 8),
-              Icon(CupertinoIcons.sun_max, size: 24, color: palette.accent),
-            ],
-          ),
-        ),
-        const SizedBox(height: 24),
+        const SizedBox(height: 16),
         if (!personal && available) ...[
           Text(
             (model.awaitingServer ? null : model.syncMessage) ??
@@ -480,18 +475,6 @@ class _TaskPageState extends State<TaskPage> {
           const SizedBox(height: 16),
         ],
         if (available) ...[
-          ListSection(
-            title: 'Bekleyen',
-            empty: 'Bekleyen görevin yok.',
-            children: [for (final task in model.pending) _card(task, palette)],
-          ),
-          ListSection(
-            title: 'Tamamlanan',
-            empty: 'Henüz tamamlanan görev yok.',
-            children: [
-              for (final task in model.completed) _card(task, palette),
-            ],
-          ),
           SizedBox(
             width: double.infinity,
             child: CupertinoButton(
@@ -519,6 +502,19 @@ class _TaskPageState extends State<TaskPage> {
                 ],
               ),
             ),
+          ),
+          const SizedBox(height: 24),
+          ListSection(
+            title: 'Bekleyen',
+            empty: 'Bekleyen görevin yok.',
+            children: [for (final task in model.pending) _card(task, palette)],
+          ),
+          ListSection(
+            title: 'Tamamlanan',
+            empty: 'Henüz tamamlanan görev yok.',
+            children: [
+              for (final task in model.completed) _card(task, palette),
+            ],
           ),
         ] else
           GroupedSection(

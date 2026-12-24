@@ -1,3 +1,4 @@
+import '../../../core/presentation/experience_widgets.dart';
 import '../../archives/presentation/home_archive_page.dart';
 
 import 'dart:async';
@@ -346,17 +347,12 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 760),
                 child: ListView(
-                  padding: const EdgeInsets.fromLTRB(16, 60, 16, 28),
+                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 28),
                   children: [
-                    const Text(
-                      'Hesabım',
-                      style: TextStyle(
-                        fontFamily: '.SF Pro Display',
-                        fontSize: 34,
-                        fontWeight: FontWeight.w700,
-                      ),
+                    const PageIntro(
+                      title: 'Hesabım',
+                      subtitle: 'Profilin, tercihlerin ve kişisel alanın.',
                     ),
-                    const SizedBox(height: 16),
                     if (widget.inbox?.link != null)
                       GroupedSection(
                         title: 'Bekleyen ev daveti',
@@ -481,6 +477,7 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
                       )
                     else ...[
                       GroupedSection(
+                        title: 'Profil',
                         children: [
                           Padding(
                             padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
@@ -488,8 +485,8 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
                               children: [
                                 Icon(
                                   CupertinoIcons.person_crop_circle,
-                                  size: 20,
-                                  color: palette.secondary,
+                                  size: 32,
+                                  color: palette.accent,
                                 ),
                                 const SizedBox(width: 12),
                                 Expanded(
@@ -498,7 +495,7 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 17,
+                                      fontSize: 20,
                                       fontWeight: FontWeight.w600,
                                     ),
                                   ),
@@ -506,20 +503,28 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
                                 const SizedBox(width: 8),
                                 Tooltip(
                                   message: 'Ad soyadı düzenle',
-                                  child: TextButton.icon(
-                                    onPressed: model.busy ? null : _editName,
-                                    icon: const Icon(
-                                      CupertinoIcons.pencil,
-                                      size: 16,
-                                    ),
-                                    label: const Text(
-                                      'Düzenle',
-                                      style: TextStyle(fontSize: 13),
-                                    ),
-                                    style: TextButton.styleFrom(
-                                      minimumSize: const Size(44, 44),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 8,
+                                  child: SizedBox(
+                                    width: 104,
+                                    child: TextButton(
+                                      onPressed: model.busy ? null : _editName,
+                                      style: TextButton.styleFrom(
+                                        minimumSize: const Size(44, 44),
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 6,
+                                        ),
+                                      ),
+                                      child: const Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(CupertinoIcons.pencil, size: 16),
+                                          SizedBox(width: 6),
+                                          Flexible(
+                                            child: Text(
+                                              'Düzenle',
+                                              style: TextStyle(fontSize: 13),
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ),
@@ -528,13 +533,6 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
                             ),
                           ),
                           _text(account.email),
-                          if (account.verified && widget.notifications != null)
-                            NotificationEntry(
-                              workspace: widget.notifications!,
-                              reminders: widget.reminders,
-                              onOpen:
-                                  widget.onNotificationOpen ?? (_, _) async {},
-                            ),
                           _text(
                             account.verified
                                 ? 'E-posta doğrulandı'
@@ -558,23 +556,41 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
                           ],
                         ],
                       ),
+                      if (account.verified && widget.notifications != null)
+                        GroupedSection(
+                          title: 'Tercihler',
+                          children: [
+                            NotificationEntry(
+                              workspace: widget.notifications!,
+                              reminders: widget.reminders,
+                              onOpen:
+                                  widget.onNotificationOpen ?? (_, _) async {},
+                            ),
+                          ],
+                        ),
                       GroupedSection(
-                        children: [
-                          _action('Çıkış yap', _signOut, destructive: true),
-                        ],
-                      ),
-                      GroupedSection(
+                        title: 'Ev ve geçmiş',
                         children: [
                           if (account.verified &&
                               widget.households?.models != null)
-                            _action('Evim', _openHome)
+                            NavigationTile(
+                              title: 'Evim',
+                              subtitle: 'Üyeler, davetler ve ev ayarları.',
+                              icon: CupertinoIcons.house,
+                              onTap: _openHome,
+                            )
                           else
                             _text(
                               account.verified ? 'Ev bağlantısı hazırlanıyor.' : 'Ev oluşturmak veya davetle katılmak için e-postanı doğrula.',
                             ),
                           if (account.verified &&
                               widget.households?.models?.archives != null)
-                            _action('Ev arşivleri', _openArchives),
+                            NavigationTile(
+                              title: 'Ev arşivleri',
+                              subtitle: 'Kapattığın evlerin geçmiş kayıtları.',
+                              icon: CupertinoIcons.archivebox,
+                              onTap: _openArchives,
+                            ),
                         ],
                       ),
                     ],
@@ -595,6 +611,12 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
                         ),
                       ],
                     ),
+                    if (account != null)
+                      GroupedSection(
+                        children: [
+                          _action('Çıkış yap', _signOut, destructive: true),
+                        ],
+                      ),
                     if (model.busy)
                       const Center(child: CupertinoActivityIndicator()),
                   ],

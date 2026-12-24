@@ -1,3 +1,5 @@
+import 'household_section_page.dart';
+import '../../../core/presentation/experience_widgets.dart';
 import '../../archives/domain/home_archive.dart';
 import '../../archives/application/home_archive_view_model.dart';
 
@@ -168,7 +170,8 @@ class _HouseholdPageState extends State<HouseholdPage> {
   }
 
   // P-EV-16.3: destructive features require explicit confirmation on this home.
-  bool _archiving = false;
+  final _archiveBusy = ValueNotifier(false);
+  bool get _archiving => _archiveBusy.value;
   Future<void> _archiveHome() async {
     final current = home.household;
     final factory = widget.archives;
@@ -196,16 +199,16 @@ class _HouseholdPageState extends State<HouseholdPage> {
       ),
     );
     if (yes != true || !mounted || home.household?.id != current.id) return;
-    setState(() => _archiving = true);
+    _archiveBusy.value = true;
     final vm = HomeArchiveViewModel(factory());
     final ok = await vm.archiveHome(current.id);
     final message = vm.error;
     vm.dispose();
     if (!mounted) return;
-    setState(() => _archiving = false);
+    _archiveBusy.value = false;
     if (ok) {
       await home.load();
-      if (mounted) Navigator.pop(context);
+      // The scope-bound settings route closes when this home disappears.
     } else {
       await showCupertinoDialog<void>(
         context: context,
@@ -344,10 +347,28 @@ class _HouseholdPageState extends State<HouseholdPage> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
       child: Row(
         children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: SwiftPalette(context).soft,
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(
+              CupertinoIcons.person,
+              size: 19,
+              color: SwiftPalette(context).accent,
+            ),
+          ),
+          const SizedBox(width: 10),
           Expanded(
             child: Text(
               '${member.displayName}${isMe ? ' (Sen)' : ''}',
-              style: const TextStyle(fontSize: 16, height: 1.35),
+              style: const TextStyle(
+                fontSize: 16,
+                height: 1.35,
+                fontWeight: FontWeight.w500,
+              ),
             ),
           ),
           if (canRemove || canLeave) ...[
@@ -385,6 +406,22 @@ class _HouseholdPageState extends State<HouseholdPage> {
     );
   }
 
+  Widget _homeBadge(String text) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+    decoration: BoxDecoration(
+      color: SwiftPalette(context).soft,
+      borderRadius: BorderRadius.circular(10),
+    ),
+    child: Text(
+      text,
+      style: TextStyle(
+        fontSize: 13,
+        color: SwiftPalette(context).accent,
+        fontWeight: FontWeight.w600,
+      ),
+    ),
+  );
+
   Widget _row(String text, {Color? color}) => Padding(
     padding: const EdgeInsets.all(16),
     child: Text(
@@ -401,7 +438,7 @@ class _HouseholdPageState extends State<HouseholdPage> {
     padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
     child: TextField(
       controller: controller,
-      enabled: !home.busy && !invitations.busy,
+      enabled: !home.busy && !invitations.busy && !_archiving,
       maxLength: maxLength,
       decoration: InputDecoration(hintText: hint, counterText: ''),
       onChanged: (_) => setState(() {}),
@@ -412,7 +449,9 @@ class _HouseholdPageState extends State<HouseholdPage> {
       Align(
         alignment: Alignment.centerLeft,
         child: CupertinoButton(
-          onPressed: home.busy || invitations.busy || !enabled ? null : action,
+          onPressed: home.busy || invitations.busy || _archiving || !enabled
+              ? null
+              : action,
           child: Text(label),
         ),
       );
@@ -424,6 +463,119 @@ class _HouseholdPageState extends State<HouseholdPage> {
     } on HouseholdFailure {
       return false;
     }
+  }
+
+  // P-EV-43.1/2: separate UI destinations, same models and authorization.
+  void _openSection(
+    String title,
+    List<Widget> Function() content, {
+    bool ownerOnly = false,
+  }) {
+    final id = home.household?.id;
+    if (id == null || (ownerOnly && !home.isOwner)) return;
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => HouseholdSectionPage(
+          title: title,
+          updates: Listenable.merge([
+            home,
+            invitations,
+            _memberName,
+            _archiveBusy,
+          ]),
+          current: () =>
+              mounted &&
+              home.verified() &&
+              home.household?.id == id &&
+              (!ownerOnly || home.isOwner),
+          content: () => [
+            ...content(),
+            if (home.error case final error?)
+              _row(error, color: CupertinoColors.systemRed),
+            if (invitations.error case final error?)
+              _row(error, color: CupertinoColors.systemRed),
+            if (invitations.message case final message?) _row(message),
+            if (home.busy || invitations.busy || _archiving)
+              const Center(child: CupertinoActivityIndicator()),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _openSettings() => _openSection('Ev ayarları', _settingsContent);
+  void _openInvitations() => _openSection(
+    'Ev davetleri',
+    () => [InvitationList(model: invitations, homeId: home.household!.id)],
+    ownerOnly: true,
+  );
+
+  List<Widget> _settingsContent() {
+    final current = home.household!;
+    final palette = SwiftPalette(context);
+    return [
+      Padding(
+        padding: const EdgeInsets.only(bottom: 20),
+        child: Text(
+          'Bu evdeki adını ve yönetim seçeneklerini düzenle.',
+          style: TextStyle(color: palette.secondary, height: 1.45),
+        ),
+      ),
+      GroupedSection(
+        title: 'Evde görünen adın',
+        children: [
+          _field(_memberName, 'Evde görünen adın', maxLength: 40),
+          _button(
+            'Görünen adımı kaydet',
+            () => home.saveName(_memberName.text),
+            enabled: _valid(_memberName.text, HouseholdRules.memberName),
+          ),
+          _row(
+            'Bu ad ev üyelerine görünür; e-posta adresin paylaşılmaz.',
+            color: palette.secondary,
+          ),
+        ],
+      ),
+      if (widget.adminTransfers != null)
+        GroupedSection(
+          title: 'Yönetici devri',
+          children: [
+            _button(
+              'Yönetici devri',
+              () => Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => AdminTransferPage(
+                    home: home,
+                    homeId: current.id,
+                    repository: widget.adminTransfers!(current.id),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      if (home.isOwner)
+        GroupedSection(
+          title: 'Ev yönetimi',
+          children: [
+            _row(
+              current.memberIds.length == 1 && widget.archives != null
+                  ? 'Son üye olarak borç kalmadığında evi arşivleyip geçmişini görüntüleyebilirsin.'
+                  : 'Yönetici evi sahipsiz bırakarak ayrılamaz. Evi silmek tüm üyelerin erişimini kapatır.',
+              color: palette.secondary,
+            ),
+            if (current.memberIds.length == 1 && widget.archives != null)
+              _button(
+                _archiving ? 'Arşivleniyor…' : 'Evi arşivle',
+                _archiveHome,
+              )
+            else
+              _button('Evi sil', () => _manage()),
+          ],
+        ),
+    ];
   }
 
   @override
@@ -461,105 +613,71 @@ class _HouseholdPageState extends State<HouseholdPage> {
                           ),
                         ],
                       ),
-                    GroupedSection(
-                      title: 'Evim',
-                      children: [
-                        _row('Ev adı: ${current.name}'),
-                        _row('Rolün: ${home.isOwner ? 'Yönetici' : 'Üye'}'),
-                        _row('Üye sayısı: ${current.memberIds.length}'),
-                      ],
+                    PageIntro(
+                      title: current.name,
+                      subtitle: 'Günlük hayatı birlikte düzenleyin.',
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 20),
+                      child: Wrap(
+                        spacing: 12,
+                        runSpacing: 8,
+                        children: [
+                          _homeBadge(
+                            'Rolün: ${home.isOwner ? 'Yönetici' : 'Üye'}',
+                          ),
+                          _homeBadge('Üye sayısı: ${current.memberIds.length}'),
+                        ],
+                      ),
                     ),
                     GroupedSection(
                       title: 'Ev üyeleri',
                       children: [
-                        if (home.membersLoading)
-                          if (home.members.isEmpty)
-                            const Padding(
-                              padding: EdgeInsets.all(16),
-                              child: CupertinoActivityIndicator(),
-                            ),
+                        if (home.membersLoading && home.members.isEmpty)
+                          const Padding(
+                            padding: EdgeInsets.all(16),
+                            child: CupertinoActivityIndicator(),
+                          ),
                         for (final member in home.members) _memberRow(member),
-                        _field(_memberName, 'Evde görünen adın', maxLength: 40),
-                        _button(
-                          'Görünen adımı kaydet',
-                          () => home.saveName(_memberName.text),
-                          enabled: _valid(
-                            _memberName.text,
-                            HouseholdRules.memberName,
-                          ),
-                        ),
-                        _row(
-                          'Bu ad ev üyelerine görünür; e-posta adresin paylaşılmaz.',
-                          color: palette.secondary,
-                        ),
                       ],
                     ),
-                    if (widget.adminTransfers != null)
-                      GroupedSection(
-                        children: [
-                          _button('Yönetici devri', () {
-                            final current = home.household;
-                            if (current == null) return;
-                            Navigator.push<void>(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) => AdminTransferPage(
-                                  home: home,
-                                  homeId: current.id,
-                                  repository: widget.adminTransfers!(
-                                    current.id,
-                                  ),
-                                ),
-                              ),
-                            );
-                          }),
-                        ],
-                      ),
                     if (home.isOwner) ...[
-                      InvitationList(model: invitations, homeId: current.id),
-                      GroupedSection(
-                        title: 'Ev yönetimi',
-                        children: [
-                          _row(
-                            current.memberIds.length == 1 &&
-                                    widget.archives != null
-                                ? 'Son üye olarak borç kalmadığında evi arşivleyip geçmişini görüntüleyebilirsin.'
-                                : 'Yönetici evi sahipsiz bırakarak ayrılamaz. Evi silmek tüm üyelerin erişimini kapatır.',
-                            color: palette.secondary,
-                          ),
-                          if (current.memberIds.length == 1 &&
-                              widget.archives != null)
-                            _button(
-                              _archiving ? 'Arşivleniyor…' : 'Evi arşivle',
-                              _archiveHome,
-                            )
-                          else
-                            _button('Evi sil', () => _manage()),
-                        ],
+                      NavigationTile(
+                        title: 'Ev davetleri',
+                        subtitle: 'Davet oluştur, paylaş ve geçmişini gör.',
+                        icon: CupertinoIcons.person_add,
+                        onTap: _openInvitations,
                       ),
+                      const SizedBox(height: 12),
                     ],
-                    // P-EV-29.2: a working calculator, no unsaved financial record implied.
-                    GroupedSection(
-                      title: 'Masraflar',
-                      children: [
-                        _button('Masraf paylaşımını hesapla', () {
-                          Navigator.push<void>(
-                            context,
-                            MaterialPageRoute(
-                              builder: (_) => ExpensePlannerPage(home: home),
-                            ),
-                          );
-                        }),
-                      ],
+                    NavigationTile(
+                      title: 'Ev ayarları',
+                      subtitle: 'Evdeki adın ve yönetim seçeneklerin.',
+                      icon: CupertinoIcons.gear,
+                      onTap: _openSettings,
                     ),
-                    GroupedSection(
-                      children: [
-                        _row(
-                          'Ortak görevlerin Bugün, ürünlerin Alışveriş ekranındaki Evimiz alanında. Kişisel kayıtların ayrı kalır.',
-                          color: palette.secondary,
+                    const SizedBox(height: 12),
+                    NavigationTile(
+                      title: 'Masraf paylaşımını hesapla',
+                      subtitle: 'Kaydetmeden önce kişi paylarını önizle.',
+                      icon: CupertinoIcons.divide,
+                      onTap: () => Navigator.push<void>(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => ExpensePlannerPage(home: home),
                         ),
-                      ],
+                      ),
                     ),
+                    const SizedBox(height: 16),
+                    Text(
+                      'Ortak görevlerin Bugün, ürünlerin Alışveriş ekranındaki Evimiz alanında. Kişisel kayıtların ayrı kalır.',
+                      style: TextStyle(
+                        fontSize: 13,
+                        height: 1.45,
+                        color: palette.secondary,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
                   ] else if (home.loaded) ...[
                     GroupedSection(
                       title: 'Yeni ev',
@@ -625,7 +743,16 @@ class _HouseholdPageState extends State<HouseholdPage> {
                       padding: EdgeInsets.all(16),
                       child: CupertinoActivityIndicator(),
                     ),
-                  GroupedSection(children: [_button('Yenile', _refresh)]),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: home.busy || invitations.busy
+                          ? null
+                          : _refresh,
+                      icon: const Icon(CupertinoIcons.refresh, size: 16),
+                      label: const Text('Yenile'),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -640,6 +767,7 @@ class _HouseholdPageState extends State<HouseholdPage> {
     home.removeListener(_homeChanged);
     widget.inbox.removeListener(_incoming);
     _link.removeListener(_linkEdited);
+    _archiveBusy.dispose();
     _name.dispose();
     _memberName.dispose();
     _link.dispose();

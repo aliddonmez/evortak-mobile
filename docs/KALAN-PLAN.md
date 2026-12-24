@@ -2,7 +2,7 @@
 
 22 Aralık 2026 · v1.0 / DEV-034 · Kullanıcı bu sırayla devam edilmesini istedi. [DR-01…08](02-gereksinimler.md), [öğretmenin PDD yöntemi](PDD-ORNEK-INCELEMESI.md), [HTML kaynak değerlendirmesi](PROTOTIP-REFERANSI.md) esas alınır. Swift salt okunur görsel/davranış referansıdır.
 
-**DEV-043 güncel:** D12/E15 backend/ekran testleri ve açık kullanıcı onayıyla canlı rules yayını tamam (**15/15**). Sade dokuz adımlı arşiv manuel kabulü kullanıcı bildirimiyle geçti; final teslim ve ayrı koşullu testler tamamlandı sayılmaz. [Sonuç](dogrulama/DEV-043.md), [tek güvenli manuel paket](dogrulama/EV-ARSIVI-MANUEL-TESTLER.md). Önceki iki cihaz/OS kabulü ve görev kaybolması bulgusu ayrı açık; fiş ertelemesi sürer.
+**DEV-045 güncel:** Kullanıcı Evim/Hesabım’ın HTML gibi bölüm ayrımını istedi. Ana Evim özeti sadeleşti; davetler/ayarlar ayrı, Hesabım profil/tercih/ev-geçmiş şeklinde gruplandı. [Gerçek test/native/veri kanıtı](dogrulama/DEV-045.md), [kısa görsel kabul](dogrulama/GENEL-UI-MANUEL-TESTLER.md).44/168/287;15 yapı/15 ekran aynı. Son görünüm kullanıcı tarafından beğenildi ve DEV-044/045 UI paketinin GitHub gönderimine açık onay verildi. Final fazı ve eski koşullu açıklar ayrıca bekler.
 
 ## Sayım kuralı ve ürün sınırı
 

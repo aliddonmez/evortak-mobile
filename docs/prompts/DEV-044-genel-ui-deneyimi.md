@@ -1,0 +1,2 @@
+# DEV-044 — Kullanıcının genel UI talebi
+Kullanıcı, sağladığı ev-asistani-demo.html prototipindeki Evim/Bugün ve alt gezinmeden esinlenen, bütün uygulamada daha sade, göze hitap eden ve kullanıcı deneyimine odaklanan UI istedi. Prototiple birebir eşitlik istemiyor; mevcut hocanın şartları, PDD yöntemi, mimari/para/üyelik/ücretsiz ortam kararları korunur. Koddan önce [EV-42](kumeler/42-genel-ui-deneyimi.md); davranış ve şema yerine sunum/gezinme odaklı, gerekli hedefli testler ve veri koruyan native sürüm. Sonuç ve kullanıcı görsel kabulü ayrıca kaydedilir.

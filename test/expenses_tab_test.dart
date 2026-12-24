@@ -93,36 +93,34 @@ Future<void> selectExpenses(WidgetTester tester) async {
 }
 
 void main() {
-  testWidgets(
-    'four tabs put expenses after shopping; guest action opens account',
-    (tester) async {
-      final f = Fixture();
-      await f.open(tester);
-      addTearDown(() => f.dispose(tester));
-      final bar = tester.widget<CupertinoTabBar>(find.byType(CupertinoTabBar));
-      expect(bar.items.map((i) => i.label), [
-        'Bugün',
-        'Alışveriş',
-        'Masraflar',
-        'Hesabım',
-      ]);
-      await selectExpenses(tester);
-      expect(find.text('Ortak masraflar'), findsOneWidget);
-      expect(
-        find.text('Ortak masraflar için hesabına giriş yap.'),
-        findsOneWidget,
-      );
-      await tester.tap(find.text('Hesabıma git'));
-      await tester.pumpAndSettle();
-      expect(
-        tester
-            .widget<CupertinoTabBar>(find.byType(CupertinoTabBar))
-            .currentIndex,
-        3,
-      );
-      expect(find.text('Ortak masraflar'), findsNothing);
-    },
-  );
+  testWidgets('five tabs expose home and preserve expenses/account routing', (
+    tester,
+  ) async {
+    final f = Fixture();
+    await f.open(tester);
+    addTearDown(() => f.dispose(tester));
+    final bar = tester.widget<CupertinoTabBar>(find.byType(CupertinoTabBar));
+    expect(bar.items.map((i) => i.label), [
+      'Bugün',
+      'Alışveriş',
+      'Masraflar',
+      'Evim',
+      'Hesabım',
+    ]);
+    await selectExpenses(tester);
+    expect(find.text('Ortak masraflar'), findsOneWidget);
+    expect(
+      find.text('Ortak masraflar için hesabına giriş yap.'),
+      findsOneWidget,
+    );
+    await tester.tap(find.text('Hesabıma git'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<CupertinoTabBar>(find.byType(CupertinoTabBar)).currentIndex,
+      4,
+    );
+    expect(find.text('Ortak masraflar'), findsNothing);
+  });
   testWidgets(
     'verified home launches existing calculator with real members; loss hides them',
     (tester) async {
@@ -182,7 +180,7 @@ void main() {
     expect(find.textContaining('önce bir ev oluştur'), findsOneWidget);
   });
   testWidgets(
-    'incoming invitation while expenses selected still opens account index 3',
+    'incoming invitation while expenses selected still opens account index 4',
     (tester) async {
       final f = Fixture();
       await f.open(tester);
@@ -194,7 +192,7 @@ void main() {
         tester
             .widget<CupertinoTabBar>(find.byType(CupertinoTabBar))
             .currentIndex,
-        3,
+        4,
       );
       expect(find.text('Bekleyen ev daveti'), findsOneWidget);
     },

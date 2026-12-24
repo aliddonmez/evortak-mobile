@@ -159,11 +159,15 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
+      await t.tap(find.text('Ev ayarları'));
+      await t.pumpAndSettle();
       await t.scrollUntilVisible(
         find.text('Evi arşivle'),
         250,
         scrollable: find.byType(Scrollable).first,
       );
+      await t.ensureVisible(find.text('Evi arşivle'));
+      await t.pumpAndSettle();
       await t.tap(find.text('Evi arşivle'));
       await t.pumpAndSettle();
       expect(find.text('Arşivle'), findsOneWidget);

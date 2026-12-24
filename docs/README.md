@@ -1,6 +1,6 @@
 # EvOrtak — Flutter PDD belge rehberi
 
-**Güncel durum — DEV-043:** [Ev arşivi](modules/ev-arsivi.md) kod/test/imzalı sürüm hazır; kullanıcının açık onayıyla canlı Firestore kuralları başarıyla yayımlandı. [Gerçek kanıt](dogrulama/DEV-043.md). Gerçek teknik envanter **15 yapı/15 ekran**; sade dokuz adımlı arşiv manuel kabulü kullanıcı bildirimiyle geçti; final teslim ve ayrı koşullu testler bekler. [Güvenli manuel paket](dogrulama/EV-ARSIVI-MANUEL-TESTLER.md) artık uygulanabilir. Sonraki aşama yok.
+**DEV-045 güncel:** Kullanıcı Evim/Hesabım’ın HTML gibi bölüm ayrımını istedi. Ana Evim özeti sadeleşti; davetler/ayarlar ayrı, Hesabım profil/tercih/ev-geçmiş şeklinde gruplandı. [Gerçek test/native/veri kanıtı](dogrulama/DEV-045.md), [kısa görsel kabul](dogrulama/GENEL-UI-MANUEL-TESTLER.md).44/168/287;15 yapı/15 ekran aynı. Son görünüm kullanıcı tarafından beğenildi ve DEV-044/045 UI paketinin GitHub gönderimine açık onay verildi. Final fazı ve eski koşullu açıklar ayrıca bekler.
 
 20 Aralık 2026 · Güncel teslim belgeleri `docs/` altında. [Başlangıçtan geliştirme rehberi](GERIYE-DONUK-TAMAMLAMA.md) ilk okuma noktasıdır; Swift görsel/davranış referansı ve ayrı kaynak eki olarak korunur.
 

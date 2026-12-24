@@ -147,3 +147,6 @@ FinanceRecord/FinanceEngine/PaymentLedger kuruş/pay/taraf kuralları korunur. F
 
 ## DEV-043 — Archive domain/port/VM
 HomeArchive/ArchiveEntry + HomeArchiveRepository portu; FirestoreHomeArchiveRepository atomik archive ve salt okunur kategori okur. HouseholdModels UID factory composition root'ta bağlanır; AccountPage/HouseholdPage iş kuralı veya Firebase yolu içermez. HomeArchivePage sayfaya ait VM ile aynı ekranda listeden kaynağa geçer; işlem sayfalarına route yok. UID/close/late epoch koruması var. V1/V2 finans FinanceV2Codec ile okunur, göç/para yazısı yapılmaz. [Sözleşme](modules/ev-arsivi.md).
+
+## DEV-044 — Sunum bileşenleri
+PageIntro/NavigationTile/ListSummary yalnız sunum girdilerini işler; DB/para/izin isteği barındırmaz. SwiftPalette/GroupedSection ve uygulama teması ortak tasarım dilidir. Evim sekmesi mevcut HouseholdPage/VM/Repository’yi kullanır; doğrulanmış UID kapısı korunur, ilk ziyaretine kadar sayfa başlatılmaz. Alarm durum yazısı mevcut VM’yi dinler, cihaz iznini değiştirmez. [Kaynak-test izi](PDD-ESLESTIRME.md).

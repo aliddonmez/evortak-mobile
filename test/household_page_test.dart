@@ -62,6 +62,23 @@ void main() {
   }
 
   Future<void> reveal(WidgetTester tester, String text) async {
+    final invitationAction = [
+      'Bağlantıyı kopyala',
+      'Bağlantıyı paylaş',
+      'Daveti iptal et',
+      'Geçmişten kaldır',
+    ].contains(text);
+    final settingsAction = ['Evi sil', 'Görünen adımı kaydet'].contains(text);
+    if ((invitationAction || settingsAction) &&
+        find.text(text).evaluate().isEmpty) {
+      final entry = find.text(
+        invitationAction ? 'Ev davetleri' : 'Ev ayarları',
+      );
+      await tester.ensureVisible(entry);
+      await tester.pumpAndSettle();
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+    }
     await tester.scrollUntilVisible(
       find.text(text).first,
       230,
@@ -165,6 +182,8 @@ void main() {
     expect(find.text('Rolün: Üye'), findsOneWidget);
     expect(find.text('Yeni davet oluştur'), findsNothing);
     expect(invites.lists, 0);
+    await tester.tap(find.text('Ev ayarları'));
+    await tester.pumpAndSettle();
     final input = find.byWidgetPredicate(
       (w) => w is TextField && w.decoration?.hintText == 'Evde görünen adın',
     );
@@ -355,6 +374,8 @@ void main() {
       await tester.pumpAndSettle();
       expect(inbox.link, isNull);
       expect(invites.accepts, 1);
+      await tester.drag(find.byType(ListView).first, const Offset(0, 3000));
+      await tester.pumpAndSettle();
       expect(find.text('Rolün: Üye'), findsOneWidget);
     },
   );

@@ -144,3 +144,5 @@ DEV-033: UR-09/K-09 fiş kullanıcı ertelemesiyle açık; K-10 fatura yerel ala
 DEV-036: güncel gereksinim belgesinde 54 tekil K kimliği vardır; ilk tablonun tarihsel 51 koşuluna sonraki kullanıcı kapsamları eklenmiştir. K-05-06 gerçek detay/history alt kapsamı yeni kanıtla bağlıdır; bütün tablonun kullanıcı kabulü geçti sayılmaz.
 
 **DEV-040 manuel sonuç güncellemesi:** Kullanıcı bildirimi: manuel paketin 1–8 adımları geçti; iki cihazda eşzamanlı kabul/iptal testi bekliyor. Bu bildirim asistanın yeni cihaz testi değildir. Otomatik yarış testlerinin sonucu değişmedi. Sonraki modül başlatılmadı.
+
+DEV-044 güncel UI kanıtı: mevcut UR/K iş koşulları aynı, DR-06 responsive/erişim ve DR-07/08 PDD/iz [EV-42 → kaynak/test/native](dogrulama/DEV-044.md). Yeni görsel kabul [kısa pakette](dogrulama/GENEL-UI-MANUEL-TESTLER.md) bekler; eski bütün manuel şartlar yeniden geçti sayılmaz.

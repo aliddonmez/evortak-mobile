@@ -1,3 +1,5 @@
+import '../../../core/presentation/experience_widgets.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -185,7 +187,7 @@ class _ShoppingPageState extends State<ShoppingPage> {
               child: const Text('Kişisel alanıma dön'),
             ),
       backgroundColor: palette.grouped,
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
       appBar: AppBar(
         toolbarHeight: 44,
         actions: [
@@ -207,26 +209,27 @@ class _ShoppingPageState extends State<ShoppingPage> {
         ],
       ),
       content: () => [
-        const Text(
-          'Alışveriş',
-          style: TextStyle(
-            fontFamily: '.SF Pro Display',
-            fontSize: 34,
-            fontWeight: FontWeight.w700,
+        const PageIntro(
+          title: 'Alışveriş',
+          subtitle: 'Eksikleri ekle, aldıklarını işaretle.',
+        ),
+        AreaPicker(
+          value: _area,
+          onChanged: (value) => setState(() => _area = value),
+        ),
+        const SizedBox(height: 16),
+        if (available) ...[
+          ListSummary(
+            title: model.needed.isEmpty
+                ? 'Listen tamam.'
+                : 'Bir sonraki alışveriş için',
+            pending: model.needed.length,
+            completed: model.purchased.length,
+            pendingLabel: 'alınacak',
+            completedLabel: 'alınan',
           ),
-        ),
-        const SizedBox(height: 24),
-        GroupedSection(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(10),
-              child: AreaPicker(
-                value: _area,
-                onChanged: (value) => setState(() => _area = value),
-              ),
-            ),
-          ],
-        ),
+          const SizedBox(height: 20),
+        ],
         if (!personal && available) ...[
           Text(
             (model.awaitingServer ? null : model.syncMessage) ??
