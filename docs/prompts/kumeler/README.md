@@ -119,3 +119,5 @@ DEV-040: [EV-38 v1.1](38-karsilikli-yonetici-devri.md), altı prompt/on iki AC k
 DEV-041: [EV-39 v1.2](39-finans-v2.md), koddan önce 7 prompt/18 AC. Canonical finans/göç/şablon ve gerçek sınır testleri; güncel **40 küme/151 prompt/256 AC**, 14/14. [Gerçek sonuç](../../dogrulama/DEV-041.md), kullanıcı kabulü bekler.
 
 DEV-042: [EV-40](40-finans-bildirim-ui.md), koddan önce 4 prompt/5 AC; güncel 41 küme/155 prompt/261 AC. [Kanıt](../../dogrulama/DEV-042.md).
+
+DEV-043: [EV-41 v1.1](41-ev-arsivi.md), koddan önce 5 prompt/10 AC; güncel **42/160/271**. [Gerçek testler ve açık onaylı canlı yayın](../../dogrulama/DEV-043.md); manuel sonra beklenir.

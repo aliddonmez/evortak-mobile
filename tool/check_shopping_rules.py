@@ -59,8 +59,12 @@ def run():
     check('shopping departed read denied',api('GET','/'+state,uid='shop-member'),403)
     check('shopping departed write denied',commit('shop-member',[revision(6),record(6)]),403)
     closing=[update('households/shop-home',{},mask=['deletedAt'],stamps=['deletedAt']),delete('users/shop-owner/membership/current')]
-    check('shopping fixture owner closes home',commit('shop-owner',closing))
-    check('shopping closed-home read denied',api('GET','/'+state,uid='shop-owner'),403)
+    # EV-41: last-member closure now requires its immutable archive grant.
+    status,home=api('GET','/households/shop-home',uid='shop-owner');assert status==200
+    grant=update('householdArchives/shop-home',{'homeID':'shop-home','name':home['fields']['name']['stringValue'],'archivedBy':'shop-owner','authorizedReaderUID':'shop-owner','reason':'lastMember','schemaVersion':1},stamps=['archivedAt'])
+    grant['update']['fields']['createdAt']=home['fields']['createdAt'];closing.append(grant)
+    check('shopping fixture owner archives last-member home',commit('shop-owner',closing))
+    check('shopping archive owner reads preserved snapshot',api('GET','/'+state,uid='shop-owner'))
     check('shopping closed-home write denied',commit('shop-owner',[revision(6),record(6)]),403)
     check('shopping private user data remains denied',api('GET','/users/shop-owner/shopping/private',uid='shop-member'),403)
     import json

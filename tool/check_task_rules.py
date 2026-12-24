@@ -76,8 +76,12 @@ def run():
     check('task departed read denied',api('GET','/'+state,uid='task-member'),403)
     check('task departed write denied',commit('task-member',package(8)),403)
     closing=[h.update('households/'+home,{},mask=['deletedAt'],stamps=['deletedAt']),delete('users/task-owner/membership/current')]
-    check('task fixture home closed',commit('task-owner',closing))
-    check('task closed home read denied',api('GET','/'+state,uid='task-owner'),403)
+    # EV-41: explicit archive accompanies this last-member closure.
+    code,source=api('GET','/households/'+home,uid='task-owner');assert code==200
+    grant=h.update('householdArchives/'+home,{'homeID':home,'name':source['fields']['name']['stringValue'],'archivedBy':'task-owner','authorizedReaderUID':'task-owner','reason':'lastMember','schemaVersion':1},stamps=['archivedAt'])
+    grant['update']['fields']['createdAt']=source['fields']['createdAt'];closing.append(grant)
+    check('task fixture home archived',commit('task-owner',closing))
+    check('task archive owner reads preserved snapshot',api('GET','/'+state,uid='task-owner'))
     check('task closed home write denied',commit('task-owner',package(8)),403)
     Path('/private/tmp/evortak-task-rule-results.json').write_text(json.dumps({'project':h.PROJECT,'passed':h.PASSED},indent=2))
     print(f'ALL {len(h.PASSED)} LOCAL DEMO CHECKS PASSED',flush=True)

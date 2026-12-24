@@ -2,7 +2,7 @@
 
 22 Aralık 2026 · v1.0 / DEV-034 · Kullanıcı bu sırayla devam edilmesini istedi. [DR-01…08](02-gereksinimler.md), [öğretmenin PDD yöntemi](PDD-ORNEK-INCELEMESI.md), [HTML kaynak değerlendirmesi](PROTOTIP-REFERANSI.md) esas alınır. Swift salt okunur görsel/davranış referansıdır.
 
-**Gerçek durum: 14 anlamlı online yapı / 14 çalışan görünüm türü. Hedef: en az 15 / 15.** Faz 4–5 kullanıcı isteğiyle tek Finans V2 modülü olarak uygulandı. [Kanıt](dogrulama/DEV-041.md) ve [tek manuel paket](dogrulama/FINANS-V2-MANUEL-TESTLER.md); kullanıcı sonucu beklenir. D12/E15 ev arşivi henüz uygulanmadı; sonraki modül başlatılmaz. DEV-040 manuel 1–8 geçti, iki cihaz yarışı ayrı bekler. Önceki kaybolma bulgusu ayrı açık; fiş/Blaze ertelemesi korunur.
+**DEV-043 güncel:** D12/E15 backend/ekran testleri ve açık kullanıcı onayıyla canlı rules yayını tamam (**15/15**). Sade dokuz adımlı arşiv manuel kabulü kullanıcı bildirimiyle geçti; final teslim ve ayrı koşullu testler tamamlandı sayılmaz. [Sonuç](dogrulama/DEV-043.md), [tek güvenli manuel paket](dogrulama/EV-ARSIVI-MANUEL-TESTLER.md). Önceki iki cihaz/OS kabulü ve görev kaybolması bulgusu ayrı açık; fiş ertelemesi sürer.
 
 ## Sayım kuralı ve ürün sınırı
 
@@ -27,7 +27,7 @@ Yollar tasarım hedefidir; D08…D11 ve D13…D15 uygulandı; D12 henüz uygulan
 | D09 | Bildirim tercihi — `users/{uid}/notificationPreferences/current` | Hesaba bağlı uygulama içi olay tercihleri cihazlar arasında kalır; OS izni ve cihaz alarm anahtarıyla aynı kayıt değildir; mevcut — DEV-038 |
 | D10 | Uygulama içi bildirim — `users/{uid}/notifications/{id}` | Belirli alıcıya yöneltilen, okunabilen/gizlenebilen olay; borç/onay veya transfer kaydının kendisi değildir; mevcut — DEV-038 |
 | D11 | Yönetici devir talebi — `households/{home}/adminTransfers/{id}` | Eski yönetici teklif eder; hedef kabul/ret verir; rol kabulde atomik değişir; mevcut — DEV-040 |
-| D12 | Ev arşivi — `householdArchives/{home}` | Kapanmış evin keşfi, kapanış nedeni/zamanı ve ayrı salt-okunur erişim hakkı; aktif üyelikten farklı yaşam döngüsü; plan |
+| D12 | Ev arşivi — `householdArchives/{home}` | Kapanmış evin keşfi, kapanış nedeni/zamanı ve ayrı salt-okunur erişim hakkı; aktif üyelikten farklı yaşam döngüsü; uygulandı, canlı kurallar yayımlandı — DEV-043 |
 | D13 | Ödeme bildirimi — `households/{home}/expenses/{expense}/financePayments/{id}` | Borçlu–alacaklı tutarı ve bekleyen/onay/ret/geri çekme; ev genelinde taraf/durum/geçmiş sorgusu; mevcut — DEV-041 |
 | D14 | Ödeme düzeltme talebi — `households/{home}/expenses/{expense}/paymentCorrections/{id}` | Bir onaylı ödemeye birden çok tarihsel karşılıklı düzeltme isteği/kararı; tek ödeme status alanıyla karıştırılmaz; mevcut — DEV-041 |
 | D15 | Aylık fatura şablonu — `households/{home}/billTemplates/{id}` | Seri, asıl vade günü, ödeyen ve etkinlik; ayın gerçek tutarı/borcu giderde, şablonda otomatik tahakkuk yok; mevcut — DEV-041 |
@@ -67,7 +67,7 @@ Finans geçmişi/audit için CRUD'un silme kolu fiziksel silme olmak zorunda de�
 | E12 | Görev ayrıntısı ve gerçekleşme geçmişi | Mevcut — DEV-036: görev listesinden ayrı route; sorumlu/üstlenen/yapan, tekrar/sıra, tamamla/undo ve sunucudan gerçek geçmiş |
 | E13 | Bildirim merkezi | Mevcut — DEV-038: mevcut zili ortadan kaldırmadan açık Bildirimler girişi; alıcıya ait liste/okundu/gizle/nesneye git, doğru erişim kaybı durumu |
 | E14 | Yönetici devri | Mevcut — DEV-040: Evim'den ayrı route; yönetici hedef ve teklifi, hedef gelen istek ve kabul/ret durumunu görür. Rol varyantları tek ekran |
-| E15 | Ev arşivleri | Plan: Hesabım → Ev arşivleri; erişimli ev seçimi ve salt okunur geçmiş; boş/yetkisiz/hata ve geri. Liste/detay düzeni bu hedefte bir ekran sayılır |
+| E15 | Ev arşivleri | DEV-043 uygulandı, canlı kurallar yayımlandı: Hesabım → Ev arşivleri; erişimli ev seçimi ve salt okunur geçmiş; boş/yetkisiz/hata ve geri. Liste/detay düzeni bu hedefte bir ekran sayılır |
 
 Yeni navigasyon alt çubuğa zorunlu yeni sekmeler eklemez; Bugün/Alışveriş/Masraflar/Hesabım korunur. Her yeni ekran loading/error/empty/bulunamadı/iptal, UID-ev sınırı, 320 genişlik/2x metin ve erişilebilir eylemlerle doğrulanır. Demo etkileşim veya yalnız taslak sayfa tamamlandı sayılmaz.
 
@@ -122,3 +122,5 @@ DEV-041 güncel: Faz 4–5 tek kullanıcı göreviyle tamamlandı; gerçek 14/14
 DEV-042: finans kullanıcı kabulü geçti; iki cihaz/gerçek OS bekler. Kullanıcı isteğiyle yalnız finans/bildirim UI sadeleştirildi; [kanıt](dogrulama/DEV-042.md). 14/14 aynı; görsel geri bildirim bekler, sonraki modül yok.
 
 DEV-042 kullanıcı sonucu: sade UI kabul edildi, son finans/UI GitHub ara sürümü açıkça yetkilendirildi. İki cihaz ve gerçek OS bildirimi bekler; sonraki modül başlamadı.
+
+DEV-043: Son-üye arşivi kaynakları taşımadan son kapatana salt okunur hak verir; otomatik arşiv backfill/reopen/export yok. Kod/test hazır; ilk incelemenin istediği açık kullanıcı onayı alındı ve canlı rules yayını tamamlandı. Manuel sonuç ve push ayrı; final aşama başlatılmadı. Eski tarihli plan notları kendi aşamasının kaydıdır.

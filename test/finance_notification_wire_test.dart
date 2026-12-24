@@ -37,6 +37,9 @@ class FinanceContext extends wire.WireContext {
 
 class FinanceDatabase extends wire.WireDatabase {
   @override
+  CollectionReference<Map<String, dynamic>> collection(String path) =>
+      FinanceCollection(path, c);
+  @override
   Query<Map<String, dynamic>> collectionGroup(String id) =>
       FinanceCollection(id, c, group: true);
   FinanceDatabase(this.c) : super(c);

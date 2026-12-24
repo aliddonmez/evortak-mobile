@@ -1,3 +1,6 @@
+import '../../archives/domain/home_archive.dart';
+import '../../archives/application/home_archive_view_model.dart';
+
 import 'dart:async';
 
 import '../../expenses/presentation/expense_planner_page.dart';
@@ -22,7 +25,9 @@ class HouseholdPage extends StatefulWidget {
     required this.invitations,
     required this.inbox,
     this.adminTransfers,
+    this.archives,
   });
+  final HomeArchiveRepository Function()? archives;
   final HouseholdViewModel home;
   final InvitationViewModel invitations;
   final InvitationInbox inbox;
@@ -163,6 +168,61 @@ class _HouseholdPageState extends State<HouseholdPage> {
   }
 
   // P-EV-16.3: destructive features require explicit confirmation on this home.
+  bool _archiving = false;
+  Future<void> _archiveHome() async {
+    final current = home.household;
+    final factory = widget.archives;
+    if (_archiving || current == null || factory == null || !home.isOwner) {
+      return;
+    }
+    final yes = await showCupertinoDialog<bool>(
+      context: context,
+      builder: (c) => CupertinoAlertDialog(
+        title: const Text('Evi arşivle?'),
+        content: const Text(
+          'Ev kapanacak. Geçmiş kayıtlar yalnız senin Hesabım → Ev arşivleri bölümünde görüntülenebilecek. Kayıtlar silinmez; bu işlem geri alınmaz.',
+        ),
+        actions: [
+          CupertinoDialogAction(
+            onPressed: () => Navigator.pop(c, false),
+            child: const Text('Vazgeç'),
+          ),
+          CupertinoDialogAction(
+            isDestructiveAction: true,
+            onPressed: () => Navigator.pop(c, true),
+            child: const Text('Arşivle'),
+          ),
+        ],
+      ),
+    );
+    if (yes != true || !mounted || home.household?.id != current.id) return;
+    setState(() => _archiving = true);
+    final vm = HomeArchiveViewModel(factory());
+    final ok = await vm.archiveHome(current.id);
+    final message = vm.error;
+    vm.dispose();
+    if (!mounted) return;
+    setState(() => _archiving = false);
+    if (ok) {
+      await home.load();
+      if (mounted) Navigator.pop(context);
+    } else {
+      await showCupertinoDialog<void>(
+        context: context,
+        builder: (c) => CupertinoAlertDialog(
+          title: const Text('Ev arşivlenemedi'),
+          content: Text(message ?? 'Evini yenileyip tekrar dene.'),
+          actions: [
+            CupertinoDialogAction(
+              onPressed: () => Navigator.pop(c),
+              child: const Text('Tamam'),
+            ),
+          ],
+        ),
+      );
+    }
+  }
+
   Future<void> _manage({HouseholdMember? member}) async {
     final current = home.household;
     if (current == null || !home.isOwner) return;
@@ -461,10 +521,20 @@ class _HouseholdPageState extends State<HouseholdPage> {
                         title: 'Ev yönetimi',
                         children: [
                           _row(
-                            'Yönetici evi sahipsiz bırakarak ayrılamaz. Evi silmek tüm üyelerin erişimini kapatır.',
+                            current.memberIds.length == 1 &&
+                                    widget.archives != null
+                                ? 'Son üye olarak borç kalmadığında evi arşivleyip geçmişini görüntüleyebilirsin.'
+                                : 'Yönetici evi sahipsiz bırakarak ayrılamaz. Evi silmek tüm üyelerin erişimini kapatır.',
                             color: palette.secondary,
                           ),
-                          _button('Evi sil', () => _manage()),
+                          if (current.memberIds.length == 1 &&
+                              widget.archives != null)
+                            _button(
+                              _archiving ? 'Arşivleniyor…' : 'Evi arşivle',
+                              _archiveHome,
+                            )
+                          else
+                            _button('Evi sil', () => _manage()),
                         ],
                       ),
                     ],

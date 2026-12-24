@@ -2,6 +2,30 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     // P-EV-15.2: only this slice's paths are enabled; all others default-deny.
+    // P-EV-41.2/3: immutable grant exists only in the closing transaction.
+    function archivePath(home) {return /databases/$(database)/documents/householdArchives/$(home);}
+    function archiveReader(home) {
+      let p=archivePath(home);
+      return verified() && exists(p) && get(p).data.authorizedReaderUID==request.auth.uid
+        && get(p).data.archivedBy==request.auth.uid
+        && get(/databases/$(database)/documents/households/$(home)).data.deletedAt==get(p).data.archivedAt;
+    }
+    match /householdArchives/{home} {
+      allow get: if verified() && (!exists(archivePath(home)) || resource.data.authorizedReaderUID==request.auth.uid);
+      allow list: if verified() && resource.data.authorizedReaderUID==request.auth.uid;
+      allow create: if homeOwner(home) && financeAllClear(home)
+        && get(/databases/$(database)/documents/households/$(home)).data.memberIDs==[request.auth.uid]
+        && request.resource.data.size()==8 && request.resource.data.homeID==home
+        && request.resource.data.name==get(/databases/$(database)/documents/households/$(home)).data.name
+        && request.resource.data.createdAt==get(/databases/$(database)/documents/households/$(home)).data.createdAt
+        && request.resource.data.archivedBy==request.auth.uid && request.resource.data.authorizedReaderUID==request.auth.uid
+        && request.resource.data.reason=='lastMember' && request.resource.data.schemaVersion is int && request.resource.data.schemaVersion==1
+        && request.resource.data.archivedAt==request.time
+        && getAfter(/databases/$(database)/documents/households/$(home)).data.deletedAt==request.time
+        && getAfter(/databases/$(database)/documents/households/$(home)).data.diff(get(/databases/$(database)/documents/households/$(home)).data).affectedKeys().hasOnly(['deletedAt'])
+        && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current);
+      allow update,delete: if false;
+    }
     function owner(uid) {
       return request.auth != null && request.auth.uid == uid;
     }
@@ -178,7 +202,7 @@ service cloud.firestore {
         && (old.get('adminTransferId',null)==null ? adminPointerOffer(home,old,next) : adminPointerDecision(home,old,next));
     }
     match /households/{home}/adminTransfers/{id} {
-      allow read: if member(home);
+      allow read: if member(home) || archiveReader(home);
       allow create: if adminCreating(home,id,request.resource.data);
       allow update: if member(home) && adminDeciding(home,id,resource.data,request.resource.data);
       allow delete: if false;
@@ -359,7 +383,7 @@ service cloud.firestore {
         ); }
     match /households/{home}/expenses/{id} {
       allow update: if financeMember(home) && migrationActivation(home,id);
-      allow read: if financeMember(home);
+      allow read: if financeMember(home) || archiveReader(home);
       allow create: if financeMember(home) && fWritable(home,id,request.resource.data) && fShape(request.resource.data,id) && fEvent(request.resource.data,{})
         && fNextState(home,request.resource.data,{'participants':[],'payer':request.resource.data.payer,'locks':[]})
         && getAfter(fProofPath(home,id,-2)).data.operation==request.resource.data.lastOp;
@@ -518,7 +542,7 @@ service cloud.firestore {
           : (event.kind in ['acceptReversal','rejectReversal'] ? getAfter(correctionPath(home,exp,old.correctionID)).data.decisionOp==event.op : true));
     }
     match /households/{home}/expenses/{exp}/financePayments/{id} {
-      allow read: if financeMember(home);
+      allow read: if financeMember(home) || archiveReader(home);
       allow create,update: if financeMember(home) && (activePayment(home,exp,id,request.resource.data) || migrationPayment(home,exp,id,request.resource.data));
       allow delete: if false;
     }
@@ -552,7 +576,7 @@ service cloud.firestore {
           : (event.kind in ['acceptReversal','rejectReversal'] && correctionDecision(d,o,event)));
     }
     match /households/{home}/expenses/{exp}/paymentCorrections/{id} {
-      allow read: if financeMember(home);
+      allow read: if financeMember(home) || archiveReader(home);
       allow create,update: if financeMember(home) && (activeCorrection(home,exp,id,request.resource.data,resource==null?{}:resource.data)
         || migrationCorrection(home,exp,id,request.resource.data,resource==null?{}:resource.data));
       allow delete: if false;
@@ -572,7 +596,7 @@ service cloud.firestore {
         'title':t.title,'category':t.category,'payer':t.payer,'year':t.lastYear,'month':t.lastMonth,'anchor':t.anchor};
     }
     match /households/{home}/billTemplates/{id} {
-      allow read: if financeMember(home);
+      allow read: if financeMember(home) || archiveReader(home);
       allow create: if financeMember(home) && templateShape(request.resource.data,id)
         && request.resource.data.creator==request.auth.uid && request.resource.data.revision==1
         && request.resource.data.active
@@ -623,6 +647,7 @@ service cloud.firestore {
       );
     }
     match /households/{home} {
+      allow get: if archiveReader(home);
       // Existing members may read the closing marker to clear their own pointer.
       allow get: if verified()
         && get(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current).data.householdID == home
@@ -667,11 +692,12 @@ service cloud.firestore {
       allow update: if homeOwner(home) && financeAllClear(home)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deletedAt'])
         && request.resource.data.deletedAt == request.time
+        && (resource.data.memberIDs.size()!=1 || (getAfter(archivePath(home)).data.authorizedReaderUID==request.auth.uid && getAfter(archivePath(home)).data.archivedAt==request.time))
         && !existsAfter(/databases/$(database)/documents/users/$(request.auth.uid)/membership/current);
 
     }
     match /households/{home}/members/{uid} {
-      allow read: if member(home);
+      allow read: if member(home) || archiveReader(home);
       allow delete: if verified() && (removal(home, uid) || leaving(home, uid))
         && !existsAfter(/databases/$(database)/documents/users/$(uid)/membership/current);
       allow create, update: if member(home) && owner(uid)
@@ -733,7 +759,7 @@ service cloud.firestore {
           && revision(d.revision) && d.undoneAt==request.time && d.undoneBy==request.auth.uid
           && before.done && before.get('completionId',null)==event && !next.done && next.get('completionId',null)==null && next._revision==d.revision;
       }
-      allow read: if member(home);
+      allow read: if member(home) || archiveReader(home);
       allow create: if member(home) && creating();
       allow update: if member(home) && undoing();
       allow delete: if false;
@@ -893,7 +919,7 @@ service cloud.firestore {
               && detachedPrevious() && request.resource.data.get('claimedBy',null) == resource.data.get('claimedBy',null))
             || claimTransition()));
       }
-      allow read: if member(home);
+      allow read: if member(home) || archiveReader(home);
       allow create: if member(home) && nextTaskRevision() && (task == '_state' ? historyState(home,request.resource.data) : (taskShape() && openTask() && validAssignee(false) && validRotationMembers(false) && request.resource.data.get('claimedBy',null) == null
         && (request.resource.data.get('previousTaskId',null) == null || validPredecessor(request.resource.data.previousTaskId))));
       allow update: if member(home) && nextTaskRevision() && (task == '_state' ? historyState(home,request.resource.data) : (taskShape() && taskTransition()));
@@ -919,7 +945,7 @@ service cloud.firestore {
           && data.purchased is bool && (data.get('claimedBy',null) == null || (!data.purchased && validId(data.claimedBy))) && data._revision is int
           && data._revision == getAfter(/databases/$(database)/documents/households/$(home)/shopping/_state).data.revision;
       }
-      allow read: if member(home);
+      allow read: if member(home) || archiveReader(home);
       // P-EV-26.2: only the actor can claim/release; purchase consumes the claim.
       function transition() {
         let old = resource.data;

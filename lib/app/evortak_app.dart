@@ -207,6 +207,7 @@ class _HomeState extends State<_Home> {
         invitations: home.invitations,
         inbox: widget.inbox!,
         adminTransfers: home.adminTransfers,
+        archives: home.archives,
       );
     } else {
       return;

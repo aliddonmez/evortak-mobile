@@ -1,3 +1,5 @@
+import '../../archives/presentation/home_archive_page.dart';
+
 import 'dart:async';
 
 import 'package:flutter/cupertino.dart';
@@ -193,6 +195,31 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
     }
   }
 
+  void _openArchives() {
+    final factory = widget.households?.models?.archives;
+    final uid = model.account?.id;
+    if (factory == null || uid == null || model.account?.verified != true) {
+      return;
+    }
+    final repo = factory();
+    Navigator.push<void>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ListenableBuilder(
+          listenable: model,
+          builder: (context, _) =>
+              model.account?.id == uid && model.account?.verified == true
+              ? HomeArchivePage(repository: repo)
+              : const Scaffold(
+                  body: Center(
+                    child: Text('Hesap değişti. Bu alanı yeniden aç.'),
+                  ),
+                ),
+        ),
+      ),
+    );
+  }
+
   void _openHome() {
     final models = widget.households?.models;
     final inbox = widget.inbox;
@@ -208,6 +235,7 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
           home: models.home,
           invitations: models.invitations,
           adminTransfers: models.adminTransfers,
+          archives: models.archives,
           inbox: inbox,
         ),
       ),
@@ -544,6 +572,9 @@ class _AccountPageState extends State<AccountPage> with WidgetsBindingObserver {
                             _text(
                               account.verified ? 'Ev bağlantısı hazırlanıyor.' : 'Ev oluşturmak veya davetle katılmak için e-postanı doğrula.',
                             ),
+                          if (account.verified &&
+                              widget.households?.models?.archives != null)
+                            _action('Ev arşivleri', _openArchives),
                         ],
                       ),
                     ],

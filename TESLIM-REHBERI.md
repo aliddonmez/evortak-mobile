@@ -51,3 +51,5 @@ Temiz checkout'ta yerel Firebase seçenekleri yeniden hazırlanmalıdır; özel 
 
 ## DEV-041 güncel ara aşama
 Finans V2 tamamlandı; 14 yapı/14 ekran, 40 küme/151 prompt/256 AC. [Göç/para sözleşmesi](docs/modules/finans-v2.md), [gerçek kanıt](docs/dogrulama/DEV-041.md), [tek manuel](docs/dogrulama/FINANS-V2-MANUEL-TESTLER.md). Manuel ve modül sonu GitHub push onayı bekler; önceki ara commit 645e6be yeni finansı içermez. Fiș/sonraki arşiv/final şartlar açık. Özel yapılandırma/veri/anahtarlar paylaşım dışında kalır.
+
+DEV-043: D12/E15 kod/test/imzalı sürüm ve açık onaylı canlı rules yayını tamam. Sade dokuz adımlı manuel arşiv testi kullanıcı bildirimiyle geçti. Teknik envanter 15 yapı/15 ekran; final rapor/sunum/fiş/koşullu kabul şartları tamamlandı sayılmaz. [Kanıt](docs/dogrulama/DEV-043.md), [güvenli manuel](docs/dogrulama/EV-ARSIVI-MANUEL-TESTLER.md). Onaysız push yok.

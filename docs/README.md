@@ -1,6 +1,6 @@
 # EvOrtak — Flutter PDD belge rehberi
 
-**Güncel durum — DEV-042:** Finans manuel kabulü kullanıcı bildirimiyle geçti; iki cihaz/gerçek OS bekler. Masraflar ve ödeme filtreleri sadeleştirildi, bildirimler tercihlerden önceye alındı. [Hedefli UI kanıtı](dogrulama/DEV-042.md); kullanıcı görsel kabulü geçti. Gerçek **14 yapı/14 ekran**, hedef 15/15. Sonraki modül başlamadı.
+**Güncel durum — DEV-043:** [Ev arşivi](modules/ev-arsivi.md) kod/test/imzalı sürüm hazır; kullanıcının açık onayıyla canlı Firestore kuralları başarıyla yayımlandı. [Gerçek kanıt](dogrulama/DEV-043.md). Gerçek teknik envanter **15 yapı/15 ekran**; sade dokuz adımlı arşiv manuel kabulü kullanıcı bildirimiyle geçti; final teslim ve ayrı koşullu testler bekler. [Güvenli manuel paket](dogrulama/EV-ARSIVI-MANUEL-TESTLER.md) artık uygulanabilir. Sonraki aşama yok.
 
 20 Aralık 2026 · Güncel teslim belgeleri `docs/` altında. [Başlangıçtan geliştirme rehberi](GERIYE-DONUK-TAMAMLAMA.md) ilk okuma noktasıdır; Swift görsel/davranış referansı ve ayrı kaynak eki olarak korunur.
 
@@ -13,7 +13,7 @@
 | 5 | [Ekranlar](05-ekranlar-ve-akislar.md) | Alan, eylem, navigasyon, hata ve iptal |
 | 6 | [Erişim](06-yetkilendirme.md) | Auth ve ev/davet backend kuralları |
 | 7 | [PDD kuralları](07-pdd-calisma-kurallari.md) | Küçük prompt, sürüm ve gerçek kanıt |
-| 8 | [Prompt kümeleri](prompts/kumeler/README.md) | 41 küme / 155 prompt / 261 AC |
+| 8 | [Prompt kümeleri](prompts/kumeler/README.md) | 42 küme / 160 prompt / 271 AC |
 | 9 | [Kod/test eşleştirmesi](PDD-ESLESTIRME.md) | Eski kapsam + EV-15 kaynak ve test bağlantıları |
 | 10 | [Kabul matrisi](KABUL-MATRISI.md) | Ürün koşulları ve kabul sınırları |
 | 11 | [İlk şart denetimi](SARTLARA-UYGUNLUK.md) | Öğretmen örneği ve proje kuralları |

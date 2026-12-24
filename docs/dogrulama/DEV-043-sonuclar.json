@@ -1,0 +1,106 @@
+{
+  "development": "DEV-043",
+  "pdd": "EV-41 v1.1",
+  "rules_ready_sha256": "6379de11e6a04f55f1d2f0fd27ea34839c5d70259d8c52a45fa11ce677ff5380",
+  "backend": {
+    "project": "demo-evortak",
+    "passed": 744,
+    "suites": [
+      {
+        "suite": "check_archive_rules.py",
+        "passed": 75
+      },
+      {
+        "suite": "check_finance_v2_rules.py",
+        "passed": 69
+      },
+      {
+        "suite": "check_admin_transfer_rules.py",
+        "passed": 84
+      },
+      {
+        "suite": "check_notification_rules.py",
+        "passed": 51
+      },
+      {
+        "suite": "check_finance_rules.py",
+        "passed": 69
+      },
+      {
+        "suite": "check_task_history_rules.py",
+        "passed": 44
+      },
+      {
+        "suite": "check_task_repeat_rules.py",
+        "passed": 259
+      },
+      {
+        "suite": "check_task_rotation_rules.py",
+        "passed": 41
+      },
+      {
+        "suite": "check_shopping_participation_rules.py",
+        "passed": 34
+      },
+      {
+        "suite": "check_bulk_task_repair_rules.py",
+        "passed": 18
+      }
+    ],
+    "new_archive_checks": 75
+  },
+  "actual_dart_writers_passed": 5,
+  "flutter_unique_passed_across_runs": 32,
+  "new_archive_flutter_tests": 8,
+  "analysis": "No issues found",
+  "native": {
+    "signed_build": true,
+    "bundle_project_keychain_checked": true,
+    "update_without_uninstall_and_launch": true,
+    "personal_json_hashes_unchanged": 7,
+    "manual_native_acceptance": "simplified nine-step package passed by user report"
+  },
+  "publication": {
+    "project": "evortak-flutter",
+    "only": "firestore:rules",
+    "published": true,
+    "explicit_user_approval": "evet etkinlestir",
+    "initial_review": "Initially blocked for concrete user approval; not retried until explicit approval arrived.",
+    "rules_sha256": "6379de11e6a04f55f1d2f0fd27ea34839c5d70259d8c52a45fa11ce677ff5380",
+    "exit_code": 0,
+    "compiled_and_released": true,
+    "cli_warning": "Unused function: fPaymentIDs",
+    "actual_finance_or_home_records_changed": false,
+    "post_publication_checks": {
+      "updated_markdown_links_checked": 1128,
+      "broken_links": 0,
+      "publication_json_valid": true,
+      "git_diff_check": "passed"
+    }
+  },
+  "inventory": {
+    "local_demo_structures": 15,
+    "local_demo_screens": 15,
+    "final_teacher_acceptance": false,
+    "production_structures": 15,
+    "production_screens": 15
+  },
+  "pdd_totals": {
+    "clusters": 42,
+    "prompts": 160,
+    "acceptance_criteria": 271
+  },
+  "manual_acceptance": {
+    "status": "passed_by_user_report",
+    "user_statement": "hepsi gecti",
+    "scope": "Simplified nine-step chat package: separate test account/home, task/item, cancel/confirm, read-only source display, restart persistence, return to original Ali account and home isolation.",
+    "two_device_race": "not_reported; remains pending",
+    "optional_expense_and_new_home_archive_access": "not separately reported; not inferred from nine-step acceptance"
+  },
+  "next_phase_started": false,
+  "git_commit_push": false,
+  "documentation_links": {
+    "checked": 1875,
+    "broken": 0
+  }
+}

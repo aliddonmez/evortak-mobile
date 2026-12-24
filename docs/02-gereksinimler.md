@@ -250,3 +250,5 @@ UR-11/K-11-02, EV-38 v1.1 ile backend/ayrı E14/gerçek hedefli test/yayın ve s
 
 ## DEV-041 — Mevcut finans koşullarının V2 tamamlanması
 UR-07/08, ilgili UR-10 alarm ve UR-11 borçla ayrılma koşulları değişmedi. Eşit/özel kuruş paylaşımı, ödeme rezervi/karşılıklı onay ve düzeltme aynı; bağımsız D13/D14/D15 gerçek kaynak oldu. [EV-39 v1.2](prompts/kumeler/39-finans-v2.md) ve [gerçek kanıt](dogrulama/DEV-041.md). 12 UR/56 K/8 DR; 14/14 ve kullanıcı kabulü bekler. UR-09 fiş ve UR-11 D12 arşiv/final şartlar açık. Eski masraf 1–12 planlama kabulü korunur, iki cihaz/gerçek OS kabulü otomatik testle kapanmaz.
+
+DEV-043: UR-11/K-11-04, AK-12 son kapatana read-only arşiv kısmı [EV-41](prompts/kumeler/41-ev-arsivi.md) ile uygulanıp yerel/demo testli. Üyelik ve finans kararları aynı; arşiv mevcut kaynakları değiştirmez. 12 UR/56 K/8 DR; teknik envanter15/15 ve açık onaylı canlı yayın tamam; manuel/final kabul ayrı bekler. [Kanıt](dogrulama/DEV-043.md).

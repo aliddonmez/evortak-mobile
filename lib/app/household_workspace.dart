@@ -1,12 +1,20 @@
 import 'package:flutter/foundation.dart';
 
+import '../features/archives/domain/home_archive.dart';
+
 import '../features/account/application/account_view_model.dart';
 import '../features/household/application/household_view_model.dart';
 import '../features/household/application/invitation_view_model.dart';
 import '../features/admin_transfers/domain/admin_transfer_repository.dart';
 
 class HouseholdModels {
-  HouseholdModels(this.home, this.invitations, {this.adminTransfers});
+  HouseholdModels(
+    this.home,
+    this.invitations, {
+    this.adminTransfers,
+    this.archives,
+  });
+  final HomeArchiveRepository Function()? archives;
   final HouseholdViewModel home;
   final InvitationViewModel invitations;
   final AdminTransferRepository Function(String homeId)? adminTransfers;

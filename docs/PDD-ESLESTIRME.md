@@ -571,3 +571,14 @@ UR-07/08/10/11 ve DR-02/04/07/08 → koddan önce yedi küçük prompt/on sekiz 
 Güncel **40 küme/151 prompt/256 AC**, 12 UR/56 K/8 DR. Teknik göç arşivi/marker, ekran içi kart/filtre veya hydrated model sayıyı doldurmak için eklenmedi.
 
 DEV-042 / EV-40: P-40.1→finance_panel.dart (özet/kart/nav), P-40.2→finance_lifecycle_panel.dart (başlıklı gerçek filtreler/sakin kartlar), P-40.3→notification_page.dart (liste önce/ayar sonra), P-40.4→test/finance_ui_test.dart ve mevcut finance_v2/finance_module/expenses_tab/notification/notification_entry testleri, analiz/native/hash ve [sonuç](dogrulama/DEV-042.md). AC-40.1…5; 41 küme/155 prompt/261 AC, 14/14 aynı.
+
+## DEV-043 — EV-41 arşiv kaynak-test izi
+| Prompt / kabul | Gerçek kaynak | Gerçek doğrulama |
+|---|---|---|
+| P-41.1 / AC-41.1/2 | `lib/features/archives/domain/home_archive.dart` | `test/home_archive_test.dart` katı model; `tool/check_archive_rules.py` eski closed grant ret |
+| P-41.2 / AC-41.3/4 | `lib/features/archives/data/firestore_home_archive_repository.dart`; rules archivePath/Reader, householdArchives ve son-üye kapanış kapısı | 75 arşiv raw kontrolü; `test/home_archive_wire_test.dart` gerçek archive triple/idempotent |
+| P-41.3 / AC-41.5/6 | Aynı repository kategori/V1-V2 okuma, seçili source read kuralları | raw tüm source read/write/delete ve UID list; gerçek writer iki finans sürümü/üyelik yokken read |
+| P-41.4 / AC-41.7/8 | `home_archive_view_model.dart`, `home_archive_page.dart`; household_workspace/main/account_page/household_page/evortak_app bağları | 8 yeni model/VM/widget: Hesabım route, no active home, UID/late, 320/2x, onay iptali; 24 mevcut hesap/ev testi |
+| P-41.5 / AC-41.9/10 | `tool/check_archive_regression.py`, `check_archive_wires.py`, güncel docs ve native | [744 backend/5 gerçek writer/32 Flutter ve gerçek yayın durumu](dogrulama/DEV-043.md) |
+
+Koddan önce 5 prompt/10 AC; v1.1 last closure ayrıntısı ilgili koddan önce. Güncel 42 küme/160 prompt/271 AC; 12 UR/56 K/8 DR. Teknik envanter15/15; ilk inceleme sonrası açık kullanıcı onayı alındı ve canlı rules yayımlandı. Manuel/final kabul bekler.

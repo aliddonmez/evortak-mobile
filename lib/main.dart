@@ -1,3 +1,4 @@
+import 'features/archives/data/firestore_home_archive_repository.dart';
 import 'app/finance_workspace.dart';
 import 'features/admin_transfers/data/firestore_admin_transfer_repository.dart';
 import 'app/notification_workspace.dart';
@@ -119,6 +120,7 @@ class _BootstrapState extends State<_Bootstrap> with WidgetsBindingObserver {
                   verified: verified,
                   actions: NativeInvitationActions(),
                 ),
+                archives: () => FirestoreHomeArchiveRepository(context),
                 adminTransfers: (homeId) =>
                     FirestoreAdminTransferRepository(context, homeId),
               );

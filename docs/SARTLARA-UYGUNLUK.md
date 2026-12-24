@@ -260,3 +260,5 @@ DEV-039: Kullanıcı kabulünden sonra yalnız hesap/zil UI hiyerarşisi düzelt
 GitHub ara sürümü 645e6be kullanıcı onayıyla daha önce gönderildi. DEV-041 yeni değişiklikleri için otomatik commit/push yapılmadı; modül sonu hatırlatma ayrı, nihai Git/rapor/sunum kabulü henüz değil.
 
 DEV-042: Koddan önce EV-40 dört prompt/beş AC; mevcut UR-07/08/10 UI düzeni, para/rol/backend/OS sınırları aynı. [54 hedefli UI testi ve native/veri kanıtı](dogrulama/DEV-042.md). 41/155/261; 14/14, final 15/15 değil. İki cihaz/OS kabulü açık.
+
+DEV-043: UR-11/K-11-04/DR→koddan önce EV-41 5P/10AC→domain/Repository/VM/E15+immutable D12→[gerçek test/envanter ve açık onaylı yayın](dogrulama/DEV-043.md). 15/15 teknik koşulu gerçek kaynak/ekran ve açık onaylı canlı rules yayınıyla sağlandı; manuel kabul bekler, tam proje/final kabulü iddia edilmez. Fiş, eski iki cihaz/OS ve açık eski kaybolma nedeni ayrıca korunur.
