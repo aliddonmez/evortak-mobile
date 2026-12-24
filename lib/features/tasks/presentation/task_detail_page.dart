@@ -1,3 +1,5 @@
+import '../../../core/presentation/detail_widgets.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -85,28 +87,30 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
     }
   }
 
-  Widget button(String text, VoidCallback onTap, {bool destructive = false}) =>
-      CupertinoButton(
-        onPressed: !detail.available || tasks.busy || tasks.pendingWrites
-            ? null
-            : onTap,
-        child: Text(
-          text,
-          style: TextStyle(
-            color: destructive ? CupertinoColors.systemRed : null,
-          ),
-        ),
-      );
-  Widget section(String title, List<Widget> children) => GroupedSection(
+  Widget button(
+    String text,
+    VoidCallback onTap, {
+    bool destructive = false,
+    bool primary = false,
+  }) => DetailAction(
+    label: text,
+    primary: primary,
+    destructive: destructive,
+    onPressed: !detail.available || tasks.busy || tasks.pendingWrites
+        ? null
+        : onTap,
+  );
+  Widget section(String title, List<Widget> children) => DetailCard(
     title: title,
     children: [
-      Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: children,
+      for (final child in children)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: DefaultTextStyle.merge(
+            style: const TextStyle(fontSize: 16, height: 1.5),
+            child: child,
+          ),
         ),
-      ),
     ],
   );
   Widget history(TaskCompletion event, {bool browse = false}) {
@@ -200,58 +204,95 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                       if (tasks.showProgress || detail.refreshing)
                         const LinearProgressIndicator(),
                       RecordConnectionNotice(model: tasks),
-                      if (!browse && task != null)
-                        section(task.title, [
-                          Text(
-                            task.personal ? 'Kişisel görev' : 'Evimiz görevi',
-                          ),
-                          Text(task.done ? 'Tamamlandı' : 'Bekliyor'),
-                          Text(
-                            'Sorumlu: ${tasks.memberLabel(task.assignedTo)}',
-                          ),
-                          Text(
-                            'Üstlenen: ${task.claimedBy == null ? 'Kimse' : tasks.memberLabel(task.claimedBy)}',
-                          ),
-                          if (task.done)
-                            Text(
-                              'Yapan: ${task.personal ? 'Sen' : task.completedByName ?? tasks.memberLabel(task.completedBy)}',
+                      if (!browse && task != null) ...[
+                        DetailHeader(
+                          title: task.title,
+                          eyebrow: task.personal
+                              ? 'Kişisel görev'
+                              : 'Evimiz görevi',
+                          status: task.done ? 'Tamamlandı' : 'Bekliyor',
+                          icon: CupertinoIcons.check_mark_circled,
+                        ),
+                        button(
+                          task.done ? 'Tamamlamayı geri al' : 'Görevi tamamla',
+                          () =>
+                              act(() => tasks.toggle(task.id, expected: task)),
+                          primary: true,
+                        ),
+                        const SizedBox(height: 16),
+                        DetailCard(
+                          title: 'Sorumluluk',
+                          children: [
+                            DetailFact(
+                              label: 'Sorumlu',
+                              value: tasks.memberLabel(task.assignedTo),
+                              icon: CupertinoIcons.person,
                             ),
-                          if (task.done)
-                            Text(
-                              'Tamamlanma: ${task.personal && task.completedAt == null ? 'Zaman kaydedilmemiş' : date(task.completedAt)}',
+                            DetailFact(
+                              label: 'Üstlenen',
+                              value: task.claimedBy == null
+                                  ? 'Kimse'
+                                  : tasks.memberLabel(task.claimedBy),
+                              icon: CupertinoIcons.hand_raised,
                             ),
-                          Text(
-                            task.timing == null
-                                ? 'Vade yok'
-                                : 'Vade: ${date(task.timing!.dueDate)}',
-                          ),
-                          Text(
-                            task.timing?.repetition == null
-                                ? 'Tekrar yok'
-                                : task.timing!.repetition == TaskRepeat.daily
-                                ? 'Her gün'
-                                : 'Her hafta',
-                          ),
-                          if (task.rotationMemberIds != null)
-                            Text(
-                              'Sıra: ${task.rotationMemberIds!.map(tasks.memberLabel).join(' → ')}',
-                            ),
-                          if (tasks.unavailableMemberNotice(task)
-                              case final notice?)
-                            Text(
-                              notice,
-                              style: const TextStyle(
-                                color: CupertinoColors.systemRed,
+                            if (task.done)
+                              DetailFact(
+                                label: 'Yapan',
+                                value: task.personal
+                                    ? 'Sen'
+                                    : task.completedByName ??
+                                          tasks.memberLabel(task.completedBy),
+                                icon: CupertinoIcons.check_mark_circled,
                               ),
+                            if (task.done)
+                              DetailFact(
+                                label: 'Tamamlanma',
+                                value: task.personal && task.completedAt == null
+                                    ? 'Zaman kaydedilmemiş'
+                                    : date(task.completedAt),
+                                icon: CupertinoIcons.clock,
+                              ),
+                          ],
+                        ),
+                        DetailCard(
+                          title: 'Takvim ve tekrar',
+                          children: [
+                            DetailFact(
+                              label: 'Vade',
+                              value: task.timing == null
+                                  ? 'Vade yok'
+                                  : date(task.timing!.dueDate),
+                              icon: CupertinoIcons.calendar,
                             ),
-                          button(
-                            task.done
-                                ? 'Tamamlamayı geri al'
-                                : 'Görevi tamamla',
-                            () => act(
-                              () => tasks.toggle(task.id, expected: task),
+                            DetailFact(
+                              label: 'Tekrar',
+                              value: task.timing?.repetition == null
+                                  ? 'Tekrar yok'
+                                  : task.timing!.repetition == TaskRepeat.daily
+                                  ? 'Her gün'
+                                  : 'Her hafta',
+                              icon: CupertinoIcons.repeat,
                             ),
-                          ),
+                            if (task.rotationMemberIds != null)
+                              DetailFact(
+                                label: 'Sıra',
+                                value: task.rotationMemberIds!
+                                    .map(tasks.memberLabel)
+                                    .join(' → '),
+                                icon: CupertinoIcons.person_2,
+                              ),
+                            if (tasks.unavailableMemberNotice(task)
+                                case final notice?)
+                              Text(
+                                notice,
+                                style: const TextStyle(
+                                  color: CupertinoColors.systemRed,
+                                  height: 1.5,
+                                ),
+                              ),
+                          ],
+                        ),
+                        section('Görev işlemleri', [
                           if (!task.done)
                             button('Görevi düzenle', () => edit(task)),
                           if (tasks.isShared &&
@@ -274,6 +315,7 @@ class _TaskDetailPageState extends State<TaskDetailPage> {
                             destructive: true,
                           ),
                         ]),
+                      ],
                       if (!browse && task == null)
                         section('Görev listede yok', [
                           const Text(

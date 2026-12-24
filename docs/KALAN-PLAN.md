@@ -2,7 +2,7 @@
 
 22 Aralık 2026 · v1.0 / DEV-034 · Kullanıcı bu sırayla devam edilmesini istedi. [DR-01…08](02-gereksinimler.md), [öğretmenin PDD yöntemi](PDD-ORNEK-INCELEMESI.md), [HTML kaynak değerlendirmesi](PROTOTIP-REFERANSI.md) esas alınır. Swift salt okunur görsel/davranış referansıdır.
 
-**DEV-045 güncel:** Kullanıcı Evim/Hesabım’ın HTML gibi bölüm ayrımını istedi. Ana Evim özeti sadeleşti; davetler/ayarlar ayrı, Hesabım profil/tercih/ev-geçmiş şeklinde gruplandı. [Gerçek test/native/veri kanıtı](dogrulama/DEV-045.md), [kısa görsel kabul](dogrulama/GENEL-UI-MANUEL-TESTLER.md).44/168/287;15 yapı/15 ekran aynı. Son görünüm kullanıcı tarafından beğenildi ve DEV-044/045 UI paketinin GitHub gönderimine açık onay verildi. Final fazı ve eski koşullu açıklar ayrıca bekler.
+**DEV-046 güncel:** Kullanıcının ödeme geçmişi filtresi ve görev/masraf ayrıntısı UI geri bildirimi uygulandı. [Gerçek56 test/analiz/native kanıtı](dogrulama/DEV-046.md), [üç kısa görsel kontrol](dogrulama/FILTRE-AYRINTI-UI-MANUEL-TESTLER.md).45/172/295;15 yapı/15 ekran aynı. Önceki UI fac20d7 ile kullanıcı onayıyla gönderildi. DEV-046 son görünümü kullanıcı tarafından kabul edildi ve UI kod/test/PDD paketinin GitHub gönderimine açık onay verildi. Final faz ve eski koşullu açıklar ayrıca bekler.
 
 ## Sayım kuralı ve ürün sınırı
 

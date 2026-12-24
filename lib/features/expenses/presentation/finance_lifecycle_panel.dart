@@ -1,3 +1,7 @@
+import '../../../app/swift_style.dart';
+import '../../../core/presentation/detail_widgets.dart';
+import '../../../core/presentation/sheet_choice_field.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -172,14 +176,14 @@ class FinanceLifecyclePanel extends StatelessWidget {
   String name(String id) =>
       home.members.where((m) => m.id == id).firstOrNull?.displayName ??
       'Eski ev üyesi';
-  Widget recordLink(BuildContext c, String id) => TextButton(
+  Widget recordLink(BuildContext c, String id) => DetailAction(
+    label: 'İlgili masrafı aç',
     onPressed: () => Navigator.push<void>(
       c,
       MaterialPageRoute(
         builder: (_) => ExpenseDetailPage(model: model, home: home, id: id),
       ),
     ),
-    child: const Text('İlgili masrafı aç'),
   );
   @override
   Widget build(BuildContext context) {
@@ -299,8 +303,23 @@ class FinanceLifecyclePanel extends StatelessWidget {
                   children: [
                     Text(
                       '${name(p.payment['debtor'])} → ${name(p.payment['creditor'])} · ${TryMoney.fromMinor(p.payment['amount']).label}',
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w600,
+                        height: 1.5,
+                      ),
                     ),
-                    Text(_status(p.payment['status'])),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Text(
+                        _status(p.payment['status']),
+                        style: TextStyle(
+                          fontWeight: FontWeight.w600,
+                          fontSize: 14,
+                          color: SwiftPalette(context).accent,
+                        ),
+                      ),
+                    ),
                     recordLink(context, p.expenseID),
                   ],
                 ),
@@ -351,34 +370,21 @@ class FinanceLifecyclePanel extends StatelessWidget {
     String value,
     Map<String, String> choices,
     ValueChanged<String> select,
-  ) => DropdownButtonFormField<String>(
-    key: ValueKey('$label:$value'),
-    initialValue: value,
-    isExpanded: true,
-    decoration: InputDecoration(
-      labelText: label,
-      filled: true,
-      fillColor: CupertinoColors.tertiarySystemFill.resolveFrom(context),
-      border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(14),
-        borderSide: BorderSide.none,
-      ),
-      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-    ),
-    items: choices.entries
-        .map(
-          (e) => DropdownMenuItem(
-            value: e.key,
-            child: Text(e.value, overflow: TextOverflow.ellipsis),
-          ),
-        )
-        .toList(),
-    onChanged: model.lifecycleLoading
-        ? null
-        : (v) {
-            if (v != null) select(v);
-          },
-  );
+  ) {
+    final homeID = home.household?.id;
+    return SheetChoiceField(
+      label: label,
+      value: value,
+      choices: choices,
+      icon: label == 'Kişi'
+          ? CupertinoIcons.person_2
+          : CupertinoIcons.slider_horizontal_3,
+      enabled: model.active && !model.lifecycleLoading,
+      updates: Listenable.merge([model, home]),
+      current: () => model.active && home.household?.id == homeID,
+      onSelected: select,
+    );
+  }
 
   String _status(String s) =>
       {

@@ -266,3 +266,5 @@ DEV-043: UR-11/K-11-04/DR→koddan önce EV-41 5P/10AC→domain/Repository/VM/E1
 DEV-044: Kullanıcı genel görsel iyileştirmeyi açıkça istedi. Öğretmen → UR/DR-06/07/08 → koddan önce EV-42 → yalnız sunum/gezinme → [gerçek kontrol](dogrulama/DEV-044.md). 43 küme/165 prompt/281 AC;12 UR/56 K/8 DR ve gerçek15/15 aynı. Arşiv manuel kullanıcı kabulü ve9261e42 gönderimi geçti; yeni UI görsel kabulü bekler. Fiş/iki cihaz/gerçek OS/DEV-037/final teslim açıkları ayrıca korunur.
 
 DEV-045: Kullanıcının Evim/Hesabım geri bildirimi → UR-01/02/03/10/11,DR-05/06/07/08 → koddan önce EV-43(3P/6AC) → UI alt gezinme/hesap grupları → [gerçek53 test/native/veri koruma](dogrulama/DEV-045.md).44/168/287;15/15 aynı, yardımcı sayfalarla sayım artırılmadı. Yeni görsel kullanıcı kabulü ve final şartlar bekler.
+
+DEV-046: Kullanıcı filtre/ayrıntı görsel geri bildirimi → UR-04/05/07/08,DR-05/06/07/08 → koddan önce EV-44(4P/8AC) → sunum → [56/56 ve analiz/native/veri kanıtı](dogrulama/DEV-046.md).45/172/295;15/15 aynı. Görsel kabul ve önceki final açıkları ayrıdır.

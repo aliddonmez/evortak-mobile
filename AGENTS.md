@@ -4,6 +4,8 @@ Bu kurallar her geliştirmede uygulanır. Kullanıcının mimari ve kalite kural
 
 ## Ders şartlarına öncelik ve her adımda kontrol
 
+- DEV-046: Kullanıcı ödeme geçmişi Kişi/Durum ve görev/masraf ayrıntı UI iyileştirmesi istedi. Önce EV-44; gerçek filtreler aynı alt seçim paneli, okunur bilgi/eylem kartları. Son kanıt docs/dogrulama/DEV-046.md;45 küme/172P/295AC,15/15 aynı. Önceki UI fac20d7 ile gönderildi; DEV-046 son görünümü kullanıcı tarafından kabul edildi ve bu UI kod/test/belge paketinin pushu açıkça yetkilendirildi. Final faz veya sonraki modüllerin pushu otomatik yetkili değildir. Backend/para/OS kararı değişmez.
+
 - DEV-045: Kullanıcı Evim/Hesabım için HTML’deki ayrılmış ayar düzenini özellikle istedi. Evim overview→owner davetleri/ev ayarları alt route; Hesabım profil→tercih→ev-geçmiş→yerel bilgi→çıkış. Aynı VM/Repository/iş kuralları ve15/15 korunur;44 küme/168P/287AC. Son kanıt docs/dogrulama/DEV-045.md; kullanıcı son görünümü kabul edip DEV-044/045 UI kod/test/belgelerinin pushunu açıkça yetkilendirdi. Bu yetki gelecekteki modüllere otomatik push veya final fazını başlatma izni değildir.
 
 - DEV-044: Kullanıcı bütün UI’ın HTML Evim/Bugün referansıyla sade ve kullanıcı odaklı geliştirilmesini açıkça istedi. Bu talep eski “tasarımı değiştirme” sınırının bu işteki yetkisidir; iş kuralları/şema/para değişmez. Koddan önce EV-42; ortak tema ve beş sekme (Bugün/Alışveriş/Masraflar/Evim/Hesabım), Hesabım enum indeksi4. Arşiv9261e42 kullanıcı onayıyla gönderildi. Güncel kanıt docs/dogrulama/DEV-044.md; görsel kabul ve push için yeni onay bekler; sonraki final fazını kendiliğinden başlatma. 43 küme/165 prompt/281 AC, teknik15/15 aynı.

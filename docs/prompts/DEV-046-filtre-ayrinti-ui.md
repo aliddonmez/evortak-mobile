@@ -1,0 +1,2 @@
+# DEV-046 — Kullanıcının filtre/ayrıntı UI talebi
+Ödeme geçmişindeki Kişi/Durum seçimleri projeye uygun modern görünsün. Bugün görev ayrıntıları ve ilgili masrafı açma gibi ayrıntı görünümlerinde yazılar okunur, önem sırası belirgin, dizayn düzenli olsun. Mevcut para/üyelik/görev/geçmiş/ücretsiz ortam kararları korunur. Koddan önce [EV-44](kumeler/44-filtre-ayrinti-ui.md), gerekli hedefli testler ve PDD izi; görsel kabul ve GitHub onayı sonra.

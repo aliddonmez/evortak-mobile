@@ -166,3 +166,5 @@ Hesabım→Ev arşivleri aktif ev bulunmadan da açılır. Arşiv seçimi, kateg
 Bugün/Alışveriş/Masraflar/Evim/Hesabım; Evim mevcut E06 amacını tekrar kullanır, ekran sayısını artırmaz. Kişisel/ortak kapsam, hesap/davet ve UID geçişi korunur. Ortak sakin açık/koyu yüzeyler, gerçek liste özetleri ve öncelikli eylemler; [UI özeti](modules/arayuz-deneyimi.md), [kontrol/manuel kabul sınırı](dogrulama/DEV-044.md). Teknik15/15 aynı.
 
 DEV-045: E06 Evim ana görünümünde yalnız özet/üyeler ve kısa yönler; Ev ayarları ile owner-only Ev davetleri ayrı alt route olur. Hesabım profil/tercih/ev-geçmiş/yerel açıklama/çıkış sırası. Yardımcı route sayısı envantere eklenmez. [Son görünüm ve gerçek kontrol](dogrulama/DEV-045.md).
+
+DEV-046: Ödeme geçmişi Kişi/Durum seçimleri alttan açılan işaretli listeler; görev/masraf ayrıntısı başlık/durum/bilgi/işlem/geçmiş hiyerarşisinde okunur. Aynı kayıt hedefleri/işlemler/15-15 sayımı korunur. [Kanıt ve kapsam](dogrulama/DEV-046.md).

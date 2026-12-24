@@ -59,3 +59,7 @@ DEV-044 güncel: Arşiv kullanıcı kabulü ve9261e42 gönderimi tamam. Genel UI
 DEV-045: Evim/Hesabım ayrılmış ayar düzeltmesi hazır;44/168/287,15/15 aynı. [Son gerçek kanıt](docs/dogrulama/DEV-045.md). DEV-044/045 görsel kabul ve GitHub onayı bekler; final teslim değildir.
 
 DEV-044/045 son UI görünümü kullanıcı tarafından kabul edildi; paylaşılabilir kod/test/PDD belgelerinin GitHub gönderimine açık talimat verildi. Önceki bekleme notları kendi aşamasının tarihçesidir; final teslim/koşullu test kabulü ayrı kalır.
+
+DEV-046: Filtre/ayrıntı UI düzeltmesi hazır;45/172/295,15/15 aynı. [56 hedefli test ve gerçek sürüm kanıtı](docs/dogrulama/DEV-046.md). Yeni görsel kabul/GitHub onayı bekler; final teslim değildir.
+
+DEV-046 son görünüm kullanıcı tarafından kabul edildi; UI kod/test/PDD belgelerinin GitHub gönderimine açık talimat verildi. Önceki bekleme notları kendi aşamasının kaydıdır; final teslim/koşullu kabuller ayrı kalır.

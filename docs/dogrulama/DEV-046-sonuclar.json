@@ -1,0 +1,55 @@
+{
+  "development": "DEV-046",
+  "pdd": "EV-44 v1.0 written before code",
+  "scope": "payment-history filters and task/expense detail presentation",
+  "flutter": {
+    "final_passed": 56,
+    "final_failed": 0,
+    "existing": 48,
+    "new": 8,
+    "initial_new_run": {
+      "passed": 5,
+      "failed": 3,
+      "reason": "lazy-list target finder resolved first before widget existed; corrected test helper"
+    }
+  },
+  "analysis": "No issues found (1.5s)",
+  "native": {
+    "signed_build": true,
+    "bundle_project_keychain_checked": true,
+    "update_without_uninstall_and_launch": true,
+    "personal_json_hashes_unchanged": 7
+  },
+  "visual": {
+    "fixture_images": 3,
+    "manual_acceptance": "passed by user visual feedback; conditional functional tests are not inferred",
+    "production_records_changed": false
+  },
+  "backend": {
+    "changed": false,
+    "deployed": false,
+    "regression_rerun": false,
+    "rules_sha256": "6379de11e6a04f55f1d2f0fd27ea34839c5d70259d8c52a45fa11ce677ff5380"
+  },
+  "pdd_totals": {
+    "clusters": 45,
+    "prompts": 172,
+    "acceptance_criteria": 295
+  },
+  "inventory": {
+    "structures": 15,
+    "screens": 15
+  },
+  "next_phase_started": false,
+  "documentation_links": {
+    "checked": 1095,
+    "broken": 0
+  },
+  "validation": {
+    "financial_command_names_and_order_unchanged": true,
+    "backend_domain_viewmodels_platform_unchanged": true,
+    "git_diff_check": "passed"
+  },
+  "git_commit_push_at_test_time": false,
+  "ui_delivery_user_authorized": true
+}

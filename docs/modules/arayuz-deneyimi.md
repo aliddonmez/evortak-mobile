@@ -12,3 +12,6 @@ HTML’deki sahte kişiler/sayılar/izinler, eski ödeme mantığı ve ek sekme 
 
 ## DEV-045 — Evim/Hesabım yerleşim düzeltmesi
 Kullanıcı HTML ayar ayrımını özellikle istedi. Evim ana görünümü özet/üyeler; davetler ve ayarlar ayrı kapsam-korumalı alt sayfalardır. Ad/devir/kapatma-arşiv ayarlarda, owner davet işlemleri davet bölümündedir. Hesabım’da profil/tercih/ev-geçmiş ayrıdır, çıkış sonda. Yardımcı alt gezinmeler15 ekranı artırmak için sayılmaz. [Gerçek53 hedefli kontrol ve yeni kabul](../dogrulama/DEV-045.md).
+
+## DEV-046 — Filtre ve ayrıntı hiyerarşisi
+Kişi/Durum aynı sorgularla işaretli alt seçim paneline geçti. Görev/masraf başlık-durum, rol/tarih ve finans pay/geçmiş ayrı okunur kartlarda; aksiyonlar belirgin. [Sınırlar ve gerçek56 kontrol](../dogrulama/DEV-046.md), [tek üç-adımlı görsel paket](../dogrulama/FILTRE-AYRINTI-UI-MANUEL-TESTLER.md). İş şeması/para/yetki/OS ve15/15 aynı.

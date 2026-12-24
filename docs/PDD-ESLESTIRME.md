@@ -600,3 +600,12 @@ Koddan önce5 prompt/10 AC;43/165/281. Gerçek kaynak/ekran15/15 aynı. Görsel 
 | P-43.2 / AC-43.3/4 | [Hesap](../lib/features/account/presentation/account_page.dart); scope-bound alt route/homeID/owner guard | home_sections_ui profil/tercih/çıkış sırası, form validasyonu/yazmadan geri, rol/üyelik/hesap değişimi; account_page/name ve notification_entry |
 | P-43.3 / AC-43.5/6 | [Yeni test](../test/home_sections_ui_test.dart), güncel eski UI testleri ve [EV-43](prompts/kumeler/43-evim-hesabim-duzeni.md) | [53 tekil test/320-2x/4 fixture görsel/analiz/imzalı native/7 hash](dogrulama/DEV-045.md) |
 Koddan önce3P/6AC;44/168/287, teknik15/15 aynı. Kullanıcı görsel kabulü bekler.
+
+## DEV-046 — EV-44 filtre/ayrıntı UI izi
+| Prompt / AC | Gerçek kaynak | Gerçek kontrol |
+|---|---|---|
+| P-44.1 / AC-44.1/2 | [SheetChoiceField](../lib/core/presentation/sheet_choice_field.dart), [finance panel](../lib/features/expenses/presentation/finance_lifecycle_panel.dart) | detail_ui bütün11 gerçek filtre değeri/320-2x, Vazgeç-query, loading, home kaybı; mevcut finance_ui |
+| P-44.2 / AC-44.3/4 | [Görev ayrıntısı](../lib/features/tasks/presentation/task_detail_page.dart), [sunum bileşenleri](../lib/core/presentation/detail_widgets.dart) | task_history_detail eski/silinmiş görev, doğru aktör, silme iptali/kapsam; detail_ui bilgi/ana eylem/iki tema |
+| P-44.3 / AC-44.5/6 | [Masraf ayrıntısı](../lib/features/expenses/presentation/expense_detail_page.dart), aynı finans domain/VM | detail_ui doğru kuruş/isim/alacaklı onayı iptali; finance_module/v2 yanlış taraf/geri çekme/geçmiş/metadata |
+| P-44.4 / AC-44.7/8 | [Yeni UI testi](../test/detail_ui_test.dart), güncel eski rol assertionları, [EV-44](prompts/kumeler/44-filtre-ayrinti-ui.md) | [56/56, analiz, imzalı native ve7 kişisel hash](dogrulama/DEV-046.md), kullanıcı görsel kabulü ayrı |
+45/172/295;12 UR/56 K/8 DR ve15/15 aynı.

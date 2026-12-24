@@ -1,6 +1,6 @@
 # EvOrtak — Flutter PDD belge rehberi
 
-**DEV-045 güncel:** Kullanıcı Evim/Hesabım’ın HTML gibi bölüm ayrımını istedi. Ana Evim özeti sadeleşti; davetler/ayarlar ayrı, Hesabım profil/tercih/ev-geçmiş şeklinde gruplandı. [Gerçek test/native/veri kanıtı](dogrulama/DEV-045.md), [kısa görsel kabul](dogrulama/GENEL-UI-MANUEL-TESTLER.md).44/168/287;15 yapı/15 ekran aynı. Son görünüm kullanıcı tarafından beğenildi ve DEV-044/045 UI paketinin GitHub gönderimine açık onay verildi. Final fazı ve eski koşullu açıklar ayrıca bekler.
+**DEV-046 güncel:** Kullanıcının ödeme geçmişi filtresi ve görev/masraf ayrıntısı UI geri bildirimi uygulandı. [Gerçek56 test/analiz/native kanıtı](dogrulama/DEV-046.md), [üç kısa görsel kontrol](dogrulama/FILTRE-AYRINTI-UI-MANUEL-TESTLER.md).45/172/295;15 yapı/15 ekran aynı. Önceki UI fac20d7 ile kullanıcı onayıyla gönderildi. DEV-046 son görünümü kullanıcı tarafından kabul edildi ve UI kod/test/PDD paketinin GitHub gönderimine açık onay verildi. Final faz ve eski koşullu açıklar ayrıca bekler.
 
 20 Aralık 2026 · Güncel teslim belgeleri `docs/` altında. [Başlangıçtan geliştirme rehberi](GERIYE-DONUK-TAMAMLAMA.md) ilk okuma noktasıdır; Swift görsel/davranış referansı ve ayrı kaynak eki olarak korunur.
 
@@ -13,7 +13,7 @@
 | 5 | [Ekranlar](05-ekranlar-ve-akislar.md) | Alan, eylem, navigasyon, hata ve iptal |
 | 6 | [Erişim](06-yetkilendirme.md) | Auth ve ev/davet backend kuralları |
 | 7 | [PDD kuralları](07-pdd-calisma-kurallari.md) | Küçük prompt, sürüm ve gerçek kanıt |
-| 8 | [Prompt kümeleri](prompts/kumeler/README.md) | 42 küme / 160 prompt / 271 AC |
+| 8 | [Prompt kümeleri](prompts/kumeler/README.md) | 45 küme / 172 prompt / 295 AC |
 | 9 | [Kod/test eşleştirmesi](PDD-ESLESTIRME.md) | Eski kapsam + EV-15 kaynak ve test bağlantıları |
 | 10 | [Kabul matrisi](KABUL-MATRISI.md) | Ürün koşulları ve kabul sınırları |
 | 11 | [İlk şart denetimi](SARTLARA-UYGUNLUK.md) | Öğretmen örneği ve proje kuralları |

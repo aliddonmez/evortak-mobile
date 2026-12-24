@@ -92,3 +92,5 @@ DEV-043: [EV-41 v1.1](kumeler/41-ev-arsivi.md), koddan önce 5 prompt/10 AC; gü
 DEV-044: [EV-42](kumeler/42-genel-ui-deneyimi.md) koddan önce5 prompt/10 AC; genel UI ve gezinme. Güncel43/165/281;15/15 aynı. [Gerçek sonuç](../dogrulama/DEV-044.md).
 
 DEV-045: [EV-43](kumeler/43-evim-hesabim-duzeni.md), koddan önce3P/6AC;44/168/287, teknik15/15 aynı. [Sonuç](../dogrulama/DEV-045.md).
+
+DEV-046: [EV-44](kumeler/44-filtre-ayrinti-ui.md) koddan önce4P/8AC; güncel45/172/295,15/15 aynı. [Gerçek sonuç](../dogrulama/DEV-046.md).

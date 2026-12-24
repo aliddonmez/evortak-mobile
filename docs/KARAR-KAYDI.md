@@ -94,3 +94,5 @@ DEV-043: Kullanıcı dar kapsamlı son-üye arşivini yetkilendirdi. Hak yalnız
 DEV-044: Kullanıcı genel UI için HTML Evim/Bugün’den esinlenme ve sade kullanıcı deneyimi istedi. Ortak açık/koyu stil, mevcut Evim’in alt menü erişimi ve gerçek kapsam özetleri onaylı iş kapsamıdır; “birebir HTML” değildir. Para/üyelik/şema/ücretsiz ortam/OS izin kararları değişmedi. [UI özeti ve sonuç](dogrulama/DEV-044.md).
 
 DEV-045: Evim özet/üyeler; yönetim/ad ayarları ile owner davet ayrıntıları ayrı alt görünümler. Hesabım profil ve tercih/ev geçmişi ayrımı, çıkış en altta. Kullanıcı HTML referansını bu düzende özellikle istedi; iş kuralları/15-15 sayımı değişmedi. [Kanıt](dogrulama/DEV-045.md).
+
+DEV-046: Kullanıcı ödeme geçmişi açılır menülerinin görünümünü ve görev/masraf ayrıntılarının okunaklılığını istedi. Gerçek filtre değerleri aynı; seçenekler alt panelde, önemli tutar/durum ve eylemler belirgin kartlarda. İş kuralları/yetki/para değişmedi. [Sonuç](dogrulama/DEV-046.md).

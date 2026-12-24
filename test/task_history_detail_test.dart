@@ -1,3 +1,5 @@
+import 'package:evortak_mobile/core/presentation/detail_widgets.dart';
+
 import 'dart:async';
 
 import 'package:evortak_mobile/features/tasks/application/task_view_model.dart';
@@ -323,8 +325,18 @@ void main() {
       final vm = model(source);
       await vm.load();
       await show(tester, vm);
-      expect(find.text('Sorumlu: Saner'), findsOneWidget);
-      expect(find.text('Yapan: Ali'), findsOneWidget);
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is DetailFact && w.label == 'Sorumlu' && w.value == 'Saner',
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byWidgetPredicate(
+          (w) => w is DetailFact && w.label == 'Yapan' && w.value == 'Ali',
+        ),
+        findsOneWidget,
+      );
       await tester.drag(find.byType(ListView).first, const Offset(0, -600));
       await tester.pumpAndSettle();
       expect(
@@ -412,5 +424,9 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Yapan: Ali'), findsNothing);
+    expect(
+      find.byWidgetPredicate((w) => w is DetailFact && w.label == 'Yapan'),
+      findsNothing,
+    );
   });
 }
