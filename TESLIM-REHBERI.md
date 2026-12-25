@@ -1,3 +1,11 @@
+# EvOrtak — Güncel normal teslim rehberi
+
+Normal teslim belgelerinin giriş noktası [Teslim belgeleri rehberi](docs/teslim-belgeleri/README.md), dosya kapsamı [teslim içeriği](docs/teslim-belgeleri/11-teslim-icerigi.md) belgesidir. Kaynak kod, testler, backend/platform dosyaları ve gerçek doğrulama kayıtları bu kapsama göre değerlendirilir. Deneme amaçlı birleşik prompt dosyası veya deneme ZIP'i teslim gereği değildir.
+
+Aşağıdaki önceki aşama notları kayıt bütünlüğü için korunmuştur. Güncel normal teslim okuma sırası ve dosya seçimi yukarıdaki rehberden başlar; eski aşama sayıları güncel envanter yerine kullanılmaz.
+
+---
+
 # EvOrtak — Proje ve teslim düzeni
 
 20 Aralık 2026 · DEV-018 güncel denetimi. Tek çalışma kökü bu Flutter projesidir. Kısa ana README kullanıcı tercihiyle başlık/tek cümle olarak kalır.

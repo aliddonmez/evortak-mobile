@@ -1,4 +1,16 @@
+# EvOrtak — Belge giriş noktası
+
+**Normal teslim:** [Teslim belgeleri rehberi](teslim-belgeleri/README.md) ve [teslim içeriği](teslim-belgeleri/11-teslim-icerigi.md).
+
+Aşağıdaki mevcut belge ve aşama kayıtları korunmuştur. Gerçek prompt/sonuç kayıtlarının tarihçesi olarak kullanılabilir; normal teslimin ana analiz/PDD okuma sırası yukarıdaki rehberdedir. Deneme dosyaları normal teslim seçimine dahil değildir.
+
+---
+
 # EvOrtak — Flutter PDD belge rehberi
+
+**Son kullanıcı kabulleri:** Gerçek iPhone görev alarmı/iptal ve görsel/PDF geçti; fatura alarmı ertesi gün Türkiye10.00 bekler. Eski görev kaybolması tekrar etmedi; aktif tekrar eden hata diye sunulmaz. Son genel kontrol/teslim ve onaylı GitHub gönderimi ayrıca tamamlanacak.
+
+**DEV-051 güncel:** İki cihaz tekrar görevinde ret sonrası liste kapanması hedefli düzeltildi; [PDD/kaynak/60 test ve tek manuel tekrar](dogrulama/DEV-051.md).50/188/333;16/15 aynı. Kullanıcı üçüncü tekrar görev yarışını geçti bildirdi; yaklaşık1sn geçici ekran sonrası otomatik toparlanıyor. Kullanıcı4–6 ile finans/devir iki cihaz paketlerini de geçti bildirdi. Diğer OS/PDF/koşullu kabuller ve push ayrı bekler.
 
 **DEV-050 v1.2 güncel:** Belge kaldırma menüsü tek yüzey, ince simge ve normal metinle sadeleştirildi. [2 hedefli kontrol, görsel inceleme, analiz/native kanıtı](dogrulama/DEV-050.md).49 küme/186P/328AC;16/15 aynı. Kullanıcı son menü görünümünü kabul etti; DEV-047…050 belge/UI kod-test-belge paketinin GitHub gönderimini açıkça onayladı. Diğer bekleyen kabuller ayrı tutulur.
 

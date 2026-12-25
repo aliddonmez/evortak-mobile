@@ -1,0 +1,2 @@
+# DEV-051 — İki cihaz tekrar görev bulgusu
+Kullanıcı üçüncü testte simülatör Saner hesabında “Değişiklik cihazda bekliyor / Liste yüklenemedi” bildirdi; gerçek telefonda Ali işlemi tamamladı. Kayıt silmeden hatayı inceleme/düzeltme. SDK logunda çakışan gerçekleşme yazısına permission-denied doğrulandı (kişisel yol/UID dokümana alınmaz). [EV-49](kumeler/49-eszamanli-liste-toparlanma.md) koddan önce2P/5AC; ürün/yetki/şema yerine istemci toparlanması hedeflenir.

@@ -74,3 +74,12 @@
 **/Flutter/Generated.xcconfig
 **/Flutter/flutter_export_environment.sh
 **/GeneratedPluginRegistrant.*
+
+# Kişisel üretim denemeleri normal teslim/Git kapsamı dışındadır.
+/docs/yeniden-uretim-v1/
+/docs/gemini-denemeleri/
+/docs/**/PDD-PROMPT-PAKETI.md
+/docs/**/PDD-SADECE-PROMPTLAR.zip
+
+# Normal teslimde kullanılan özgün ders duyurusu.
+!/docs/teslim-belgeleri/referanslar/ders-duyurusu.txt
