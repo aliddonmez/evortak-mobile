@@ -47,5 +47,8 @@ Bekleyen gerçek fatura alarmı ve diğer koşullu kontroller gözlenen sonuçla
 ## Bu denetimin çalıştırılan kontrol sonucu
 Belge kimliği, tam AC metni, yerel dosya/satır bağlantısı, dizin, özel backend bayrağı ve eski dosya bütünlüğü için 2985 kontrol geçti. Ayrıca16 iş yolunun koleksiyon adları gerçek Dart kaynağı ve Firestore kurallarında;15 sayfa/form sınıfı tanımı ve çağrısı kaynakta doğrulandı. Bu statik karşılaştırma yeni Flutter/backend/cihaz testi değildir. Mevcut kod/test/rules ve eski kayıtların denetim öncesi baytları korundu; yalnız teslim belgeleri değişti.
 
-## GitHub belge gönderisi sınırı
+## Önceki GitHub belge gönderisi (02b1cf1) sınırı
 Bu belge gönderimine normal teslim belgeleri, giriş rehberleri ve ilgili gerçek DEV-051/EV-49 metin kayıtları dahil edilir. Yereldeki DEV-051 uygulama düzeltmesi, yeni test dosyası ve iOS imza/ayar değişiklikleri bu gönderiye dahil değildir. Kaynak denetiminde incelenen çalışma ağacı ile GitHub'a gönderilen uygulama kodunun aynı olduğu iddia edilmez. Yeni testin sonuçları yerel kanıttır; GitHub'da var olmayan test dosyasına bağlantı verilmez. Gemini denemeleri ve yeniden üretim klasörü kapsam dışıdır; eski kayıtlar silinmez.
+
+## Kaynak/test gönderisi — güncel durum
+Kullanıcı belge gönderisinden sonra kod/test düzeltmesinin de GitHub'a gönderilmesini açıkça istedi. Bu yeni gönderi DEV-051 `RecordViewModel` değişikliği, dört yeni regresyon senaryosunu içeren test dosyası ve ilgili kapsam/kanıt kayıtlarını kapsar.60 hedefli Flutter testi ve statik analiz yeni kaynak gönderimi öncesi geçti; 08'de gerçek test dosyasına bağlantılar güncellendi. Önceki belge denetiminin “kod/test gönderilmedi” notları kendi aşamasına aittir. Yerel iOS farkları kişisel Apple takım ayarı ve biçimlendirmedir; Info.plist semantik olarak Git sürümüyle eşittir, bu farklar yerelde korunur. Yeni native build, backend yayını veya tam final regresyonu yapılmadı. Özel deneme klasörleri Git kapsamı dışında kalır.

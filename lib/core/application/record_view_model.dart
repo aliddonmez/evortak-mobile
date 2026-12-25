@@ -20,6 +20,7 @@ class RecordViewModel<T> extends ChangeNotifier {
   bool loaded = false;
   bool busy = false;
   String? error;
+  String? _feedError;
   bool _disposed = false;
   StreamSubscription<RecordFeed<T>>? _feed;
   // P-EV-20.1: a queued write is not an endlessly active foreground request.
@@ -48,6 +49,10 @@ class RecordViewModel<T> extends ChangeNotifier {
     _feed = source.watch().listen(
       (event) {
         if (_disposed) return;
+        // P-EV-49.1 / AC49.1–3: a later valid rollback/server feed heals
+        // a read error, without swallowing a distinct rejected-write message.
+        if (error == _feedError) error = null;
+        _feedError = null;
         _records = List.of(event.records);
         fromCache = event.fromCache;
         pendingWrites = event.pending;
@@ -62,9 +67,15 @@ class RecordViewModel<T> extends ChangeNotifier {
       onError: (Object problem) {
         if (_disposed) return;
         loaded = false;
-        error = problem is FormatException ? problem.message : 'Ortak listeye erişilemiyor. Evini ve bağlantını kontrol edip yenile.';
-        _feed?.cancel();
-        _feed = null;
+        _feedError = problem is FormatException ? problem.message : 'Ortak listeye erişilemiyor. Evini ve bağlantını kontrol edip yenile.';
+        error = _feedError;
+        // An invalid local overlay is not a terminated SDK listener. Keep its
+        // subscription so rejected concurrent writes can roll back into view.
+        // Permission/network listen failures still require a fresh subscription.
+        if (problem is! FormatException) {
+          _feed?.cancel();
+          _feed = null;
+        }
         _notify();
       },
     );

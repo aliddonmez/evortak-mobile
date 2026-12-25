@@ -4,6 +4,10 @@ Bu kurallar her geliştirmede uygulanır. Kullanıcının mimari ve kalite kural
 
 ## Ders şartlarına öncelik ve her adımda kontrol
 
+- Güncel teslim giriş noktası `docs/teslim-belgeleri/README.md`. Kullanıcı belge gönderisinden sonra DEV-051 kaynak/testinin de GitHub gönderimini açıkça istedi. Bu gönderim için8 dosyada60 hedefli test ve analiz geçti; eski kayıtlardaki push bekliyor satırları kendi aşamasıdır. Kişisel iOS imza/biçim farkları ve özel deneme paketleri dahil edilmez. Sonraki işler için otomatik push yetkisi yok.
+
+- DEV-051 aktif: Ali telefon/Saner simülatör tekrar yarışında liste kilitlendi. EV-49 koddan önce2P/5AC; VM geçici FormatException sonrası feed kapatmaz, geçerli rollback ile toparlar; terminal SDK yetki/yenileme ve veri/scope koruması sürer.60 farklı hedefli test/temiz analiz; native ve kullanıcı tekrarı docs/dogrulama/DEV-051.md.50/188/333;16/15 aynı. Backend/para değişmedi. Kullanıcı üçüncü tekrar yarışını geçti bildirdi: yaklaşık1sn geçici hata/bekleme ekranı ardından otomatik toparlanıyor. Kullanıcı4–6 görev/alışveriş ve finans/devir iki cihaz paketlerini de geçti bildirdi; diğer OS/PDF/arşiv-davet koşulları ayrıca açık. Push onayı yok.
+
 - DEV-050 v1.2: Önce EV-48; Cupertino kaldırma onayı korunur. Kullanıcı menüyü kaba bulduğundan aynı AC48.5 koddan önce revize edildi: renkli kutu yok, tek yüzey/ince simge/normal metin.2 hedefli test, açık menü görsel incelemesi, temiz analiz, imzalı native güncelleme/7 kişisel hash geçti. Backend/para/yetki değişmedi; geniş test yok.49/186/328;16/15 aynı. Kanıt docs/dogrulama/DEV-050.md; kullanıcı v1.2 görünümünü kabul etti ve DEV-047…050 belge/UI kod-test-belge paketinin pushunu açıkça yetkilendirdi. Sonraki işler otomatik push yetkisi taşımaz.
 
 - DEV-049 aktif: EV-47 koddan önce4P/10AC. Kullanıcı fiş/fatura/belge ve tam ekran dokunmatik zoom istedi. Tek JPEG/PNG/PDF≤1MiB, PDF20sayfa/şifresiz yerel PDFKit, Fotoğraflar/Dosyalar seçimi; eski11 alan/receipt yolları/para/yetki/500 toplam bütçe korunur. Yeni ekran/veri sayılmaz;16/15,48 küme/184P/323AC. 49 farklı Flutter/40 PDF+80 ek demo/8 gerçek PDFKit parser/temiz analiz/normal imzalı iOS ve7 hash doğrulandı; canlı exact MIME-only değişiklik yayında. Tek4 manuel kabul docs/dogrulama/BELGE-MANUEL-TESTLER.md bekler; sonraki faz/onaysız push yok.
@@ -74,6 +78,9 @@ Bu kurallar her geliştirmede uygulanır. Kullanıcının mimari ve kalite kural
 - Yeni veya davranışı değişen kod/test için uygun yerde P-EV/AC-EV açıklaması ve dış eşleştirme ekle; sırf etiket için tüm kaynakları değiştirme.
 - DEV-013 ile mevcut Flutter kapsamının başlangıçtan PDD belgeleri ve bütün dosyaların şart denetimi tamamlandı; sonuç `docs/SARTLARA-UYGUNLUK.md` ve `docs/dogrulama/DEV-013.md` içindedir. Uygulamanın bekleyen backend/canlı kabul işleri nedeniyle tamamlanmış mevcut dokümantasyonu eksikmiş gibi tanımlama; somut yeni bir belge açığı varsa dosya ve kapsamıyla belirt.
 - Gereksinim/prompt/kod/test bağlantılarını güncelle. En az 15 veri yapısı ve 15 ekran şartını anlamsız bölmelerle karşılanmış gösterme.
+
+## Son manuel kabul notu
+Gerçek iPhone görev alarmı/iptal ve görsel/PDF testleri kullanıcı bildirimiyle geçti; fatura alarmı ertesi gün Türkiye10.00 bekler. Kullanıcı eski görev kaybolmasının tekrar etmediğini bildirdi: halen sürüyormuş gibi sunma; tarihsel neden kanıtlanmamış kaydı koru. Bu durum yeni hata geliştirmesi veya final kabul garantisi değildir.
 
 ## Kullanıcıyla çalışma
 

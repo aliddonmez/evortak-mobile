@@ -627,3 +627,6 @@ Koddan önce3P/6AC;44/168/287, teknik15/15 aynı. Kullanıcı görsel kabulü be
 EV-48 P48.1/AC1–2 → ReceiptPanel._remove → mevcut kaldırma iptal/onay testi1 geçti; P48.2/AC3–4 → analiz/normal imzalı iOS/kaldırmadan güncelleme/7 hash ve tek görsel kontrol. [Kanıt](dogrulama/DEV-050.md); backend yayını/geniş regresyon yok.
 
 DEV-050 v1.1 / AC48.5: köşeli kaldır menüsü yuvarlatıldı; mevcut2 hedefli kontrol geçti.49/186/328;16/15 aynı. [Kanıt](dogrulama/DEV-050.md).
+
+## DEV-051 — Çakışma sonrası canlı liste
+P49.1/AC49.1–3 → RecordViewModel → record_stream_recovery_test4; P49.2/AC49.4–5 → offline/görev/alışveriş60 test, native ve tek manuel tekrar. [Kanıt](dogrulama/DEV-051.md).

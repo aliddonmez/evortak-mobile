@@ -18,3 +18,5 @@ Sonuçları “1 geçti, …, 8 geçti; iki cihaz bekliyor” biçiminde bildir.
 ## Kullanıcının bildirdiği sonuç
 
 Kullanıcı bildirimi: manuel paketin 1–8 adımları geçti; iki cihazda eşzamanlı kabul/iptal testi bekliyor. Bu bildirim asistanın yeni cihaz testi değildir. Otomatik yarış testlerinin sonucu değişmedi. Sonraki modül başlatılmadı.
+
+**İki cihaz kabul güncellemesi:** Kullanıcı Ali iptal/Saner kabul yarışını, tutarlı tek sonuç/tek yönetici ve başlangıç rollerine dönüş paketini geçti bildirdi. Önceki iki cihaz bekliyor kayıtları tarihsel; ayrı ev/üyelik kapatma koşulları bu bildirimle yeni manuel kabul sayılmaz.

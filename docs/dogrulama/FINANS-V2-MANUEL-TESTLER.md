@@ -26,3 +26,5 @@ Başlangıç: **Ali yönetici; Saner ve Mert üye**, aynı ev ve yeni sürüm. B
 Sonuçları “1–12 geçti; yarım göç …; iki cihaz bekliyor; gerçek OS bildirimi bekliyor” biçiminde bildir. Sorun varsa yalnız o adımın hesabını/işlemini ve mesajını yaz. Kullanıcı kabulü henüz beklenir; sonraki arşiv modülüne geçilmez.
 
 **Kullanıcı kabul güncellemesi:** Kullanıcı tüm finans manuel testlerini geçti bildirdi; iki cihaz yarışı ve gerçek OS bildirimi testi bekliyor. Bu bildirim asistanın yeni native testi değildir. DEV-042 yalnız kullanıcı UI geri bildirimidir.
+
+**İki cihaz kabul güncellemesi:** Kullanıcı sade finans yarışı paketini geçti bildirdi: Saner'in30TL borcunda iki cihazdan20+20 bildirim, tek rezerv/bildirim ve Ali'nin tek onayı sonrası10TL kalan. Gerçek OS alarmı ayrı açık; tarihsel bekliyor kayıtları kendi aşamasına aittir.

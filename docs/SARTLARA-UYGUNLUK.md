@@ -286,3 +286,6 @@ Koddan önce EV-47 4 küçük prompt/10AC;48 küme/184P/323AC. [Kaynak→gerçek
 UR-09/K09-03, DR-06/07/08 → koddan önce EV-48 2P/4AC ve [gerçek hedefli kanıt](dogrulama/DEV-050.md).49/186/327;16/15 aynı. Görsel kabul ve önceki PDF/cihaz/final kabulleri ayrı bekler.
 
 DEV-050 v1.1 / AC48.5: köşeli kaldır menüsü yuvarlatıldı; mevcut2 hedefli kontrol geçti.49/186/328;16/15 aynı. [Kanıt](dogrulama/DEV-050.md).
+
+## DEV-051 şart/PDD kontrolü
+Küçük2P/5AC koddan önce; dar VM düzeltmesi, katman/yetki/şema ve16/15 korunur.50/188/333;60 hedefli test. [Kanıt ve kullanıcı tekrar kapısı](dogrulama/DEV-051.md). Final ders kabulü değildir.

@@ -62,3 +62,5 @@ Açık ortak görevde inactive assignee veya order üyesi için erken uyarı ve 
 Ayrılan üyelerin açık görevleri önizleme→Uygula ile tek pakette düzeltilir; mevcut sıra ve geçmiş koruma kuralları, stale/üyelik/scope kontrolü ve 100 kayıt sınırı [EV-27](../prompts/kumeler/27-ayrilan-uye-toplu-gorev-duzenleme.md) içindedir. [Hedefli sonuç](../dogrulama/DEV-029.md); yeni manuel kabul bekler.
 
 DEV-036: mevcut görev kuralları korunarak [ayrı görev ayrıntısı ve gerçek gerçekleşme geçmişi](gorev-ayrintisi-gecmis.md) eklendi. Yeni complete/undo bağlı olay kaydı atomik; silinen görevin saklanan geçmişi okunabilir. [Gerçek kanıt](../dogrulama/DEV-036.md).
+
+DEV-051: Çakışan tekrar yazısındaki geçici parse hatası canlı listeyi kapatmaz; geçerli feed ile toparlanır. [Kaynak/test/kabul](../dogrulama/DEV-051.md).

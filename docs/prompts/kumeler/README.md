@@ -145,3 +145,6 @@ DEV-046: [EV-44](44-filtre-ayrinti-ui.md) koddan önce4P/8AC; güncel45/172/295,
 [EV-48](48-belge-kaldirma-ui.md) koddan önce2P/4AC; toplam49 küme/186P/327AC. [Tek kaldırma UI kontrolü/native kanıt](../../dogrulama/DEV-050.md);16/15 aynı, yeni görsel kabul bekler.
 
 DEV-050 v1.1 / AC48.5: köşeli kaldır menüsü yuvarlatıldı; mevcut2 hedefli kontrol geçti.49/186/328;16/15 aynı. [Kanıt](../../dogrulama/DEV-050.md).
+
+## EV-49 — İki cihaz çakışmasından toparlanma
+[EV-49](49-eszamanli-liste-toparlanma.md) koddan önce2P/5AC;50/188/333. [Sonuç](../../dogrulama/DEV-051.md).
