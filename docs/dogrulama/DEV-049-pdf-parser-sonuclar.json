@@ -1,0 +1,15 @@
+{
+  "checks" : 8,
+  "passed" : [
+    "valid 1 pages",
+    "valid 2 pages",
+    "valid 20 pages",
+    "21 pages rejected",
+    "empty rejected",
+    "fake PDF header rejected",
+    "over one MiB rejected",
+    "encrypted rejected"
+  ],
+  "platform" : "macOS Apple PDFKit; shared iOS parser source",
+  "realIOSGestures" : "manual pending"
+}

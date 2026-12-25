@@ -1,3 +1,7 @@
+import '../../receipts/domain/expense_receipt.dart';
+import '../../receipts/data/firebase_receipt_repository.dart';
+import '../../receipts/data/gallery_receipt_picker.dart';
+
 import 'dart:async';
 
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -16,7 +20,46 @@ import '../domain/finance_lifecycle.dart';
 
 // P-EV-39.2/3: one canonical ledger, atomic projections and resumable V1 migration.
 class FirestoreFinanceRepository
-    implements FinanceRepository, FinanceLifecycleRepository {
+    implements
+        FinanceRepository,
+        FinanceLifecycleRepository,
+        ReceiptSource,
+        ReceiptBadgeSource,
+        DocumentPickerSource {
+  // P-EV-46.3 / AC-46.5/6: one bounded metadata listener, no image reads.
+  @override
+  Stream<Set<String>> watchReceiptExpenseIDs() => context
+      .home(homeId)
+      .collection('expenseReceipts')
+      .where('status', isEqualTo: 'ready')
+      .limit(500)
+      .snapshots()
+      .map((snapshot) {
+        _identity();
+        return Set<String>.unmodifiable(
+          snapshot.docs
+              .where((doc) {
+                final d = Map<String, dynamic>.from(doc.data());
+                for (final k in ['createdAt', 'updatedAt']) {
+                  if (d[k] is Timestamp) d[k] = (d[k] as Timestamp).toDate();
+                }
+                return ExpenseReceipt.decode(d, homeId, doc.id).status ==
+                    ReceiptStatus.ready;
+              })
+              .map((doc) => doc.id),
+        );
+      });
+
+  @override
+  ReceiptRepository receiptRepository(String expenseID) =>
+      FirebaseReceiptRepository(context, homeId, expenseID);
+  @override
+  Future<ExpenseDocument?> pickDocument(DocumentSelectionSource source) =>
+      source == DocumentSelectionSource.files
+      ? GalleryReceiptPicker().pickFile()
+      : GalleryReceiptPicker().pick();
+  @override
+  Future<ReceiptImage?> pickReceipt() => GalleryReceiptPicker().pick();
   FirestoreFinanceRepository(this.context, this.homeId, this.memberNames);
   final FirestoreHouseholdContext context;
   final String homeId;

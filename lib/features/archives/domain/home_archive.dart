@@ -36,7 +36,8 @@ class HomeArchive {
 }
 
 class ArchiveEntry {
-  const ArchiveEntry(this.title, this.details);
+  const ArchiveEntry(this.title, this.details, {this.expenseID});
+  final String? expenseID;
   final String title;
   final List<String> details;
 }

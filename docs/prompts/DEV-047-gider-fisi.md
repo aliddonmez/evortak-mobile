@@ -1,0 +1,3 @@
+# DEV-047 — Gider fişi / gerçek geliştirme talebi
+Kullanıcı Firebase Storage Iowa ile fiş eklemeyi, ücretsiz kotaya dikkat etmeyi, öğretmen kuralları/belgeler/gerekli testleri korumayı yetkilendirdi. Önce [EV-45](kumeler/45-gider-fisi.md) v1.0/4 prompt/10 AC hazırlandı. Kod henüz yazılmadan sözleşme kaydıdır. Eski “fiş beklesin/Blaze açma” kararı bu yeni talebin kapsamı için güncellendi; kart girişi manuel, diğer ücretli ürünler yetkili değildir.
+İlk gerçek salt okunur Firebase sorgusu: billingEnabled=false, buckets=[]; bu bir canlı etkinleştirme sonucu değildir. Güncel sonuç tek DEV-047 doğrulama belgesinde tutulacaktır.

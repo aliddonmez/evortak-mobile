@@ -1,0 +1,12 @@
+{
+  "build": "signed iOS simulator Debug, last incremental passed",
+  "bundleID": "com.evortak.evortakMobile",
+  "project": "evortak-flutter",
+  "keychainEntitlementsVerified": true,
+  "updateWithoutUninstall": true,
+  "launch": true,
+  "personalJSONFilesHashUnchanged": 7,
+  "firestoreRulesSourceSHA256": "3c4c54109ac4abbd6c3c3f6f4ae91fcea5d7b5ff986fecbddade614d9d72dbf4",
+  "storageRulesSourceSHA256": "cc70df6181d39ef243350ed0d8555a76521dfa1f9505712e97c1169a541524eb",
+  "liveStorageActivatedAtBuild": false
+}

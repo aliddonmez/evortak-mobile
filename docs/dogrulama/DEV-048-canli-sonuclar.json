@@ -1,0 +1,25 @@
+{
+  "verifiedAt": "2026-12-25T12:30:25.092Z",
+  "project": "evortak-flutter",
+  "rules": [
+    {
+      "service": "cloud.firestore",
+      "releaseName": "projects/evortak-flutter/releases/cloud.firestore",
+      "rulesetName": "projects/evortak-flutter/rulesets/13b51664-da02-4bed-b888-1774f0c626ef",
+      "sourceSHA256": "5f839e1144ca3e81f9a67315845f3dd11225c217a7aea5130e20ad54f4d8cc9a",
+      "sourceMatchesLocal": true
+    },
+    {
+      "service": "firebase.storage",
+      "releaseName": "projects/evortak-flutter/releases/firebase.storage/evortak-flutter.firebasestorage.app",
+      "rulesetName": "projects/evortak-flutter/rulesets/672f390e-f842-4746-a666-344ae15d30bb",
+      "sourceSHA256": "cc70df6181d39ef243350ed0d8555a76521dfa1f9505712e97c1169a541524eb",
+      "sourceMatchesLocal": true
+    }
+  ],
+  "onlyReceiptListRuleChanged": true,
+  "storageRulesUnchanged": true,
+  "bucketRegion": "US-CENTRAL1 (verified DEV-047, unchanged)",
+  "productionUserRecordsReadOrWritten": false,
+  "manualUIAcceptance": "pending"
+}

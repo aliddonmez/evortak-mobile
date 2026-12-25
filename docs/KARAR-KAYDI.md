@@ -96,3 +96,17 @@ DEV-044: Kullanıcı genel UI için HTML Evim/Bugün’den esinlenme ve sade kul
 DEV-045: Evim özet/üyeler; yönetim/ad ayarları ile owner davet ayrıntıları ayrı alt görünümler. Hesabım profil ve tercih/ev geçmişi ayrımı, çıkış en altta. Kullanıcı HTML referansını bu düzende özellikle istedi; iş kuralları/15-15 sayımı değişmedi. [Kanıt](dogrulama/DEV-045.md).
 
 DEV-046: Kullanıcı ödeme geçmişi açılır menülerinin görünümünü ve görev/masraf ayrıntılarının okunaklılığını istedi. Gerçek filtre değerleri aynı; seçenekler alt panelde, önemli tutar/durum ve eylemler belirgin kartlarda. İş kuralları/yetki/para değişmedi. [Sonuç](dogrulama/DEV-046.md).
+
+
+## DEV-047 — Gider fişi
+Kullanıcı yeni talimatıyla yalnız fişi Firebase Storage Iowa/us-central1 üzerinde yetkilendirdi; önceki fiş ertelemesi/no-Blaze bu modül için güncellendi. Billing/kart kullanıcı adımı, diğer ücretli servisler açılmaz. İlk kapsam tek JPEG/PNG≤1MiB, creator ekler/kaldırır, üye/arşiv sahibi okur; toplam proje500 rezervasyon/500MiB ihtiyatlı bütçe. Silme iade etmez; Google sert fatura limiti değildir. Görev fotoğrafı/LLM/OCR yok. [Sözleşme](prompts/kumeler/45-gider-fisi.md).
+
+DEV-047 canlı güncelleme: Kullanıcı faturalandırma ve Iowa bucket kurulumunu tamamladı. API REGIONAL sınıfı Standard eşdeğeri; kaynaklar taşınmadı. Gerekli sınırlı cross-service rolü/iki rules yayını ve anonim ret doğrulandı.16 yapı/15 ekran, fiş manuel kabulü bekler; bütçe uyarısı ayrıca yapılandırılmadı. [Kanıt](dogrulama/DEV-047-canli-sonuclar.json).
+
+
+## DEV-048 — Fiş görünürlüğü
+Kullanıcı DEV-047 testlerinin hepsini geçti bildirdi ve fiş görünürlüğü için üç öneriyi yetkilendirdi: başlık altında fiş, yeni giderde opsiyonel ACK-sonrası galeri, liste fiş simgesi. Aynı1MiB/500 toplam yükleme bütçesi ve creator/üye/arşiv hakları korunur. Listeye otomatik fotoğraf/thumbnail indirilmez. [EV-46](prompts/kumeler/46-fis-gorunurlugu.md).
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+Kullanıcı fişi fatura/belgeye genişletmeyi ve dokunmatik büyük incelemeyi istedi. Dar kapsam tek JPEG/PNG/PDF≤1MiB, PDF20sayfa/şifresiz, mevcut500 toplam yükleme bütçesi; Word/Excel/çoklu ek/OCR/LLM yok. PDF iOS PDFKit ile yerel bytes; harici site/public URL/dışa aktarma eklenmedi. Görsellerde çift dokunma+pinch, PDFde native sayfa/pinch. [EV-47](prompts/kumeler/47-masraf-belgesi.md).

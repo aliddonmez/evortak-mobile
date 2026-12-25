@@ -1,0 +1,42 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // P-EV-45.1/2 / AC-45.1..6: private objects; at most TWO Firestore documents.
+    function verified() { return request.auth!=null && request.auth.token.email_verified==true; }
+    function homeDoc(home) { return firestore.get(/databases/(default)/documents/households/$(home)).data; }
+    function activeMember(home) {
+      let h=homeDoc(home);
+      return !h.keys().hasAny(['deletedAt']) && request.auth.uid in h.memberIDs;
+    }
+    function reader(home) {
+      let h=homeDoc(home);
+      return (!h.keys().hasAny(['deletedAt']) && request.auth.uid in h.memberIDs)
+        || (h.keys().hasAny(['deletedAt']) && archived(home,h.deletedAt));
+    }
+    function archived(home,at) {
+      let a=firestore.get(/databases/(default)/documents/householdArchives/$(home)).data;
+      return a.authorizedReaderUID==request.auth.uid && a.archivedBy==request.auth.uid && a.archivedAt==at;
+    }
+    function proof(home,expense,upload,status) {
+      let r=firestore.get(/databases/(default)/documents/households/$(home)/expenseReceipts/$(expense)).data;
+      return r.homeID==home && r.expenseID==expense && r.uploadID==upload
+        && r.creatorUID==request.auth.uid && r.status==status;
+    }
+    function validUpload(home,expense,upload) {
+      let r=firestore.get(/databases/(default)/documents/households/$(home)/expenseReceipts/$(expense)).data;
+      return r.homeID==home && r.expenseID==expense && r.uploadID==upload
+        && r.creatorUID==request.auth.uid && r.status=='pending'
+        && request.resource.size>0 && request.resource.size<=1048576 && request.resource.size==r.size
+        && request.resource.contentType in ['image/png','image/jpeg','application/pdf'] && request.resource.contentType==r.contentType
+        && request.resource.metadata.keys().hasOnly(['uploadID','creatorUID'])
+        && request.resource.metadata.uploadID==upload && request.resource.metadata.creatorUID==request.auth.uid;
+    }
+    match /receipts/{home}/{expense}/{upload}/image {
+      allow get: if verified() && reader(home);
+      allow create: if resource==null && verified() && activeMember(home) && validUpload(home,expense,upload);
+      allow delete: if verified() && activeMember(home) && proof(home,expense,upload,'deleting');
+      allow update,list: if false;
+    }
+    match /{all=**} { allow read,write: if false; }
+  }
+}

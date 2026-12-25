@@ -150,3 +150,7 @@ HomeArchive/ArchiveEntry + HomeArchiveRepository portu; FirestoreHomeArchiveRepo
 
 ## DEV-044 — Sunum bileşenleri
 PageIntro/NavigationTile/ListSummary yalnız sunum girdilerini işler; DB/para/izin isteği barındırmaz. SwiftPalette/GroupedSection ve uygulama teması ortak tasarım dilidir. Evim sekmesi mevcut HouseholdPage/VM/Repository’yi kullanır; doğrulanmış UID kapısı korunur, ilk ziyaretine kadar sayfa başlatılmaz. Alarm durum yazısı mevcut VM’yi dinler, cihaz iznini değiştirmez. [Kaynak-test izi](PDD-ESLESTIRME.md).
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+Domain ExpenseDocument/ReceiptImage uyumluluk aliası; seçim/gerçek resim/PDF parse data adapter, scoped ReceiptViewModel, tam ekran DocumentViewerPage. Resmî file_selector +iOS PDFKit native platform view/channel ayrı `ExpenseDocumentView.swift`; AppDelegate yalnız kayıt bağlantısıdır. Firebase/para/yetki widget içine taşınmadı. [Tek teknik sözleşme](prompts/kumeler/47-masraf-belgesi.md).

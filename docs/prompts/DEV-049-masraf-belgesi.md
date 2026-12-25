@@ -1,0 +1,2 @@
+# DEV-049 — Kullanıcının belge ve dokunmatik inceleme talebi
+Fiş alanı fiş/fatura/belge olarak genişlesin; telefonda dokununca büyük inceleme ve parmakla yakınlaştırma/uzaklaştırma olsun. Önce [EV-47](kumeler/47-masraf-belgesi.md)4P/10AC hazırlandı. Dar varsayım: tek JPEG/PNG/PDF, mevcut1MiB/500 bütçe; iOS PDFKit yerel okuma, görev fotoğrafı/LLM/çoklu ek yok. Önceki DEV-048 UI işlev kabulü bu yeni talebin kendisinden geçmiş sayılmaz; yeni manuel paket gerekir.

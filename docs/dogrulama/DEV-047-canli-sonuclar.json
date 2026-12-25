@@ -1,0 +1,61 @@
+{
+  "verifiedAt": "2026-12-25T12:02:54.480Z",
+  "project": "evortak-flutter",
+  "billingEnabled": true,
+  "bucket": {
+    "name": "evortak-flutter.firebasestorage.app",
+    "location": "US-CENTRAL1",
+    "storageClass": "REGIONAL",
+    "softDeletePolicy": {
+      "retentionDurationSeconds": "604800",
+      "effectiveTime": "2026-12-25T11:59:26.231Z"
+    },
+    "versioning": {
+      "enabled": false
+    },
+    "iamConfiguration": {
+      "bucketPolicyOnly": {
+        "enabled": false
+      },
+      "uniformBucketLevelAccess": {
+        "enabled": false
+      },
+      "publicAccessPrevention": "inherited"
+    }
+  },
+  "publicIAMBindings": [],
+  "firestoreLocation": "europe-west3",
+  "crossServiceRuleRoleVerified": true,
+  "rules": [
+    {
+      "service": "cloud.firestore",
+      "releaseName": "projects/evortak-flutter/releases/cloud.firestore",
+      "rulesetName": "projects/evortak-flutter/rulesets/8fcb66f4-9ca5-4ba6-9d8d-d7b2757b300c",
+      "releaseUpdateTime": "2026-12-25T12:02:05.502726Z",
+      "sourceSHA256": "3c4c54109ac4abbd6c3c3f6f4ae91fcea5d7b5ff986fecbddade614d9d72dbf4",
+      "sourceMatchesLocal": true
+    },
+    {
+      "service": "firebase.storage",
+      "releaseName": "projects/evortak-flutter/releases/firebase.storage/evortak-flutter.firebasestorage.app",
+      "rulesetName": "projects/evortak-flutter/rulesets/672f390e-f842-4746-a666-344ae15d30bb",
+      "releaseUpdateTime": "2026-12-25T12:02:03.985507Z",
+      "sourceSHA256": "cc70df6181d39ef243350ed0d8555a76521dfa1f9505712e97c1169a541524eb",
+      "sourceMatchesLocal": true
+    }
+  ],
+  "liveReadOnlyProbes": [
+    {
+      "label": "unauthenticated list",
+      "status": 403
+    },
+    {
+      "label": "unauthenticated receipt read",
+      "status": 403
+    }
+  ],
+  "userFilesUploaded": false,
+  "userRecordsDeleted": false,
+  "authorizedMobileUploadManualAcceptance": "pending",
+  "billingBudgetAlertConfigured": false
+}

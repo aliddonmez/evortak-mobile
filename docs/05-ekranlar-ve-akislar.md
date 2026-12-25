@@ -168,3 +168,15 @@ Bugün/Alışveriş/Masraflar/Evim/Hesabım; Evim mevcut E06 amacını tekrar ku
 DEV-045: E06 Evim ana görünümünde yalnız özet/üyeler ve kısa yönler; Ev ayarları ile owner-only Ev davetleri ayrı alt route olur. Hesabım profil/tercih/ev-geçmiş/yerel açıklama/çıkış sırası. Yardımcı route sayısı envantere eklenmez. [Son görünüm ve gerçek kontrol](dogrulama/DEV-045.md).
 
 DEV-046: Ödeme geçmişi Kişi/Durum seçimleri alttan açılan işaretli listeler; görev/masraf ayrıntısı başlık/durum/bilgi/işlem/geçmiş hiyerarşisinde okunur. Aynı kayıt hedefleri/işlemler/15-15 sayımı korunur. [Kanıt ve kapsam](dogrulama/DEV-046.md).
+
+
+## DEV-047 — Gider fişi
+Masraf ayrıntısına Fiş kartı; ev arşivindeki gider genişletmesinden salt okunur fiş paneli. Ekle/iptal/hata/yarım işlem/yenile/görüntüle/creator açık kaldır onayı [EV-45](prompts/kumeler/45-gider-fisi.md). Önizleme yeni ekran sayılmaz;15 ekran korunur. Canlı kurulum tamam; manuel kabul bekler.
+
+
+## DEV-048 — Fiş görünürlüğü
+Başlık/tutar→belirgin fiş kartı→masraf bilgileri. Ana eylem ekle/görüntüle/gizle; creator kaldırması seçenek menüsü+açık onay. Yeni masrafta varsayılan kapalı kayıt-sonrası fiş seçimi yalnız ACK sonrası bir kez açılır; iptalde gider korunur. Listede yalnız gerçek ready fiş için simge. [Sözleşme](prompts/kumeler/46-fis-gorunurlugu.md);16/15 aynı.
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+Fiş etiketleri Belge oldu; kaynak seçimi Fotoğraflar/Dosyalar. Belgeye basınca tam ekran görsel pinch/pan/çift dokunma/sığdır veya iOS PDFKit sayfa/zoom. Kapatınca masraf korunur; scope kaybında view temizlenir. Yeni bağımsız öğretmen ekranı sayılmaz. [Akış ve kanıt](dogrulama/DEV-049.md).

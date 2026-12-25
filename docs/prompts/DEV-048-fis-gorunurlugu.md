@@ -1,0 +1,2 @@
+# DEV-048 — Kullanıcının fiş UI talebi
+Kullanıcı DEV-047 testlerini geçti bildirdi ve fişi daha görünür/kullanışlı yapmak için önerilen ayrıntıdaki belirgin konum, kaydet sonrası isteğe bağlı ekleme, listede küçük fiş işaretini yetkilendirdi. Öğretmen kuralları/PDD ve gerekli hedefli testler korunacak, gereksiz işlem yok. Önce [EV-46](kumeler/46-fis-gorunurlugu.md)4P/8AC hazırlandı; gerçek sonuç tek DEV-048 kaydında tutulacak. Dosya/para/yetki/ücret kararları korunur; test edilen fiş modülünün pushu henüz onaylanmadı.

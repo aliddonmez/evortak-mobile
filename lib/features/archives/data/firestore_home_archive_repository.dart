@@ -1,3 +1,6 @@
+import '../../receipts/domain/expense_receipt.dart';
+import '../../receipts/data/firebase_receipt_repository.dart';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../../household/data/firestore_household_context.dart';
@@ -7,7 +10,19 @@ import '../../expenses/domain/expense_split.dart';
 import '../domain/home_archive.dart';
 
 // P-EV-41.2/3: archive access and closure are one transaction; no source mutation API.
-class FirestoreHomeArchiveRepository implements HomeArchiveRepository {
+class FirestoreHomeArchiveRepository
+    implements HomeArchiveRepository, ArchiveReceiptSource {
+  @override
+  ReceiptRepository archiveReceiptRepository(String homeID, String expenseID) {
+    check();
+    return FirebaseReceiptRepository(
+      context,
+      homeID,
+      expenseID,
+      readOnly: true,
+    );
+  }
+
   FirestoreHomeArchiveRepository(this.context);
   final FirestoreHouseholdContext context;
   bool _closed = false;
@@ -241,7 +256,13 @@ class FirestoreHomeArchiveRepository implements HomeArchiveRepository {
           lines.add(date(d['decidedAt'] ?? d['createdAt']));
         }
       }
-      entries.add(ArchiveEntry(title, List.unmodifiable(lines)));
+      entries.add(
+        ArchiveEntry(
+          title,
+          List.unmodifiable(lines),
+          expenseID: section == ArchiveSection.expenses ? doc.id : null,
+        ),
+      );
     }
     check();
     return List.unmodifiable(entries);

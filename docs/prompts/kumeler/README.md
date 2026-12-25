@@ -127,3 +127,21 @@ DEV-044: [EV-42](42-genel-ui-deneyimi.md) koddan önce5 prompt/10 AC; genel UI v
 DEV-045: [EV-43](43-evim-hesabim-duzeni.md), koddan önce3P/6AC;44/168/287, teknik15/15 aynı. [Sonuç](../../dogrulama/DEV-045.md).
 
 DEV-046: [EV-44](44-filtre-ayrinti-ui.md) koddan önce4P/8AC; güncel45/172/295,15/15 aynı. [Gerçek sonuç](../../dogrulama/DEV-046.md).
+
+
+## DEV-047 — Gider fişi
+[EV-45](45-gider-fisi.md) koddan önce4P/10AC; toplam46 küme/176P/305AC. [Gerçek kanıt](../../dogrulama/DEV-047.md); fiş yerel kod/demo hazır, canlı kurulum tamam; manuel kabul bekler. Yeni modal ekran ve teknik quota koleksiyon sayısına eklenmez.
+
+
+## DEV-048 — Fiş görünürlüğü
+[EV-46](46-fis-gorunurlugu.md) koddan önce4P/8AC; toplam47 küme/180P/313AC. [Gerçek UI/sorgu/native/canlı kanıt](../../dogrulama/DEV-048.md).16 yapı/15 ekran; yeni görsel kabul bekler.
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+[EV-47](47-masraf-belgesi.md) koddan önce4P/10AC; toplam48 küme/184P/323AC. [Belge/PDF/zoom gerçek kanıtı](../../dogrulama/DEV-049.md);16 yapı/15 ekran aynı, manuel kabul bekler.
+
+
+## DEV-050 — Belge kaldırma görünümü
+[EV-48](48-belge-kaldirma-ui.md) koddan önce2P/4AC; toplam49 küme/186P/327AC. [Tek kaldırma UI kontrolü/native kanıt](../../dogrulama/DEV-050.md);16/15 aynı, yeni görsel kabul bekler.
+
+DEV-050 v1.1 / AC48.5: köşeli kaldır menüsü yuvarlatıldı; mevcut2 hedefli kontrol geçti.49/186/328;16/15 aynı. [Kanıt](../../dogrulama/DEV-050.md).

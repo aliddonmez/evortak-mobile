@@ -609,3 +609,21 @@ Koddan önce3P/6AC;44/168/287, teknik15/15 aynı. Kullanıcı görsel kabulü be
 | P-44.3 / AC-44.5/6 | [Masraf ayrıntısı](../lib/features/expenses/presentation/expense_detail_page.dart), aynı finans domain/VM | detail_ui doğru kuruş/isim/alacaklı onayı iptali; finance_module/v2 yanlış taraf/geri çekme/geçmiş/metadata |
 | P-44.4 / AC-44.7/8 | [Yeni UI testi](../test/detail_ui_test.dart), güncel eski rol assertionları, [EV-44](prompts/kumeler/44-filtre-ayrinti-ui.md) | [56/56, analiz, imzalı native ve7 kişisel hash](dogrulama/DEV-046.md), kullanıcı görsel kabulü ayrı |
 45/172/295;12 UR/56 K/8 DR ve15/15 aynı.
+
+
+## DEV-047 — Gider fişi
+[EV-45](prompts/kumeler/45-gider-fisi.md): P45.1/AC1–3 → `expense_receipt.dart`, `firebase_receipt_repository.dart`, Firestore rules → domain/VM +`check_receipt_rules.py` atomik lifecycle/yarış. P45.2/AC4–6 → picker, quota+Storage rules →80 demo dosya/yetki/kota/arşiv. P45.3/AC7–8 → ReceiptViewModel/ReceiptPanel +expense/archive capability →11 fiş testinde iptal/late UID/320×2/read-only. P45.4/AC9–10 →327 etkilenen backend/38 mevcut Flutter kontrolü +analiz/iOS/belgeler; [tek gerçek sonuç](dogrulama/DEV-047.md). Tam dosya kökü `lib/features/receipts/`; entegrasyon `features/expenses` ve `features/archives`. Canlı kurulum doğrulandı; fiş manuel kabulü ve eski iki cihaz/OS açıkları bekler.
+
+
+## DEV-048 — Fiş görünürlüğü
+[EV-46](prompts/kumeler/46-fis-gorunurlugu.md) P46.1/AC1–2 → ReceiptPanel/ExpenseDetailPage → receipt_module_test +receipt_visibility_test; P46.2/AC3–4 → ExpenseEditor/FinancePanel/startPicker → kayıt ACK/iptal/hata/late scope/String route tests. P46.3/AC5–6 → ReceiptBadgeSource/FirestoreFinanceRepository/ReceiptBadges +receipt list rules → tek abonelik/no downloads/28 demo sorgu kontrolleri. P46.4/AC7–8 →38 Flutter/80 eski fiş rules/analiz/imzalı iOS7 hash/canlı exact kaynak. [Tek sonuç](dogrulama/DEV-048.md), [4 manuel](dogrulama/FIS-UI-MANUEL-TESTLER.md).
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+[EV-47](prompts/kumeler/47-masraf-belgesi.md) P47.1/AC1–3 → ExpenseDocument/GalleryReceiptPicker/file_selector/ExpensePDFInspection → expense_document_test +native Swift8. P47.2/AC4–6 → ReceiptPanel/DocumentViewerPage/ExpenseDocumentView → gerçek matrix pinch/çift dokunma/reset/native bytes/scope/320×2. P47.3/AC7–8 → additive MIME Firestore+Storage →40 PDF backend+80 eski ek;49 hedefli Flutter. P47.4/AC9–10 → normal imza/7 hash/canlı exact kaynak/belgeler. [Tek sonuç](dogrulama/DEV-049.md), [4 manuel](dogrulama/BELGE-MANUEL-TESTLER.md).
+
+
+## DEV-050 — Belge kaldırma görünümü
+EV-48 P48.1/AC1–2 → ReceiptPanel._remove → mevcut kaldırma iptal/onay testi1 geçti; P48.2/AC3–4 → analiz/normal imzalı iOS/kaldırmadan güncelleme/7 hash ve tek görsel kontrol. [Kanıt](dogrulama/DEV-050.md); backend yayını/geniş regresyon yok.
+
+DEV-050 v1.1 / AC48.5: köşeli kaldır menüsü yuvarlatıldı; mevcut2 hedefli kontrol geçti.49/186/328;16/15 aynı. [Kanıt](dogrulama/DEV-050.md).

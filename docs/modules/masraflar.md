@@ -43,3 +43,7 @@ DEV-035: borç guard retleri Evim'de hemen görünür uyarıyla sunulur. Finans 
 
 ## DEV-041 güncel sürüm
 Yukarıdaki DEV-033 gömülü ledger sözleşmesi V1 tarihsel kaydıdır. V2 gerçek canonical ödeme/düzeltme ve bağımsız şablon sözleşmesi [Finans V2](finans-v2.md); V1 kayıtlar silinmeden kontrollü geçer. Mevcut para/rol/kuruş/borç koşulları değişmedi. [Kanıt](../dogrulama/DEV-041.md) ve [yeni tek manuel paket](../dogrulama/FINANS-V2-MANUEL-TESTLER.md). Eski masraf kabulü korunur; koşullu iki cihaz ve gerçek OS bekleyenleri tamamlandı sayılmaz.
+
+
+## DEV-047 — Gider fişi
+Önceki fiş ertelemesi kullanıcı yeni kararıyla güncellendi. [Gider fişi modülü](gider-fisi.md) masraf/para/geçmişten ayrı eki uygular; Storage Iowa canlı aktivasyonu bekler. Para/ödeme onayı/kuruş ve finans göçü değişmez.

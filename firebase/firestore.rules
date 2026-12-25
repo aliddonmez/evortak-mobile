@@ -10,6 +10,61 @@ service cloud.firestore {
         && get(p).data.archivedBy==request.auth.uid
         && get(/databases/$(database)/documents/households/$(home)).data.deletedAt==get(p).data.archivedAt;
     }
+    // P-EV-45.1/2: receipt reservations + a monotonic project upload budget.
+    function receiptPath(home,expense) { return /databases/$(database)/documents/households/$(home)/expenseReceipts/$(expense); }
+    function receiptQuotaPath() { return /databases/$(database)/documents/receiptQuota/global; }
+    function receiptWriter(home) {
+      return member(home) && !closedAfter(home)
+        && request.auth.uid in getAfter(/databases/$(database)/documents/households/$(home)).data.memberIDs;
+    }
+    function receiptShape(d,home,expense) {
+      return d.keys().hasOnly(['schemaVersion','homeID','expenseID','creatorUID','uploadID','path','contentType','size','status','createdAt','updatedAt'])
+        && d.size()==11 && d.schemaVersion is int && d.schemaVersion==1
+        && d.homeID==home && d.expenseID==expense && validId(d.creatorUID)
+        && d.uploadID is string && d.uploadID.matches('^[a-f0-9-]{36}$')
+        && d.path=='receipts/'+home+'/'+expense+'/'+d.uploadID+'/image'
+        && d.contentType in ['image/png','image/jpeg','application/pdf'] && d.size is int && d.size>0 && d.size<=1048576
+        && d.status in ['pending','ready','deleting'] && d.createdAt is timestamp && d.updatedAt==request.time;
+    }
+    match /households/{home}/expenseReceipts/{expense} {
+      allow get: if member(home) || archiveReader(home);
+      // P-EV-46.3: sparse ready-only list; no additional readers/writers.
+      allow list: if member(home) && request.query.limit != null
+        && request.query.limit > 0 && request.query.limit <= 500 && resource.data.status == 'ready';
+      allow create: if receiptWriter(home) && receiptShape(request.resource.data,home,expense)
+        && request.resource.data.creatorUID==request.auth.uid
+        && get(/databases/$(database)/documents/households/$(home)/expenses/$(expense)).data.creator==request.auth.uid
+        && request.resource.data.status=='pending' && request.resource.data.createdAt==request.time
+        && getAfter(receiptQuotaPath()).data.lastHome==home
+        && getAfter(receiptQuotaPath()).data.lastExpense==expense
+        && getAfter(receiptQuotaPath()).data.lastUpload==request.resource.data.uploadID
+        && getAfter(receiptQuotaPath()).data.updatedAt==request.time
+        && getAfter(receiptQuotaPath()).data.uploads==(exists(receiptQuotaPath())?get(receiptQuotaPath()).data.uploads:0)+1;
+      allow update: if receiptWriter(home) && resource.data.creatorUID==request.auth.uid
+        && receiptShape(request.resource.data,home,expense)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+        && ((resource.data.status=='pending' && request.resource.data.status=='ready')
+          || (resource.data.status in ['pending','ready'] && request.resource.data.status=='deleting'));
+      allow delete: if receiptWriter(home) && resource.data.creatorUID==request.auth.uid && resource.data.status=='deleting';
+    }
+    match /receiptQuota/{id} {
+      allow get: if verified() && id=='global';
+      allow list,delete: if false;
+      allow create,update: if verified() && id=='global' && quotaChange();
+      function quotaChange() {
+        let d=request.resource.data;
+        let old=exists(receiptQuotaPath())?get(receiptQuotaPath()).data:{'uploads':0,'bytes':0};
+        let path=receiptPath(d.lastHome,d.lastExpense);
+        let r=getAfter(path).data;
+        return d.size()==6 && d.keys().hasOnly(['uploads','bytes','lastHome','lastExpense','lastUpload','updatedAt'])
+          && validId(d.lastHome) && validId(d.lastExpense) && receiptWriter(d.lastHome)
+          && d.uploads is int && d.uploads==old.uploads+1 && d.uploads<=500
+          && d.bytes is int && d.bytes==old.bytes+r.size && d.bytes<=524288000
+          && d.updatedAt==request.time && !exists(path)
+          && r.creatorUID==request.auth.uid && r.status=='pending' && r.createdAt==request.time
+          && r.uploadID==d.lastUpload;
+      }
+    }
     match /householdArchives/{home} {
       allow get: if verified() && (!exists(archivePath(home)) || resource.data.authorizedReaderUID==request.auth.uid);
       allow list: if verified() && resource.data.authorizedReaderUID==request.auth.uid;

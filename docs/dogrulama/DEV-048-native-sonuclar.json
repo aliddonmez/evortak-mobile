@@ -1,0 +1,11 @@
+{
+  "build": "signed iOS Debug incremental passed",
+  "bundleID": "com.evortak.evortakMobile",
+  "project": "evortak-flutter",
+  "keychainAndCodeSignVerified": true,
+  "updatedWithoutUninstallAndLaunched": true,
+  "personalJSONHashesUnchanged": 7,
+  "dependenciesChanged": false,
+  "firestoreRulesSourceSHA256": "5f839e1144ca3e81f9a67315845f3dd11225c217a7aea5130e20ad54f4d8cc9a",
+  "storageRulesUnchangedFromDEV047": true
+}

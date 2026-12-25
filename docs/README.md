@@ -1,5 +1,17 @@
 # EvOrtak — Flutter PDD belge rehberi
 
+**DEV-050 v1.2 güncel:** Belge kaldırma menüsü tek yüzey, ince simge ve normal metinle sadeleştirildi. [2 hedefli kontrol, görsel inceleme, analiz/native kanıtı](dogrulama/DEV-050.md).49 küme/186P/328AC;16/15 aynı. Kullanıcı son menü görünümünü kabul etti; DEV-047…050 belge/UI kod-test-belge paketinin GitHub gönderimini açıkça onayladı. Diğer bekleyen kabuller ayrı tutulur.
+
+
+**DEV-049 güncel:** Masraf eki artık Belge: JPEG/PNG/PDF, Fotoğraflar/Dosyalar seçimi; tam ekran görsel pinch/çift dokunma/sığdır ve iOS PDFKit yerel okuma. [49 Flutter/120 demo backend/8 native parser/analiz/iOS/canlı kanıt](dogrulama/DEV-049.md); [tek4 manuel kontrol](dogrulama/BELGE-MANUEL-TESTLER.md) bekler.48 küme/184P/323AC;16 yapı/15 ekran, para/yetki/1MiB/500 bütçe aynı. Onaysız push/sonraki faz yok.
+
+
+**DEV-048 güncel:** Fiş başlık/tutar altında belirgin; yeni giderde isteğe bağlı kayıt sonrası seçici ve listede hazır fiş işareti. [38 Flutter/108 demo backend/analiz/native/canlı kanıt](dogrulama/DEV-048.md); [yalnız4 yeni manuel kontrol](dogrulama/FIS-UI-MANUEL-TESTLER.md) bekler. DEV-047 işlev kabulü kullanıcı bildirimiyle geçti.47 küme/180P/313AC;16 yapı/15 ekran aynı. Push ve sonraki faz ayrı onay bekler.
+
+
+**DEV-047 güncel:** [Fiş kod/PDD/test ve canlı kanıt](dogrulama/DEV-047.md) hazır; Iowa Storage+Firestore rules yayında, manuel fiş kabulü bekler.46/176/305;16 anlamlı veri yapısı/15 ekran, öğretmen final kabulü değildir. Önceki UI40f513d kullanıcı onayıyla gönderildi; fiş pushu ayrıca onaylanır.
+
+
 **DEV-046 güncel:** Kullanıcının ödeme geçmişi filtresi ve görev/masraf ayrıntısı UI geri bildirimi uygulandı. [Gerçek56 test/analiz/native kanıtı](dogrulama/DEV-046.md), [üç kısa görsel kontrol](dogrulama/FILTRE-AYRINTI-UI-MANUEL-TESTLER.md).45/172/295;15 yapı/15 ekran aynı. Önceki UI fac20d7 ile kullanıcı onayıyla gönderildi. DEV-046 son görünümü kullanıcı tarafından kabul edildi ve UI kod/test/PDD paketinin GitHub gönderimine açık onay verildi. Final faz ve eski koşullu açıklar ayrıca bekler.
 
 20 Aralık 2026 · Güncel teslim belgeleri `docs/` altında. [Başlangıçtan geliştirme rehberi](GERIYE-DONUK-TAMAMLAMA.md) ilk okuma noktasıdır; Swift görsel/davranış referansı ve ayrı kaynak eki olarak korunur.

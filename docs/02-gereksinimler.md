@@ -123,16 +123,16 @@ Borçlu kısmi ödeme bildirebilir; alacaklı onaylar veya reddeder. Gönderen b
 
 Açık: tutar değiştirme dahil tüm düzeltme geçişleri ve eşzamanlı onay/geri çekme davranışı AK-09.
 
-## UR-09 — Fotoğraf, fiş ve kota
+## UR-09 — Masraf belgesi ve kota
 
-Görev fotoğrafı ve gider fişi eklenebilmeli; sahiplik ve depolama kotası uygulanmalıdır. Ek ile ana kayıt ayrı yaşam döngülerine sahip olmalıdır.
+DEV-049 kullanıcı kararı: masrafa tek belge/fatura/belge (JPEG/PNG/PDF); görev fotoğrafı ve OCR/LLM kapsam dışı. Ek ve ana gider ayrı yaşam döngüsündedir.
 
-- **K-09-01:** Yetkili kullanıcının yüklemesi gerçekten tamamlandığında ek ilgili kayıtta görünür. Başarısız veya çakışmada reddedilmiş yükleme için başarı mesajı gösterilmez.
-- **K-09-02:** Başka kişi görev fotoğrafını silemez; fişi yalnız kaydı oluşturan kişi kaldırabilir. Kontrol doğrudan depolama/backend isteğinde de uygulanır.
-- **K-09-03:** Eki silmekten vazgeçilince hiçbir şey silinmez. Silme onaylanınca ek görünümden kalkar, görev/gider kaydı korunur.
-- **K-09-04:** Kota dolduğunda görev fotoğrafı ve fiş yüklemesi engellenir; fotoğrafsız görev tamamlama kullanılabilir kalır.
+- **K-09-01:** Yalnız gerçek yükleme doğrulanınca ek görünür; hata/çakışma başarı değildir.
+- **K-09-02:** Belgeyi yalnız gider creator'ı ekler/kaldırır; aktif üyeler ve gerçek arşiv sahibi okuyabilir. Yetki doğrudan backend'dedir.
+- **K-09-03:** Vazgeç hiçbir şey silmez; onaylanan kaldırma yalnız eki kaldırır, gider/para/geçmiş korunur.
+- **K-09-04:** Toplam proje yükleme bütçesi dolunca yeni belge engellenir; görev tamamlama etkilenmez. Silme harcanan yükleme bütçesini iade etmez.
 
-Açık: kota sahibi, sayısal sınırlar, dosya türü/boyutu, görüntüleme yetkileri ve silme sonrası alanın güncellenmesi AK-10.
+AK-10 teknik ayrıntıları [EV-47](prompts/kumeler/47-masraf-belgesi.md) ile tanımlandı: JPEG/PNG/PDF≤1MiB; PDF1…20 sayfa/şifresiz yerel parser, tek ek, toplam500 rezervasyon/500MiB; Iowa Standard, ücret sıfır garantisi yok. **Canlı kurulum tamam; manuel kabul bekliyor**; [gerçek sonuç](dogrulama/DEV-049.md). Eski erteleme satırları tarihsel karardır.
 
 ## UR-10 — Bildirimler ve tercihler
 
@@ -197,7 +197,7 @@ Açık: tüm işlem bazında offline destek, alışveriş çakışması ve hesap
 | AK-07 | Swift koleksiyon revizyonu ve davet online sınırı kesin; yeni kuyruk/ek politikaları açık | Ortak veri aktarımı |
 | AK-08 | DEV-031 kuruş sırası + DEV-033 oluşturucu edit/iptal, bekleyen kilidi, önce karşılıklı geri alma kesin | Finans tasarımı |
 | AK-09 | DEV-033 karşılıklı geri alma/yeni bildirim, sabit işlem kimliği/revision ve atomik rezerv kesin | Finans tasarımı |
-| AK-10 | DEV-033 kullanıcı kararı: kart/Blaze yok; fiş yükleme ertelendi; tür/boyut/kota final fiş diliminde | Depolama tasarımı |
+| AK-10 | DEV-047 kullanıcı yeni kararı: Iowa fiş; JPEG/PNG≤1MiB, creator yazar, üyeler/arşiv sahibi okur; toplam500 rezervasyon/500MiB. Teknik sözleşme EV-45; Iowa/rules canlıda; DEV-049 PDF+tam ekran için manuel kabul bekler | Manuel kabul |
 | AK-11 | DEV-038 uygulama içi merkez ve hesap görünürlük tercihleri; cihaz alarmı/OS ayrı, push yok | [Bildirim sözleşmesi](modules/bildirim-merkezi.md) |
 | AK-12 | DEV-033 kendi açık borç/alacak/reversal ile ayrılma/çıkarma ve açık finansla kapatma ret; devir/arşiv erişimi ayrıca açık | Üyelik/finans tasarımı |
 | AK-13 | Ayrı Core/Auth ve ev/davet Firestore/owner-member kuralları hazır; Android ve ortak liste backend’i bekliyor | Backend dilimi |

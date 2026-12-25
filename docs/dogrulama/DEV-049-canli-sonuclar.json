@@ -1,0 +1,24 @@
+{
+  "verifiedAt": "2026-12-25T12:57:47.662Z",
+  "project": "evortak-flutter",
+  "rules": [
+    {
+      "service": "cloud.firestore",
+      "releaseName": "projects/evortak-flutter/releases/cloud.firestore",
+      "rulesetName": "projects/evortak-flutter/rulesets/4fbb467e-a927-4f34-bd37-4e7886bf2f8b",
+      "sourceSHA256": "aeeb647bda2c685f3ac7bedc1a2e3258db43ae9d4454e7f4fbefe3aebea0add3",
+      "sourceMatchesLocal": true
+    },
+    {
+      "service": "firebase.storage",
+      "releaseName": "projects/evortak-flutter/releases/firebase.storage/evortak-flutter.firebasestorage.app",
+      "rulesetName": "projects/evortak-flutter/rulesets/93ba2978-e1ce-4352-8628-f1e9936a5018",
+      "sourceSHA256": "e72b0c2494b212edfecc05caed14b518d7c0e503cb33651ba030c3809911bc87",
+      "sourceMatchesLocal": true
+    }
+  ],
+  "onlyAdditivePDFMimeChanged": true,
+  "scopeOwnershipQuotaUnchanged": true,
+  "productionUserDocumentsAccessed": false,
+  "realIOSDocumentManualAcceptance": "pending"
+}

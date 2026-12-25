@@ -1,3 +1,5 @@
+import '../../receipts/domain/expense_receipt.dart';
+import '../../receipts/presentation/receipt_panel.dart';
 import '../../../core/presentation/detail_widgets.dart';
 
 import 'package:flutter/cupertino.dart';
@@ -20,10 +22,12 @@ class ExpenseDetailPage extends StatelessWidget {
     required this.model,
     required this.home,
     required this.id,
+    this.startReceiptPicker = false,
   });
   final FinanceViewModel model;
   final HouseholdViewModel home;
   final String id;
+  final bool startReceiptPicker;
   Future<void> confirm(
     BuildContext context,
     String title,
@@ -244,6 +248,14 @@ class ExpenseDetailPage extends StatelessWidget {
                     ? 'Kuruma ödendi'
                     : 'Kuruma henüz ödenmedi',
               ),
+              if (model.repository is ReceiptSource)
+                ExpenseReceiptPanel(
+                  key: ValueKey('${model.userId}:$id'),
+                  source: model.repository as ReceiptSource,
+                  expenseID: id,
+                  creatorUID: r.creator,
+                  startPicker: startReceiptPicker,
+                ),
               DetailCard(
                 title: 'Masraf bilgileri',
                 children: [
@@ -520,9 +532,7 @@ class ExpenseDetailPage extends StatelessWidget {
                 ),
               FinanceLifecyclePanel(model: model, home: home, expenseID: r.id),
               const SizedBox(height: 20),
-              const DetailNote(
-                'Fiş yükleme şimdilik kapalı. Kayıtlı ödemeler para transferi değildir.',
-              ),
+              const DetailNote('Kayıtlı ödemeler para transferi değildir.'),
             ],
           ),
         ),

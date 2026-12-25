@@ -180,3 +180,15 @@ Marker+immutable archive ve her cursor adımı rules ile bağlı; source copying
 
 ## DEV-043 — Arşiv hakkı
 Yalnız mevcut tek owner/üye ve financeAllClear; son üyeli kapanışta üçlü paket iki yönlü zorunlu. Immutable arşiv reader==archivedBy==son UID, kapanış saati source ile eşit. Liste UID filtresi gerektirir. Önceki üyeler/başka UID/geriye dönük closed grant ret. Yalnız seçili kaynak read izinleri genişler, teknik finance guard/proof/migration veya özel bildirimler açılmaz; bütün closed kaynak yazıları reddedilir. Çok kişili eski kapatma arşiv grant'i yaratmaz. [75 doğrudan arşiv kontrolü ve etkilenen kanıt](dogrulama/DEV-043.md); canlı rules dağıtımı açık kullanıcı onayıyla tamamlandı; manuel sonuç bekler.
+
+
+## DEV-047 — Gider fişi
+Receipt metadata Firestore creator/aktif üye ve immutable archive grant denetimi; Storage yalnız2 Firestore belge yolu (yazıda home+receipt, arşiv okumada home+grant). List/overwrite/PATCH ret, nonce/boyut/MIME kontrolü. Rules dosyanın gerçek resim içeriğini/Firestore ready ile varlığını kanıtlayamaz. SDK ACK+decode/preview sınırı ve Firebase servis tokenı/önceden alınan kopya sınırı [EV-45](prompts/kumeler/45-gider-fisi.md). [80 demo +327 etkilenen kontrol](dogrulama/DEV-047.md); canlı yayın/konum/anonim ret doğrulandı.
+
+
+## DEV-048 — Fiş görünürlüğü
+Fiş tekil okuma/yazı/Storage kuralları aynı. Yeni ready-only list, yalnız aktif verified üyeye limit1…500; arşiv listesi/outsider/unverified/limitsiz/filtresiz ret. Dosya indirme yok; tek metadata aboneliği ve ilk sonuç kadar Firestore okuması. [28 sorgu+80 fiş kontrolü ve exact canlı fark](dogrulama/DEV-048.md). Yeni indeks yok; para/üyelik/yazı yetkisi genişlemedi.
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+Yalnız Firestore/Storage MIME enum application/pdf ilavesi; mevcut size/nonce/status/creator/verified/home/archive/ready-list/quota aynı. Server PDF semantiği/sayfa sayısını atteste etmez; yerel parser +viewer hata yolu var. Bozuk/şifreli/>20sayfa yerel ret. [40 PDF+80 önceki ek kontrolü ve exact canlı MIME farkı](dogrulama/DEV-049.md).

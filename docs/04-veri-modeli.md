@@ -207,3 +207,11 @@ D13 `households/{home}/expenses/{expense}/financePayments/{paymentID}`, D14 ayn�
 
 ## DEV-043 — D12 ev arşivi
 `householdArchives/{home}` gerçek sekiz alanlı immutable hak/keşif kaydı: homeID/name/archivedBy/authorizedReaderUID/reason, schemaVersion1, createdAt/archivedAt. Kaynak ev+üyelik+arşiv tek atomik geçiştir; eski kapalı eve otomatik hak verilmez. Teknik financeLegacy ile karıştırılmaz. [Tam alan/işlem sözleşmesi](modules/ev-arsivi.md), [gerçek kanıt/yayın durumu](dogrulama/DEV-043.md). D12/E15 uygulaması ve açık onaylı canlı rules yayını tamam: 15/15; manuel/final kabul değildir.
+
+
+## DEV-047 — Gider fişi
+D16 yerel uygulama: `households/{home}/expenseReceipts/{expense}`;11 alanlı bağımsız pending/ready/deleting yaşam döngüsü ve authenticated Storage nesnesi. Ayrıntılı alan/tür/sorgu/ilişki/işlem [EV-45](prompts/kumeler/45-gider-fisi.md). Gider/kuruş kimlikleri aynı, göç/backfill yok; eksik metadata boş, bozuk metadata hata. `receiptQuota/global` teknik monoton toplam bütçedir, ek ders veri yapısı değildir. Uygulanan16 veri yapısı/15 ekran; D16 canlıda, manuel kabul bekler.
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+D16 metadata aynı11 alan/schemaVersion1/expenseID/uploadID/path; yalnız contentType enum JPEG/PNG/PDF. Eski receipt isimleri ve Storage `/image` son eki teknik uyumluluktur, yeni göç/taşıma/kopya yok. Eski resimler okunur; eski istemci PDF bilmezse hata verir, boş sayıp üzerine yazamaz.16 yapı/15 ekran aynı. [EV-47](prompts/kumeler/47-masraf-belgesi.md).

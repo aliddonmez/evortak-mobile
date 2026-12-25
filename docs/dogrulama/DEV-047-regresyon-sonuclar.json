@@ -1,0 +1,18 @@
+[
+  {
+    "suite": "check_archive_rules.py",
+    "passed": 75
+  },
+  {
+    "suite": "check_finance_v2_rules.py",
+    "passed": 69
+  },
+  {
+    "suite": "check_finance_rules.py",
+    "passed": 69
+  },
+  {
+    "suite": "check_household_rules.py",
+    "passed": 114
+  }
+]

@@ -29,6 +29,9 @@ import UserNotifications
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "EvOrtakDocuments") {
+      EvOrtakDocuments.register(with: registrar)
+    }
     if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "EvOrtakTaskReminders") {
       FlutterMethodChannel(name: "evortak/task-reminders", binaryMessenger: registrar.messenger())
         .setMethodCallHandler(reminders.handle)

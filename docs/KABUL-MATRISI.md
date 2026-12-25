@@ -146,3 +146,15 @@ DEV-036: güncel gereksinim belgesinde 54 tekil K kimliği vardır; ilk tablonun
 **DEV-040 manuel sonuç güncellemesi:** Kullanıcı bildirimi: manuel paketin 1–8 adımları geçti; iki cihazda eşzamanlı kabul/iptal testi bekliyor. Bu bildirim asistanın yeni cihaz testi değildir. Otomatik yarış testlerinin sonucu değişmedi. Sonraki modül başlatılmadı.
 
 DEV-044 güncel UI kanıtı: mevcut UR/K iş koşulları aynı, DR-06 responsive/erişim ve DR-07/08 PDD/iz [EV-42 → kaynak/test/native](dogrulama/DEV-044.md). Yeni görsel kabul [kısa pakette](dogrulama/GENEL-UI-MANUEL-TESTLER.md) bekler; eski bütün manuel şartlar yeniden geçti sayılmaz.
+
+
+## DEV-047 — Gider fişi
+UR-09 K09-01…04 → EV-45 AC45.1…10 → [80 demo backend,49 farklı hedefli Flutter ve327 etkilenen backend kanıtı](dogrulama/DEV-047.md). Sıfır ücret garanti edilmez; canlı kurulum tamamlandı; [manuel kabul](dogrulama/FIS-MANUEL-TESTLER.md) **bekliyor**. Bu sonuç bütün uygulamanın final kabulü değildir.
+
+
+## DEV-048 — Fiş görünürlüğü
+DEV-047 fiş işlevleri kullanıcı bildirimiyle geçti. Yeni UI akışı UR-07/09 ve DR-05…08 → EV-46 AC1–8 → [38 hedefli Flutter/108 backend/analiz/native/canlı sonuç](dogrulama/DEV-048.md). Yeni [4 görsel/akış kontrolü](dogrulama/FIS-UI-MANUEL-TESTLER.md) kullanıcı sonucunu bekler; eski koşullu kabuller kapanmadı.
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+UR-09/DR-05…08 → EV-47 AC1–10 → [49 Flutter/120 backend/8 gerçek PDFKit parser/analiz/native/canlı](dogrulama/DEV-049.md). Yeni PDF/gerçek Dosyalar/telefonda pinch manuel kabulü [tek pakette](dogrulama/BELGE-MANUEL-TESTLER.md) bekler. Önceki iki cihaz/OS/DEV-037 sebebi bu tur kapanmadı.

@@ -1,0 +1,12 @@
+{
+  "build": "signed iOS Debug incremental passed",
+  "bundleID": "com.evortak.evortakMobile",
+  "project": "evortak-flutter",
+  "keychainCodeSignVerified": true,
+  "updateWithoutUninstallAndLaunch": true,
+  "personalJSONHashesUnchanged": 7,
+  "documentPicker": "file_selector 1.1.0",
+  "pdfViewer": "iOS PDFKit platform view, user gestures pending",
+  "firestoreRulesSourceSHA256": "aeeb647bda2c685f3ac7bedc1a2e3258db43ae9d4454e7f4fbefe3aebea0add3",
+  "storageRulesSourceSHA256": "e72b0c2494b212edfecc05caed14b518d7c0e503cb33651ba030c3809911bc87"
+}

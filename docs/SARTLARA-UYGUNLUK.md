@@ -268,3 +268,21 @@ DEV-044: Kullanıcı genel görsel iyileştirmeyi açıkça istedi. Öğretmen �
 DEV-045: Kullanıcının Evim/Hesabım geri bildirimi → UR-01/02/03/10/11,DR-05/06/07/08 → koddan önce EV-43(3P/6AC) → UI alt gezinme/hesap grupları → [gerçek53 test/native/veri koruma](dogrulama/DEV-045.md).44/168/287;15/15 aynı, yardımcı sayfalarla sayım artırılmadı. Yeni görsel kullanıcı kabulü ve final şartlar bekler.
 
 DEV-046: Kullanıcı filtre/ayrıntı görsel geri bildirimi → UR-04/05/07/08,DR-05/06/07/08 → koddan önce EV-44(4P/8AC) → sunum → [56/56 ve analiz/native/veri kanıtı](dogrulama/DEV-046.md).45/172/295;15/15 aynı. Görsel kabul ve önceki final açıkları ayrıdır.
+
+
+## DEV-047 — Gider fişi
+Öğretmenin yöntemine göre küçük prompt/AC koddan önce; Flutter/MVVM/Repository, DR yetki/veri koruma ve [gerçek kanıt zinciri](dogrulama/DEV-047.md) tamamlandı.46 küme/176 prompt/305 AC. Uygulanan16/15, D16 canlı kurulum tamamlandı, manuel kabul bekler. Bu kontrol öğretmen final kabulü değildir; fiş manuel kabulü ve önceki koşullu açıklar sürer.
+
+
+## DEV-048 — Fiş görünürlüğü
+Koddan önce EV-46 4 küçük prompt/8AC;47 küme/180P/313AC. [Kaynak→gerçek test/native/canlı zinciri](dogrulama/DEV-048.md) güncel;16 anlamlı yapı/15 ekran aynı. UI referansı ders şartı yerine geçmez. Yeni görsel/akış kabulü bekler; öğretmen final kabulü/not garantisi ve eski iki cihaz/OS kabulleri bu adımla tamamlandı sayılmaz.
+
+
+## DEV-049 — Masraf belgesi ve inceleme
+Koddan önce EV-47 4 küçük prompt/10AC;48 küme/184P/323AC. [Kaynak→gerçek test/native/canlı zinciri](dogrulama/DEV-049.md) güncel.16 anlamlı yapı/15 ekran aynı; PDF platform-view veya alias yeni veri/ekran sayılmaz. iOS parser/derleme kanıtı, gerçek telefon PDF/gesture kabulünü ikame etmez; final öğretmen kabulü/not garantisi yok.
+
+
+## DEV-050 — Belge kaldırma görünümü
+UR-09/K09-03, DR-06/07/08 → koddan önce EV-48 2P/4AC ve [gerçek hedefli kanıt](dogrulama/DEV-050.md).49/186/327;16/15 aynı. Görsel kabul ve önceki PDF/cihaz/final kabulleri ayrı bekler.
+
+DEV-050 v1.1 / AC48.5: köşeli kaldır menüsü yuvarlatıldı; mevcut2 hedefli kontrol geçti.49/186/328;16/15 aynı. [Kanıt](dogrulama/DEV-050.md).

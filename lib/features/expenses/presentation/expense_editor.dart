@@ -1,3 +1,5 @@
+import '../../receipts/domain/expense_receipt.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:uuid/uuid.dart';
@@ -17,10 +19,12 @@ class ExpenseEditor extends StatefulWidget {
     required this.model,
     required this.home,
     this.record,
+    this.onReceiptRequested,
   });
   final FinanceViewModel model;
   final HouseholdViewModel home;
   final FinanceRecord? record;
+  final void Function(String expenseID)? onReceiptRequested;
   @override
   State<ExpenseEditor> createState() => _ExpenseEditorState();
 }
@@ -30,7 +34,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
   late final TextEditingController title, amount;
   late final String id;
   String category = 'Market', payer = '';
-  bool paid = true, monthly = false;
+  bool paid = true, monthly = false, addReceipt = false;
   DateTime? due;
   @override
   void initState() {
@@ -134,7 +138,13 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
       expenseId: id,
       payload: payload,
     );
-    if (mounted && result != null) Navigator.pop(context, result.id);
+    if (mounted && result != null && widget.model.active) {
+      final request = addReceipt && widget.record == null
+          ? widget.onReceiptRequested
+          : null;
+      Navigator.pop(context, result.id);
+      request?.call(result.id);
+    }
   }
 
   @override
@@ -362,6 +372,24 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                               ),
                             ),
                           ),
+                        if (widget.record == null &&
+                            widget.onReceiptRequested != null &&
+                            widget.model.repository is ReceiptSource)
+                          SwitchListTile.adaptive(
+                            contentPadding: EdgeInsets.zero,
+                            secondary: Icon(
+                              Icons.attach_file_rounded,
+                              color: SwiftPalette(context).accent,
+                            ),
+                            title: const Text('Kaydettikten sonra belge ekle'),
+                            subtitle: const Text(
+                              'Masraf kaydolunca galeriden seçebilirsin.',
+                            ),
+                            value: addReceipt,
+                            onChanged: busy
+                                ? null
+                                : (value) => setState(() => addReceipt = value),
+                          ),
                         const SizedBox(height: 20),
                         CupertinoButton.filled(
                           onPressed: !busy && preview != null ? save : null,
@@ -371,7 +399,7 @@ class _ExpenseEditorState extends State<ExpenseEditor> {
                         ),
                         const SizedBox(height: 20),
                         const Text(
-                          'Fiş yükleme ücretsiz plan tercihi nedeniyle şimdilik kapalı. Fişsiz gider kaydedebilirsin.',
+                          'Belge isteğe bağlıdır. Belgesiz de masraf kaydedebilirsin.',
                         ),
                         const SizedBox(height: 30),
                       ],

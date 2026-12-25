@@ -1,3 +1,6 @@
+import '../../receipts/domain/expense_receipt.dart';
+import '../../receipts/presentation/receipt_panel.dart';
+
 import 'package:flutter/material.dart';
 
 import '../domain/home_archive.dart';
@@ -98,6 +101,32 @@ class _HomeArchivePageState extends State<HomeArchivePage> {
                   child: ExpansionTile(
                     title: Text(e.title),
                     children: [
+                      if (e.expenseID != null &&
+                          widget.repository is ArchiveReceiptSource)
+                        TextButton.icon(
+                          icon: const Icon(Icons.receipt_long),
+                          label: const Text('Belgeyi görüntüle'),
+                          onPressed: () {
+                            final repo =
+                                (widget.repository as ArchiveReceiptSource)
+                                    .archiveReceiptRepository(
+                                      model.selected!.homeID,
+                                      e.expenseID!,
+                                    );
+                            showModalBottomSheet<void>(
+                              context: context,
+                              isScrollControlled: true,
+                              useSafeArea: true,
+                              builder: (c) => SingleChildScrollView(
+                                padding: const EdgeInsets.all(20),
+                                child: ReceiptPanel(
+                                  repository: repo,
+                                  creatorUID: '',
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                       Padding(
                         padding: const EdgeInsets.all(16),
                         child: Align(

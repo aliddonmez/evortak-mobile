@@ -1,3 +1,6 @@
+import '../../receipts/domain/expense_receipt.dart';
+import '../../receipts/presentation/receipt_panel.dart';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 
@@ -15,8 +18,49 @@ class FinancePanel extends StatelessWidget {
   final HouseholdViewModel home;
   String _money(BigInt cents) =>
       '${cents ~/ BigInt.from(100)},${(cents % BigInt.from(100)).toString().padLeft(2, '0')} TL';
+  void _create(BuildContext context) {
+    final homeID = home.household?.id;
+    Navigator.push<String>(
+      context,
+      MaterialPageRoute(
+        builder: (_) => ExpenseEditor(
+          model: model,
+          home: home,
+          onReceiptRequested: (id) {
+            if (context.mounted &&
+                model.active &&
+                home.household?.id == homeID &&
+                home.household?.memberIds.contains(model.userId) == true) {
+              Navigator.push<void>(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => ExpenseDetailPage(
+                    model: model,
+                    home: home,
+                    id: id,
+                    startReceiptPicker: true,
+                  ),
+                ),
+              );
+            }
+          },
+        ),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
+  Widget build(BuildContext context) => model.repository is ReceiptBadgeSource
+      ? ReceiptBadges(
+          key: ObjectKey(model.repository),
+          source: model.repository as ReceiptBadgeSource,
+          builder: (ids) => _content(context, ids),
+        )
+      : _content(context, const {});
+  Widget _content(
+    BuildContext context,
+    Set<String> receiptIDs,
+  ) => ListenableBuilder(
     listenable: model,
     builder: (context, _) {
       if (!model.active) return const SizedBox.shrink();
@@ -56,14 +100,7 @@ class FinancePanel extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           CupertinoButton.filled(
-            onPressed: model.busy
-                ? null
-                : () => Navigator.push<String>(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ExpenseEditor(model: model, home: home),
-                    ),
-                  ),
+            onPressed: model.busy ? null : () => _create(context),
             child: const Text('Masraf ekle'),
           ),
           const SizedBox(height: 20),
@@ -126,13 +163,34 @@ class FinancePanel extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          r.title,
-                          style: TextStyle(
-                            color: SwiftPalette(context).accent,
-                            fontWeight: FontWeight.w600,
-                            fontSize: 17,
-                          ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Text(
+                                r.title,
+                                style: TextStyle(
+                                  color: SwiftPalette(context).accent,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 17,
+                                ),
+                              ),
+                            ),
+                            if (receiptIDs.contains(r.id)) ...[
+                              const SizedBox(width: 10),
+                              Semantics(
+                                label: 'Bu masrafta belge var',
+                                child: Tooltip(
+                                  message: 'Belge eklendi',
+                                  child: Icon(
+                                    Icons.attach_file_rounded,
+                                    size: 22,
+                                    color: SwiftPalette(context).accent,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ],
                         ),
                         const SizedBox(height: 8),
                         Text(
@@ -162,7 +220,7 @@ class FinancePanel extends StatelessWidget {
           FinanceLifecyclePanel(model: model, home: home),
           const SizedBox(height: 16),
           const Text(
-            'Ödeme kayıtları ev halkının beyanıdır. Uygulama para transferi yapmaz. Fiş yükleme şimdilik kapalı.',
+            'Ödeme kayıtları ev halkının beyanıdır. Uygulama para transferi yapmaz. Belgeyi masraf ayrıntısından ekleyebilirsin.',
           ),
         ],
       );
