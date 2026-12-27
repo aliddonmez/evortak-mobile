@@ -14,7 +14,7 @@ Swift görünümü ve navigasyon için küçük promptlar, ölçülebilir kabul 
 
 ## Bağlam
 
-Gereksinimler: **DR-06; UR-04, UR-06**. [Ortak bağlam](kayitlar/KUME-DIZINI-onceki.md), [mimari](../onceki-belgeler/03-teknik-mimari.md), [veri](../onceki-belgeler/04-veri-modeli.md), [yetki](../onceki-belgeler/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
+Gereksinimler: **DR-06; UR-04, UR-06**. [Ortak bağlam](BAGLAM.md), [mimari](../teslim-belgeleri/03-teknik-mimari.md), [veri](../teslim-belgeleri/04-veri-modeli.md), [yetki](../teslim-belgeleri/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
 
 ## Sıralı promptlar
 
@@ -50,8 +50,8 @@ Yalnız Çıktılar bölümündeki ilgili dosyaları değiştir; diğer davranı
 |---|---|---|
 | AC-EV-06.1 | Kişisel/ortak görünüm geçişinde kişisel kayıtlar ortak içerikte görünmez. | test/personal_flows_test.dart |
 | AC-EV-06.2 | Hesap formu dar ekranda açılır ve sekmeler/form doğrulaması çalışır. | test/account_page_test.dart |
-| AC-EV-06.3 | Görsel eşlik yalnız gerçek referans ve cihaz kanıtıyla kabul edilir. | Manuel: docs/05-ekranlar-ve-akislar.md; tam eşlik bekliyor |
-| AC-EV-06.4 | Güncel kabuk Türkçe, Bugün/Alışveriş/Hesabım sekmeleri ve IndexedStack kullanır; aynı kaynağın sekme geçişi ViewModel kayıtlarını sıfırlamaz. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
+| AC-EV-06.3 | Görsel eşlik yalnız gerçek referans ve cihaz kanıtıyla kabul edilir. | Manuel: docs/teslim-belgeleri/05-ekranlar-ve-akislar.md; tam eşlik bekliyor |
+| AC-EV-06.4 | Güncel kabuk Türkçe, Bugün/Alışveriş/Hesabım sekmeleri ve IndexedStack kullanır; aynı kaynağın sekme geçişi ViewModel kayıtlarını sıfırlamaz. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
 
 ## Kapsam dışı
 
@@ -68,7 +68,7 @@ Yeni ürün tasarımı, otomatik piksel eşliği iddiası ve tamamlanmamış ekr
 
 ## Sonuç ve değişiklik kaydı
 
-18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../onceki-belgeler/PDD-ESLESTIRME.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
+18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../teslim-belgeleri/08-izlenebilirlik.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
 
 18 Aralık 2026 — v1.1 / DEV-013: İlk proje şartları ve öğretmen şablonuyla Flutter odaklı ayrıntılandırıldı; somut alan, validasyon, dosya, hata ve test sınırları eklendi. Yeni kriterler mevcut kriterlerin kimliğini değiştirmeden sona eklendi. Bu metinler geriye dönük hazırlanmıştır; gerçek eski DEV kayıtlarının yerine geçmez.
 

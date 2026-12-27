@@ -30,10 +30,10 @@ Geri almada sonraki görevde açıkça kapatılmış tarih null olarak korunur. 
 
 ## Katman, çıktı ve kabul
 
-[TaskRules](../../lib/features/tasks/domain/task_rules.dart), [TaskViewModel](../../lib/features/tasks/application/task_view_model.dart), [TaskEditor](../../lib/features/tasks/presentation/task_editor.dart), [TaskPage](../../lib/features/tasks/presentation/task_page.dart). Kayıt işlemi RecordViewModel.change ile koordine edilir. AC-EV-02.1…10 ve AC-EV-04.1…6; gerçek test adları [eşleştirmede](../onceki-belgeler/PDD-ESLESTIRME.md). DEV-001/003/004/005 tarihsel kanıtı ve kişisel manuel kabul vardır. DEV-018 güncel suite içinde mevcut testler yeniden geçti; yeni gerçek cihaz görevi oluşturulmadı. Ortak iki cihaz atomik tamamlama ve üyelik sunucu kabulü henüz Flutter'da yok.
+[TaskRules](../../lib/features/tasks/domain/task_rules.dart), [TaskViewModel](../../lib/features/tasks/application/task_view_model.dart), [TaskEditor](../../lib/features/tasks/presentation/task_editor.dart), [TaskPage](../../lib/features/tasks/presentation/task_page.dart). Kayıt işlemi RecordViewModel.change ile koordine edilir. AC-EV-02.1…10 ve AC-EV-04.1…6; gerçek test adları [eşleştirmede](../teslim-belgeleri/08-izlenebilirlik.md). DEV-001/003/004/005 tarihsel kanıtı ve kişisel manuel kabul vardır. DEV-018 güncel suite içinde mevcut testler yeniden geçti; yeni gerçek cihaz görevi oluşturulmadı. Ortak iki cihaz atomik tamamlama ve üyelik sunucu kabulü henüz Flutter'da yok.
 
 
-[Veri modeli](../onceki-belgeler/04-veri-modeli.md) · [Yetki](../onceki-belgeler/06-yetkilendirme.md) · [Kabul matrisi](../onceki-belgeler/KABUL-MATRISI.md) · [Belge kapsamı](../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md)
+[Veri modeli](../teslim-belgeleri/04-veri-modeli.md) · [Yetki](../teslim-belgeleri/06-yetkilendirme.md) · [Kabul matrisi](../teslim-belgeleri/12-pdd-denetimi.md) · [Belge kapsamı](../teslim-belgeleri/07-pdd-calisma-kurallari.md)
 
 ## EV-18 — ortak tek seferlik görev
 

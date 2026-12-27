@@ -12,7 +12,7 @@ Uygulanan teknik görev: Mevcut Flutter kaynak/test/DEV kanıtlarını ve salt o
 
 DEV-011'deki PDD akışı v0.3 ve kümeler v1.0; 02 gereksinimler v0.6; mevcut Flutter app/domain/repository/VM/testler; Swift Models/Domain/Data/ViewModels/Views/Services ve Firebase notları/kuralları. Swift kaynakları değişmedi. Kullanılan mevcut kümeler bu görevde kod üretmek için çalıştırılmadı; EV-12…14 geriye dönük hazırlanmış çıktı sözleşmeleridir.
 
-[Belge tamamlama paketi](../../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md), [kararlar](../../modules/KARAR-KAYDI.md), [kabul matrisi](../../onceki-belgeler/KABUL-MATRISI.md), 6 yeni ayrıntılı modül ve hesap modülü ek bölümü, veri/UI/yetki/mimari ayrıntıları, 3 Swift referans kümesi, güncel belge rehberleri. Kaynak kod ve eski kayıtlar korunur.
+[Belge tamamlama paketi](../../teslim-belgeleri/07-pdd-calisma-kurallari.md), [kararlar](../../modules/KARAR-KAYDI.md), [kabul matrisi](../../teslim-belgeleri/12-pdd-denetimi.md), 6 yeni ayrıntılı modül ve hesap modülü ek bölümü, veri/UI/yetki/mimari ayrıntıları, 3 Swift referans kümesi, güncel belge rehberleri. Kaynak kod ve eski kayıtlar korunur.
 
 ## Doğrulama
 

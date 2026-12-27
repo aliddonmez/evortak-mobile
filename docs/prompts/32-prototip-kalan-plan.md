@@ -2,7 +2,7 @@
 
 > **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez. Bu kümeyi kod üretiminde atla.
 
-22 Aralık 2026 · v1.0 · Plan belgeleri değiştirilmeden önce hazırlandı. DR-02/03/07/08; UR-05/07/08/10/11/12; [öğretmen örneği](../onceki-belgeler/PDD-ORNEK-INCELEMESI.md), [prototip incelemesi](../onceki-belgeler/PROTOTIP-REFERANSI.md), [mevcut DEV-033](../dogrulama/DEV-033.md).
+22 Aralık 2026 · v1.0 · Plan belgeleri değiştirilmeden önce hazırlandı. DR-02/03/07/08; UR-05/07/08/10/11/12; [öğretmen örneği](../teslim-belgeleri/10-referans-uyumu.md), [prototip incelemesi](../teslim-belgeleri/05-ekranlar-ve-akislar.md), [mevcut DEV-033](../dogrulama/DEV-033.md).
 
 ## Amaç, bağlam ve kapsam
 
@@ -26,7 +26,7 @@ Güncel plan/README/veri/ekran/yetki/mimari/karar/şart/PDD izlerini tek plan re
 
 ## Çıktılar ve kapsam dışı
 
-Asıl çıktı `docs/KALAN-PLAN.md`; güncel dokümanlara kısa bağlantılar, AGENTS içinde kalıcı plan referansı, gerçek DEV-034 görev/sonuç ve PDD eşleştirmesi. Kod, koleksiyon oluşturma, migrasyon, Firebase yayını, Git commit/push veya Storage açma bu plan güncellemesinin çıktısı değildir. Plan final şartları karşılandı kanıtı değildir; sonraki her modül kendi PDD/AC/kod/test kanıtıyla ilerler.
+Asıl çıktı `docs/teslim-belgeleri/12-pdd-denetimi.md`; güncel dokümanlara kısa bağlantılar, AGENTS içinde kalıcı plan referansı, gerçek DEV-034 görev/sonuç ve PDD eşleştirmesi. Kod, koleksiyon oluşturma, migrasyon, Firebase yayını, Git commit/push veya Storage açma bu plan güncellemesinin çıktısı değildir. Plan final şartları karşılandı kanıtı değildir; sonraki her modül kendi PDD/AC/kod/test kanıtıyla ilerler.
 
 [Gerçek görev](kayitlar/DEV-034-prototip-kalan-plan.md) · [Sonuç](../dogrulama/DEV-034.md)
 

@@ -2,7 +2,7 @@
 
 Bu bölüm51 DEV girdisini özgün tarih, metin ve bağlamıyla korur. Her girdinin bağlı EV kümesi tek ana bankada bir üst dizindedir. Bu dosyalar yeni veya ikinci bir özellik sözleşmesi seti değildir; gerçek kullanım ve değişiklik kaydıdır.
 
-[**Ana prompt bankası**](../README.md) · [Önceki kayıt dizini](DIZIN-onceki.md) · [Önceki küme dizini](KUME-DIZINI-onceki.md)
+[**Ana prompt bankası**](../README.md) · [Ortak bağlam](../BAGLAM.md)
 
 - [DEV-001-flutter-ilk-aktarim.md](DEV-001-flutter-ilk-aktarim.md)
 - [DEV-002-swift-arayuz-uyumu.md](DEV-002-swift-arayuz-uyumu.md)

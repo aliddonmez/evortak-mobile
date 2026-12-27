@@ -14,7 +14,7 @@ Ev, davet ve online veri tasarımı için küçük promptlar, ölçülebilir kab
 
 ## Bağlam
 
-Gereksinimler: **UR-02, UR-03, UR-12; DR-02/03/04/05**. [Ortak bağlam](kayitlar/KUME-DIZINI-onceki.md), [mimari](../onceki-belgeler/03-teknik-mimari.md), [veri](../onceki-belgeler/04-veri-modeli.md), [yetki](../onceki-belgeler/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
+Gereksinimler: **UR-02, UR-03, UR-12; DR-02/03/04/05**. [Ortak bağlam](BAGLAM.md), [mimari](../teslim-belgeleri/03-teknik-mimari.md), [veri](../teslim-belgeleri/04-veri-modeli.md), [yetki](../teslim-belgeleri/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
 
 ## Sıralı promptlar
 
@@ -23,7 +23,7 @@ Ortak bağlamı ve referans belgelerin kullanılan sürümünü her uygulama kay
 ### P-EV-09.1 — Önce açık kararları çöz
 
 ```text
-docs/02-gereksinimler.md AK-03/04/06/07/12 kararlarını, KARAR-KAYDI içindeki KD-03…12 kaynak kararlarını ve tamamlanan Swift referans modüllerini incele. Kaynakta kesin olan tek aktif ev, yönetici daveti, en fazla 7 gün ve mevcut ortak CRUD kurallarını tekrar belirsiz sayma. Gerçekten açık kapasite/yeni finans/ayrılma-arşiv kararlarını varsayarak kodlama. Açık soruların karar kaydını oluştur.
+docs/teslim-belgeleri/02-gereksinimler.md AK-03/04/06/07/12 kararlarını, KARAR-KAYDI içindeki KD-03…12 kaynak kararlarını ve tamamlanan Swift referans modüllerini incele. Kaynakta kesin olan tek aktif ev, yönetici daveti, en fazla 7 gün ve mevcut ortak CRUD kurallarını tekrar belirsiz sayma. Gerçekten açık kapasite/yeni finans/ayrılma-arşiv kararlarını varsayarak kodlama. Açık soruların karar kaydını oluştur.
 Yalnız aşağıdaki çıktı kapsamındaki ilgili dosyaları değiştir. Başka davranışı koru.
 İlgili AC-EV-09 kriterlerini kontrol et; sonucu, çalıştırılmayanları ve kalan eksikleri ayrı kaydet.
 ```
@@ -50,13 +50,13 @@ Henüz kararlaştırılmamış kuralları varsayma, servis açma, deploy ve uygu
 
 ## Çıktılar
 
-- [docs/04-veri-modeli.md](../onceki-belgeler/04-veri-modeli.md)
-- [docs/06-yetkilendirme.md](../onceki-belgeler/06-yetkilendirme.md)
-- [docs/02-gereksinimler.md](../onceki-belgeler/02-gereksinimler.md)
+- [docs/teslim-belgeleri/04-veri-modeli.md](../teslim-belgeleri/04-veri-modeli.md)
+- [docs/teslim-belgeleri/06-yetkilendirme.md](../teslim-belgeleri/06-yetkilendirme.md)
+- [docs/teslim-belgeleri/02-gereksinimler.md](../teslim-belgeleri/02-gereksinimler.md)
 
 ## Sonuç ve değişiklik kaydı
 
-18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../onceki-belgeler/PDD-ESLESTIRME.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
+18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../teslim-belgeleri/08-izlenebilirlik.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
 
 20 Aralık / DEV-014: bu geniş planın ev/davet alt dilimi [EV-15](15-ev-davet-flutter.md) ve [Flutter modülü](../modules/ev-davet.md) ile implementasyona geçti. Ortak görev/ürün/revizyon planı tamamlandı sayılmaz; canlı ev kurulumu/kabul bekliyor.
 

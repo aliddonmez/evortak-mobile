@@ -2,12 +2,12 @@
 
 Sürüm: 1.7 · 21 Aralık 2026 · Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı biçimi uygulanır. EV-00…14 önceki kapsamın geriye dönük sözleşmeleridir; EV-15/16/17 koddan önce hazırlanmış yeni Flutter sözleşmeleridir. Gerçek yürütme geçmişi üst dizindeki DEV kayıtlarında kalır.
 
-**Başlangıçtan takip edilecek sıra:** [Flutter geliştirme rehberi](../../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md). İlk faz EV-00 ile başlar; SDK/hesap sonraki fazdır. Birbirine bağımlı promptları bu sırayla kullan.
+**Başlangıçtan takip edilecek sıra:** [Flutter geliştirme rehberi](../../teslim-belgeleri/07-pdd-calisma-kurallari.md). İlk faz EV-00 ile başlar; SDK/hesap sonraki fazdır. Birbirine bağımlı promptları bu sırayla kullan.
 
 ## Ortak bağlam
 
 - Flutter/Dart; mevcut sade MVVM + Repository ve ChangeNotifier düzeni korunur. Türkçe arayüz, anlaşılır kod kimlikleri kullanılır.
-- Gereksinim/ürün kararlarında `docs/02-gereksinimler.md`, mimaride `docs/03-teknik-mimari.md`, veri/yetkide 04/06 belgeleri esas alınır. Taslak yetki bir izin değildir. Belge çelişkisi önce çözülür.
+- Gereksinim/ürün kararlarında `docs/teslim-belgeleri/02-gereksinimler.md`, mimaride `docs/teslim-belgeleri/03-teknik-mimari.md`, veri/yetkide 04/06 belgeleri esas alınır. Taslak yetki bir izin değildir. Belge çelişkisi önce çözülür.
 - View sunum; ViewModel koordinasyon; saf domain iş kuralları; repository veri erişimi içindir. Somut bağımlılıklar başlangıçta bağlanır.
 - Swift salt okunur görsel/davranış referansıdır. Ayrı Flutter Firebase ortamı kullanılır. Öğretmen örneğinin Material3/indigo, bellek içi depo ve paketsizlik tercihleri EvOrtak’a aktarılmaz.
 - Veri korunur; guest/hesap/ev ayrılır. Hata başarı sayılmaz. Sırlar/parola/token belgelenmez. Eşzamanlı ortak geçişler backend yetki ve atomiklik gerektirir.
@@ -39,7 +39,7 @@ Sürüm: 1.7 · 21 Aralık 2026 · Öğretmen örneğinin amaç/bağlam/sıralı
 
 Toplam **17 küme, 58 alt prompt, 93 AC**. Bunların 12 kümesi / 46 promptu / 76 AC'si mevcut Flutter geliştirme ve kalite kapsamıdır; kalanlar açık plan/engel/Swift referansıdır. Bu sayılar ekran/koleksiyon sayısı değildir. 51 K senaryosu ayrı ürün kabul kimlikleridir; AC ile bire bir aynı sayı olmak zorunda değildir.
 
-[Her kriterin gerçek kod/test bağlantısı](../../onceki-belgeler/PDD-ESLESTIRME.md) · [Ürün kabul matrisi](../../onceki-belgeler/KABUL-MATRISI.md) · [Şartların incelemesi](../../onceki-belgeler/SARTLARA-UYGUNLUK.md) · [Küme şablonu](../SABLON.md) · [Gerçek görev şablonu](SABLON.md)
+[Her kriterin gerçek kod/test bağlantısı](../../teslim-belgeleri/08-izlenebilirlik.md) · [Ürün kabul matrisi](../../teslim-belgeleri/12-pdd-denetimi.md) · [Şartların incelemesi](../../teslim-belgeleri/12-pdd-denetimi.md) · [Küme şablonu](../SABLON.md) · [Gerçek görev şablonu](SABLON.md)
 
 ## Sürüm ve kullanım
 

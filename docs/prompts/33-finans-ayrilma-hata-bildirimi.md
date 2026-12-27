@@ -2,7 +2,7 @@
 
 > **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
-22 Aralık 2026 · v1.0 · Koddan önce. Kullanıcı Masraflar manuel testinde borç varken ayrılma/çıkarma engelinin çalıştığını, ancak görünür hata çıkmadığını bildirdi. Test 12 açıklama istiyor; gerçek iki cihazlı 13 bekliyor. UR-11/K-11-01/03, DR-06/07/08; [finans sözleşmesi](../modules/masraflar.md), [kalan plan](../onceki-belgeler/KALAN-PLAN.md). Öğretmen PDD/MVVM/kanıt kuralları ve HTML'nin açık geri bildirim yaklaşımı korunur.
+22 Aralık 2026 · v1.0 · Koddan önce. Kullanıcı Masraflar manuel testinde borç varken ayrılma/çıkarma engelinin çalıştığını, ancak görünür hata çıkmadığını bildirdi. Test 12 açıklama istiyor; gerçek iki cihazlı 13 bekliyor. UR-11/K-11-01/03, DR-06/07/08; [finans sözleşmesi](../modules/masraflar.md), [kalan plan](../teslim-belgeleri/12-pdd-denetimi.md). Öğretmen PDD/MVVM/kanıt kuralları ve HTML'nin açık geri bildirim yaklaşımı korunur.
 
 ### P-EV-33.1 — İşlem hata sonucunu canlı okumadan ayır
 HouseholdViewModel başarısız işlemin gerçek kullanıcı mesajını korusun; aynı evin arka plan snapshot'ı ekran error alanını temizlese de işlem açıklaması kaybolmasın. Yeni işlem başladığında eski sonuç taşınmasın. Mevcut bool başarı sözleşmesi/üyelik/borç ve Repository yetkileri değişmesin. AC-EV-33.1.

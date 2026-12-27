@@ -10,7 +10,7 @@ EvOrtak'ın Flutter proje kimliğini, geliştirme araçlarını ve ilk bağıml�
 
 ## Bağlam
 
-DR-01/06/07/08 ve [mimari](../onceki-belgeler/03-teknik-mimari.md). Başlangıç noktası boş Flutter projesidir; sonradan gelen Auth bu adımın önkoşulu değildir. Referans alınan ürün davranışı Swift'ten gelir; bütün çıktılar bu Flutter projesinin dosyalarıdır. [Ortak bağlam](kayitlar/KUME-DIZINI-onceki.md) her promptla birlikte kullanılır.
+DR-01/06/07/08 ve [mimari](../teslim-belgeleri/03-teknik-mimari.md). Başlangıç noktası boş Flutter projesidir; sonradan gelen Auth bu adımın önkoşulu değildir. Referans alınan ürün davranışı Swift'ten gelir; bütün çıktılar bu Flutter projesinin dosyalarıdır. [Ortak bağlam](BAGLAM.md) her promptla birlikte kullanılır.
 
 ## Sıralı promptlar
 

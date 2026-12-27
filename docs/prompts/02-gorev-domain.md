@@ -14,7 +14,7 @@ Görev modeli, tekrar ve dönüşüm için küçük promptlar, ölçülebilir ka
 
 ## Bağlam
 
-Gereksinimler: **UR-04, UR-05; K-04-02/03, K-05-01/02/03**. [Ortak bağlam](kayitlar/KUME-DIZINI-onceki.md), [mimari](../onceki-belgeler/03-teknik-mimari.md), [veri](../onceki-belgeler/04-veri-modeli.md), [yetki](../onceki-belgeler/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
+Gereksinimler: **UR-04, UR-05; K-04-02/03, K-05-01/02/03**. [Ortak bağlam](BAGLAM.md), [mimari](../teslim-belgeleri/03-teknik-mimari.md), [veri](../teslim-belgeleri/04-veri-modeli.md), [yetki](../teslim-belgeleri/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
 
 ## Sıralı promptlar
 
@@ -76,11 +76,11 @@ Yalnız Çıktılar bölümündeki ilgili dosyaları değiştir.
 | AC-EV-02.3 | Sonraki tekrar tamamlandıysa geri alma reddedilir. | test/task_rules_test.dart |
 | AC-EV-02.4 | Gerçek yapan planlanan sorumludan farklı olabilir; dönüşüm sırası planlanan sorumluya göre ilerler. | test/task_rules_test.dart |
 | AC-EV-02.5 | Açık tekrarda kapatılan tarih/tekrar veya değiştirilen başlık geri alındığında korunur. | test/view_models_test.dart |
-| AC-EV-02.6 | 1 Aralık 09:30 günlük iş 17 Aralık 10:00 tamamlanırsa sonraki tarih 18 Aralık 09:30; yıl sınırında haftalık takvim ve eşit an ileri adımı korunur. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-02.7 | Sonraki kaydı silmek önceki nextTaskId/tekrar bağını keser; geri alma kendiliğinden yeni tekrar üretmez. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-02.8 | Tekrarlı/eksik/aktif olmayan üyeli veya assignedTo ile tutarsız sıra reddedilir. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-02.9 | Üstlenme sorumlu/sırayı korur; başkası bırakamaz; kişisel görevi üstlenme reddedilir. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-02.10 | HomeTask/TaskTiming ve ShoppingItem alanları 04 sözlüğüyle eşleşir; mevcut dosya okuması kimlik, trim başlık ve repetition değerini korur. Tam alan round-trip ayrı kontrol kapsamıdır. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
+| AC-EV-02.6 | 1 Aralık 09:30 günlük iş 17 Aralık 10:00 tamamlanırsa sonraki tarih 18 Aralık 09:30; yıl sınırında haftalık takvim ve eşit an ileri adımı korunur. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-02.7 | Sonraki kaydı silmek önceki nextTaskId/tekrar bağını keser; geri alma kendiliğinden yeni tekrar üretmez. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-02.8 | Tekrarlı/eksik/aktif olmayan üyeli veya assignedTo ile tutarsız sıra reddedilir. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-02.9 | Üstlenme sorumlu/sırayı korur; başkası bırakamaz; kişisel görevi üstlenme reddedilir. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-02.10 | HomeTask/TaskTiming ve ShoppingItem alanları 04 sözlüğüyle eşleşir; mevcut dosya okuması kimlik, trim başlık ve repetition değerini korur. Tam alan round-trip ayrı kontrol kapsamıdır. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
 
 ## Kapsam dışı
 
@@ -99,7 +99,7 @@ Yalnız Çıktılar bölümündeki ilgili dosyaları değiştir.
 
 ## Sonuç ve değişiklik kaydı
 
-18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../onceki-belgeler/PDD-ESLESTIRME.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
+18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../teslim-belgeleri/08-izlenebilirlik.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
 
 18 Aralık 2026 — v1.1 / DEV-013: İlk proje şartları ve öğretmen şablonuyla Flutter odaklı ayrıntılandırıldı; somut alan, validasyon, dosya, hata ve test sınırları eklendi. Yeni kriterler mevcut kriterlerin kimliğini değiştirmeden sona eklendi. Bu metinler geriye dönük hazırlanmıştır; gerçek eski DEV kayıtlarının yerine geçmez.
 

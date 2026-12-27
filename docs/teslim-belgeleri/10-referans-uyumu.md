@@ -4,6 +4,8 @@
 
 Esas ders kaynağı [kullanıcının sağladığı özgün duyuru](referanslar/ders-duyurusu.txt); biçim kaynağı flutter_pdp.zip içindeki Öğrenci Otomasyonu promptlarıdır. ZIP'in README ve 11 küme dosyası okunarak yöntem ve başlıklar karşılaştırılır. Örnekte 32 küçük prompt / 35 kabul koşulu bulunur; EvOrtak kendi iş kapsamına göre 50 özgün küme / 188 prompt / 333 AC kullanır.
 
+Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](README.md), [ortak bağlamı](../prompts/BAGLAM.md) ve [EV-00…49 promptlarını](../prompts/README.md) kullan.
+
 ## Duyuru → teslim belgesi
 
 | Duyuru beklentisi | EvOrtak karşılığı |

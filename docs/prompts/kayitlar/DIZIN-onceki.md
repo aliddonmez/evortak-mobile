@@ -1,11 +1,11 @@
 # EvOrtak — Teknik prompt kayıtları
 
-18 Aralık 2026. Güncel giriş: [Flutter başlangıçtan rehberi](../../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md); ilk küme EV-00. İki farklı amaç aynı yerde birbirine karıştırılmaz:
+18 Aralık 2026. Güncel giriş: [Flutter başlangıçtan rehberi](../../teslim-belgeleri/07-pdd-calisma-kurallari.md); ilk küme EV-00. İki farklı amaç aynı yerde birbirine karıştırılmaz:
 
-- [kumeler/](KUME-DIZINI-onceki.md): güncel özellik sözleşmeleri, sıralı P-EV alt promptları, ölçülebilir AC-EV kriterleri ve çıktı yolları. Mevcut kapsam 18 Aralık'ta geriye dönük uzlaştırıldı; eski gerçek yürütme metni yerine geçmez.
+- [kumeler/](../README.md): güncel özellik sözleşmeleri, sıralı P-EV alt promptları, ölçülebilir AC-EV kriterleri ve çıktı yolları. Mevcut kapsam 18 Aralık'ta geriye dönük uzlaştırıldı; eski gerçek yürütme metni yerine geçmez.
 - Bu dizindeki DEV kayıtları: gerçekte kullanılan teknik talimat, bağlam, sonuç ve eksikler. Eski DEV-001…010 metinleri bu uyarlamada değiştirilmedi.
 
-Yeni görev önce ilgili küme ve gereksinimlerle hazırlanır, sonra kullanılan tam metin ve sürüm DEV kaydına sabitlenir. [Görev şablonu](SABLON.md), [küme şablonu](../SABLON.md), [PDD kuralları](../../onceki-belgeler/07-pdd-calisma-kurallari.md) ve [kod/test eşleştirmesi](../../onceki-belgeler/PDD-ESLESTIRME.md) birlikte kullanılır. Günlük konuşma kayıtları burada tutulmaz.
+Yeni görev önce ilgili küme ve gereksinimlerle hazırlanır, sonra kullanılan tam metin ve sürüm DEV kaydına sabitlenir. [Görev şablonu](SABLON.md), [küme şablonu](../SABLON.md), [PDD kuralları](../../teslim-belgeleri/07-pdd-calisma-kurallari.md) ve [kod/test eşleştirmesi](../../teslim-belgeleri/08-izlenebilirlik.md) birlikte kullanılır. Günlük konuşma kayıtları burada tutulmaz.
 
 | Görev | Konu | Gerçek sonuç |
 |---|---|---|

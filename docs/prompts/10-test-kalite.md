@@ -14,7 +14,7 @@ Test, kanıt ve izlenebilirlik için küçük promptlar, ölçülebilir kabul kr
 
 ## Bağlam
 
-Gereksinimler: **DR-06, DR-07, DR-08; ilgili UR/K**. [Ortak bağlam](kayitlar/KUME-DIZINI-onceki.md), [mimari](../onceki-belgeler/03-teknik-mimari.md), [veri](../onceki-belgeler/04-veri-modeli.md), [yetki](../onceki-belgeler/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
+Gereksinimler: **DR-06, DR-07, DR-08; ilgili UR/K**. [Ortak bağlam](BAGLAM.md), [mimari](../teslim-belgeleri/03-teknik-mimari.md), [veri](../teslim-belgeleri/04-veri-modeli.md), [yetki](../teslim-belgeleri/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
 
 ## Sıralı promptlar
 
@@ -46,9 +46,9 @@ Yalnız Çıktılar bölümündeki ilgili dosyaları değiştir; diğer davranı
 
 | Kimlik | Ölçülebilir koşul | Kontrol / kanıt yolu |
 |---|---|---|
-| AC-EV-10.1 | Her yeni davranışın kabul kriteri, kod yolu ve gerçek doğrulama kaydı ilişkilidir. | docs/PDD-ESLESTIRME.md |
+| AC-EV-10.1 | Her yeni davranışın kabul kriteri, kod yolu ve gerçek doğrulama kaydı ilişkilidir. | docs/teslim-belgeleri/08-izlenebilirlik.md |
 | AC-EV-10.2 | Test listesi ile test sonucu ayrıdır; 52 eski test yeni çalıştırılmış gibi sunulmaz. | docs/dogrulama/DEV-009.md |
-| AC-EV-10.3 | Planlı/engelli/kısmi/tamam durumları ve kalan backend işleri görünür kalır. | docs/IZLENEBILIRLIK.md |
+| AC-EV-10.3 | Planlı/engelli/kısmi/tamam durumları ve kalan backend işleri görünür kalır. | docs/teslim-belgeleri/08-izlenebilirlik.md |
 
 ## Kapsam dışı
 
@@ -56,8 +56,8 @@ Bu belge değişiminde yeni uygulama testi geçmişi üretme veya bütün UR gru
 
 ## Çıktılar
 
-- [docs/PDD-ESLESTIRME.md](../onceki-belgeler/PDD-ESLESTIRME.md)
-- [docs/IZLENEBILIRLIK.md](../onceki-belgeler/IZLENEBILIRLIK.md)
+- [docs/teslim-belgeleri/08-izlenebilirlik.md](../teslim-belgeleri/08-izlenebilirlik.md#L83)
+- [docs/teslim-belgeleri/08-izlenebilirlik.md](../teslim-belgeleri/08-izlenebilirlik.md#L278)
 - [docs/dogrulama/DEV-011.md](../dogrulama/DEV-011.md)
 
 - [test/task_rules_test.dart](../../test/task_rules_test.dart)
@@ -71,7 +71,7 @@ Bu belge değişiminde yeni uygulama testi geçmişi üretme veya bütün UR gru
 
 ## Sonuç ve değişiklik kaydı
 
-18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../onceki-belgeler/PDD-ESLESTIRME.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
+18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../teslim-belgeleri/08-izlenebilirlik.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
 
 18 Aralık 2026 — v1.1 / DEV-013: İlk proje şartları ve öğretmen şablonuyla Flutter odaklı ayrıntılandırıldı; somut alan, validasyon, dosya, hata ve test sınırları eklendi. Yeni kriterler mevcut kriterlerin kimliğini değiştirmeden sona eklendi. Bu metinler geriye dönük hazırlanmıştır; gerçek eski DEV kayıtlarının yerine geçmez.
 

@@ -14,7 +14,7 @@ Kişisel alışveriş için küçük promptlar, ölçülebilir kabul kriterleri 
 
 ## Bağlam
 
-Gereksinimler: **UR-06; K-06-01/02/04 kişisel alt kapsam; DR-06**. [Ortak bağlam](kayitlar/KUME-DIZINI-onceki.md), [mimari](../onceki-belgeler/03-teknik-mimari.md), [veri](../onceki-belgeler/04-veri-modeli.md), [yetki](../onceki-belgeler/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
+Gereksinimler: **UR-06; K-06-01/02/04 kişisel alt kapsam; DR-06**. [Ortak bağlam](BAGLAM.md), [mimari](../teslim-belgeleri/03-teknik-mimari.md), [veri](../teslim-belgeleri/04-veri-modeli.md), [yetki](../teslim-belgeleri/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
 
 ## Sıralı promptlar
 
@@ -56,8 +56,8 @@ Yalnız Çıktılar bölümündeki ilgili dosyaları değiştir.
 | AC-EV-05.1 | Alındı/yine lazım geçişi kimlik ve miktarı korur. | test/view_models_test.dart |
 | AC-EV-05.2 | Klavye açıkken ürün formu genişler; iptal kayıt oluşturmaz. | test/personal_flows_test.dart |
 | AC-EV-05.3 | Kişisel ürünler ortak sekmede gösterilmez. | test/personal_flows_test.dart |
-| AC-EV-05.4 | Boş veya 200 UTF-16 birimini aşan miktar yazılmaz; alındı kaydının save hatasında önceki purchased korunur. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-05.5 | Ürün edit aynı kimlik/purchased bilgisini korur; silme onayı seçili kaydı kaldırır ve iptal dokunmaz. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
+| AC-EV-05.4 | Boş veya 200 UTF-16 birimini aşan miktar yazılmaz; alındı kaydının save hatasında önceki purchased korunur. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-05.5 | Ürün edit aynı kimlik/purchased bilgisini korur; silme onayı seçili kaydı kaldırır ve iptal dokunmaz. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
 
 ## Kapsam dışı
 
@@ -74,7 +74,7 @@ Ev alışveriş listesi, üstlenen kimliği ve online CRUD.
 
 ## Sonuç ve değişiklik kaydı
 
-18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../onceki-belgeler/PDD-ESLESTIRME.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
+18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../teslim-belgeleri/08-izlenebilirlik.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
 
 18 Aralık 2026 — v1.1 / DEV-013: İlk proje şartları ve öğretmen şablonuyla Flutter odaklı ayrıntılandırıldı; somut alan, validasyon, dosya, hata ve test sınırları eklendi. Yeni kriterler mevcut kriterlerin kimliğini değiştirmeden sona eklendi. Bu metinler geriye dönük hazırlanmıştır; gerçek eski DEV kayıtlarının yerine geçmez.
 

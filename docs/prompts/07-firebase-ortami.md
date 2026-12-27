@@ -14,7 +14,7 @@ Ayrı Firebase ortamı ve iOS çalışma zamanı için küçük promptlar, ölç
 
 ## Bağlam
 
-Gereksinimler: **UR-01 altyapısı; DR-01, DR-04, DR-05**. [Ortak bağlam](kayitlar/KUME-DIZINI-onceki.md), [mimari](../onceki-belgeler/03-teknik-mimari.md), [veri](../onceki-belgeler/04-veri-modeli.md), [yetki](../onceki-belgeler/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
+Gereksinimler: **UR-01 altyapısı; DR-01, DR-04, DR-05**. [Ortak bağlam](BAGLAM.md), [mimari](../teslim-belgeleri/03-teknik-mimari.md), [veri](../teslim-belgeleri/04-veri-modeli.md), [yetki](../teslim-belgeleri/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
 
 ## Sıralı promptlar
 
@@ -51,7 +51,7 @@ Yalnız Çıktılar bölümündeki ilgili dosyaları değiştir; diğer davranı
 | AC-EV-07.1 | SDK hatası yeniden deneme veya açıkça kişisel devam durumuna gider. | test/firebase_startup_test.dart |
 | AC-EV-07.2 | iOS çalışma zamanı için normal imzalı derleme/başlangıç kanıtı bulunur. | docs/dogrulama/DEV-009.md; önceki kontrol |
 | AC-EV-07.3 | Android ve online CRUD doğrulanmadı olarak ayrı kalır. | Belge kontrolü; uygulama testi değildir |
-| AC-EV-07.4 | Core ve Auth adaptörü yalnız beklenen Flutter proje kimliğiyle bağlanır; SDK seçenekleri ve plist yerel kurulum gerektirir. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
+| AC-EV-07.4 | Core ve Auth adaptörü yalnız beklenen Flutter proje kimliğiyle bağlanır; SDK seçenekleri ve plist yerel kurulum gerektirir. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
 
 ## Kapsam dışı
 
@@ -70,7 +70,7 @@ Swift ortamını değiştirme, deploy, Android tamamlanması veya Firestore kuru
 
 ## Sonuç ve değişiklik kaydı
 
-18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../onceki-belgeler/PDD-ESLESTIRME.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
+18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../teslim-belgeleri/08-izlenebilirlik.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
 
 18 Aralık 2026 — v1.1 / DEV-013: İlk proje şartları ve öğretmen şablonuyla Flutter odaklı ayrıntılandırıldı; somut alan, validasyon, dosya, hata ve test sınırları eklendi. Yeni kriterler mevcut kriterlerin kimliğini değiştirmeden sona eklendi. Bu metinler geriye dönük hazırlanmıştır; gerçek eski DEV kayıtlarının yerine geçmez.
 

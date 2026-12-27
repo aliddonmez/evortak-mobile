@@ -7,7 +7,7 @@ Masraf ayrıntısındaki Fiş kartı: creator tek JPEG/PNG≤1MiB ekler, aktif �
 
 Storage Iowa (`us-central1`) Standard eşdeğeri REGIONAL API sınıfıyla doğrulandı; mevcut Firestore Frankfurt kalır. Proje genelinde toplam500 rezervasyon/500MiB ihtiyatlı bütçe; silme ve yarım işlemler harcanmış hakkı geri getirmez. Google aylık kotası veya sert fatura limiti değildir. Authenticated SDK, tek mevcut görselin oturum belleği; getDownloadURL/public paylaşım akışı yok. Firebase'in servis indirme tokenı ve önceden indirilmiş kopyaları uzaktan geri alma garantisi yoktur.
 
-[Gerçek kontrol/canlı kanıt](../dogrulama/DEV-047.md) · [Canlı kurulum](../onceki-belgeler/CALISTIRMA.md#dev-047--fiş-deposu-kurulumu) · [Tek manuel paket](../dogrulama/FIS-MANUEL-TESTLER.md). Canlı billing/bucket/rules tamamlandı; gerçek fiş manuel kabulü beklenir. Sonraki modül/push yetkili değildir.
+[Gerçek kontrol/canlı kanıt](../dogrulama/DEV-047.md) · [Canlı kurulum](../teslim-belgeleri/09-dogrulama-ve-calistirma.md) · [Tek manuel paket](../dogrulama/FIS-MANUEL-TESTLER.md). Canlı billing/bucket/rules tamamlandı; gerçek fiş manuel kabulü beklenir. Sonraki modül/push yetkili değildir.
 
 
 ## DEV-048 — Fiş görünürlüğü

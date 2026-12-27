@@ -13,7 +13,7 @@ Gerçek kişisel görev ve alışveriş işlemleri korunmalı. Formlarda iptal/k
 
 ## Sonuç ve doğrulama
 
-`lib/app/swift_style.dart`, uygulama teması/alt sekmeleri, ortak RecordPage ve görev/alışveriş ekran/editörleri güncellendi. Mevcut JSON veri modeli, repository ve iş kuralları korunmuştur. `cupertino_icons` eklendi. Gerçek sonuçlar [DEV-002 doğrulamasında](../../dogrulama/DEV-002.md), görsel sözleşme [ekran belgesinde](../../onceki-belgeler/05-ekranlar-ve-akislar.md) tutulur. Tam Swift işlevsel eşliği henüz tamamlanmadı. Commit/push yapılmadı.
+`lib/app/swift_style.dart`, uygulama teması/alt sekmeleri, ortak RecordPage ve görev/alışveriş ekran/editörleri güncellendi. Mevcut JSON veri modeli, repository ve iş kuralları korunmuştur. `cupertino_icons` eklendi. Gerçek sonuçlar [DEV-002 doğrulamasında](../../dogrulama/DEV-002.md), görsel sözleşme [ekran belgesinde](../../teslim-belgeleri/05-ekranlar-ve-akislar.md) tutulur. Tam Swift işlevsel eşliği henüz tamamlanmadı. Commit/push yapılmadı.
 
 ## Widget regresyon düzeltme talimatı
 

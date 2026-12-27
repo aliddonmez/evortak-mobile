@@ -16,7 +16,7 @@ Bağlam: Kullanıcı öğretmene Swift→Flutter geçişini bildirdiğini ve ö�
 
 Başlangıçta 02 v0.7, 03 v0.5, 04 v0.2, 05 v0.4, 06 v0.2, 07 v0.4 ve 14 küme/32 P/51 AC vardı. Kaynaklar: bütün mevcut Flutter lib/test dosyaları, paket/kurulum bilgisi, DEV-001…012 ve öğretmen 32 P/35 AC örneği. Güncel sözleşmeler geriye dönük v1.1; yeni EV-00 v1.0. Kullanılan somut görev bu kayıttaki metindir; yeniden oluşturulan P metinlerinin geçmişte aynen kullanıldığı iddia edilmez.
 
-Çıktı: [Flutter başlangıç rehberi](../../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md), [bütün şartların denetimi](../../onceki-belgeler/SARTLARA-UYGUNLUK.md), EV-00 + genişletilmiş Flutter kümeleri, 8 modül (5 mevcut Flutter/3 kaynak eki), güncel mimari/veri/UI/erişim/kurulum/rehberler, her AC için tekil eşleştirme, 26 lib dosyası ve 52 test tanımının tam envanteri.
+Çıktı: [Flutter başlangıç rehberi](../../teslim-belgeleri/07-pdd-calisma-kurallari.md), [bütün şartların denetimi](../../teslim-belgeleri/12-pdd-denetimi.md), EV-00 + genişletilmiş Flutter kümeleri, 8 modül (5 mevcut Flutter/3 kaynak eki), güncel mimari/veri/UI/erişim/kurulum/rehberler, her AC için tekil eşleştirme, 26 lib dosyası ve 52 test tanımının tam envanteri.
 
 ## Doğrulama ve sınır
 

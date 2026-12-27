@@ -23,10 +23,10 @@ Kayıtlar aynı anda ikinci değişikliğe kapalıdır. Ortak sekme kişisel ür
 
 ## Katman, çıktılar ve kabul
 
-[ShoppingViewModel](../../lib/features/shopping/application/shopping_view_model.dart), [ShoppingPage](../../lib/features/shopping/presentation/shopping_page.dart), [ShoppingItem](../../lib/features/shopping/domain/shopping_item.dart). JSON erişimi repository'dedir. AC-EV-05.1…5 ve [mevcut test envanteri](../onceki-belgeler/PDD-ESLESTIRME.md); DEV-001…005 ve kişisel manuel kabul tarihsel kanıttır. Ortak üstlenen kişi alanı Flutter modelinde yoktur; K-06-03 tamamlanmış değildir. Swift'teki ortak alışveriş ayrı [referans modülünde](../onceki-belgeler/yardimci-referanslar/ortak-veri-referansi.md) açıklanır.
+[ShoppingViewModel](../../lib/features/shopping/application/shopping_view_model.dart), [ShoppingPage](../../lib/features/shopping/presentation/shopping_page.dart), [ShoppingItem](../../lib/features/shopping/domain/shopping_item.dart). JSON erişimi repository'dedir. AC-EV-05.1…5 ve [mevcut test envanteri](../teslim-belgeleri/08-izlenebilirlik.md); DEV-001…005 ve kişisel manuel kabul tarihsel kanıttır. Ortak üstlenen kişi alanı Flutter modelinde yoktur; K-06-03 tamamlanmış değildir. Swift'teki ortak alışveriş ayrı referans modülünde açıklanır.
 
 
-[Veri modeli](../onceki-belgeler/04-veri-modeli.md) · [Yetki](../onceki-belgeler/06-yetkilendirme.md) · [Kabul matrisi](../onceki-belgeler/KABUL-MATRISI.md) · [Belge kapsamı](../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md)
+[Veri modeli](../teslim-belgeleri/04-veri-modeli.md) · [Yetki](../teslim-belgeleri/06-yetkilendirme.md) · [Kabul matrisi](../teslim-belgeleri/12-pdd-denetimi.md) · [Belge kapsamı](../teslim-belgeleri/07-pdd-calisma-kurallari.md)
 
 ## EV-17 — ortak alışveriş sözleşmesi
 

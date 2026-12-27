@@ -23,7 +23,7 @@ Normal belgelerin giriş noktası bu klasörün README dosyasıdır. Gerçek tes
 
 ## Normal teslim kapsamının dışında
 
-Deneme amaçlı birleşik prompt dosyaları/ZIP'ler, proje dışına alınmış `yeniden-uretim-v1/` yardımcı çalışması ve özel arşivler normal teslim belgeleri değildir. `docs/onceki-belgeler/` içindeki eski analiz/plan/rehberler ana teslim şartnamesi değildir; yalnız geçmiş kayıtta referans verildiğinde tarihsel bağlam olarak kullanılır. Öğretmenin örnek proje ZIP'i yöntem referansıdır. Bunlar silinmez; normal teslim seçimine dahil edilmez. Teslim seçimi yukarıdaki içerik listesine göre yapılır; tüm çalışma klasörü olduğu gibi gönderilmez.
+Deneme amaçlı birleşik prompt dosyaları/ZIP'ler, proje dışına alınmış `yeniden-uretim-v1/` yardımcı çalışması ve özel arşivler normal teslim belgeleri değildir. Eski analiz, plan ve rehberler teslim dışı arşivde tutulur. Öğretmenin örnek proje ZIP'i yöntem referansıdır. Bunlar silinmez; normal teslim seçimine dahil edilmez. Teslim seçimi yukarıdaki içerik listesine göre yapılır; tüm çalışma klasörü olduğu gibi gönderilmez.
 
 `.git/`, build/cache/SDK/IDE çıktıları, cihaz/kişisel veriler, parola/token/servis hesabı, `.env`, yerel Firebase bağlantı seçenekleri ve Apple signing bilgileri paylaşılmaz. Yetkili geliştiriciye gerekli yerel ortam 09 belgesindeki kurulumla hazırlanır. Bir klasörü arşivlemek gitignore kurallarını kendiliğinden uygulamaz.
 
@@ -34,6 +34,6 @@ Kaynak ve test bağlantıları çalışmalı; P/AC kimlikleri tutarlı olmalı; 
 Gerçek DEV/EV prompt kayıtları ve test sonuçları yardımcı deneme klasörleriyle karıştırılmaz; PDD süreç kanıtı olarak korunup teslimde izlenebilir olmalıdır. Güncel kapsam ile eski aşama kapsamını ayıran değerlendirme [12-pdd-denetimi.md](12-pdd-denetimi.md) içindedir.
 
 ## Belge yerleşimi
-Güncel ana belgeler `docs/teslim-belgeleri/`; gerçek süreç kayıtları `docs/prompts/`, `docs/dogrulama/` ve referans verilen `docs/modules/` altındadır. `docs/onceki-belgeler/README.md` eski dosyaların listesini ve yeni karşılıklarını gösterir. Bunlar güncel gereksinim yerine okunmaz. EV dosyalarının sonundaki güncel okuma ekleri sonradan hazırlanmıştır. Tarihsel metinlerdeki arşiv bağlantıları eski sürüm bağlamıdır.
+Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](README.md), [ortak bağlamı](../prompts/BAGLAM.md) ve [EV-00…49 promptlarını](../prompts/README.md) kullan. Gerçek süreç kayıtları ve modül belgeleri kanıt olarak korunur. EV dosyalarının sonundaki güncel okuma ekleri sonradan hazırlanmıştır.
 
 Tek aktif prompt bankası `docs/prompts/` altındadır. Teslim belgeleri içinde ikinci prompt dizini yoktur. Önceki P-FL setinin özgün kopyası arşivde; gerekli ürün ayrıntıları ana bankanın BAGLAM belgesinde tutulur.

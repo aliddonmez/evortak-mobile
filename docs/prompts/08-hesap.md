@@ -14,7 +14,7 @@ Hesap, doğrulama ve oturum için küçük promptlar, ölçülebilir kabul krite
 
 ## Bağlam
 
-Gereksinimler: **UR-01; K-01-01…04 kısmi; DR-05, DR-06**. [Ortak bağlam](kayitlar/KUME-DIZINI-onceki.md), [mimari](../onceki-belgeler/03-teknik-mimari.md), [veri](../onceki-belgeler/04-veri-modeli.md), [yetki](../onceki-belgeler/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
+Gereksinimler: **UR-01; K-01-01…04 kısmi; DR-05, DR-06**. [Ortak bağlam](BAGLAM.md), [mimari](../teslim-belgeleri/03-teknik-mimari.md), [veri](../teslim-belgeleri/04-veri-modeli.md), [yetki](../teslim-belgeleri/06-yetkilendirme.md) ve ilgili gereksinim bölümleri geçerlidir. Kabul kriterleri bütün UR/K grubunun tamamlandığı anlamına gelmez.
 
 ## Sıralı promptlar
 
@@ -87,11 +87,11 @@ Yalnız Çıktılar bölümündeki ilgili dosyaları değiştir.
 | AC-EV-08.3 | Geç gelen hesap sonucu ve yenileme hatası farklı hesabın durumunu değiştirmez. | test/account_view_model_test.dart |
 | AC-EV-08.4 | Formlar, doğrulama ve çıkış iptali widget testleriyle kapsanır. | test/account_page_test.dart |
 | AC-EV-08.5 | Canlı kayıt/doğrulama/yeniden açılış/yanlış parola/sıfırlama/iki hesap kabulü ayrı tamamlanır. | docs/modules/hesap.md H-01…06; tamamı geçmedi |
-| AC-EV-08.6 | Kayıt başarılı ama doğrulama gönderimi hatalıysa hesap korunur; yeniden gönderme ve refresh ile güncelleme mümkündür. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-08.7 | Boş sıfırlama adresi backend çağırmaz; uygun hesap varlığını ifşa etmeyen yanıt gösterilir. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-08.8 | En çok 5 adres case-insensitive tekildir; geçmişten silme hesabı silmez; bozuk geçmiş Auth engellemez ve üzerine yazılmaz. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-08.9 | E-posta trim edilir; parola boşluk/büyük harfleriyle aynen adaptöre iletilir. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
-| AC-EV-08.10 | keychain-error mesajı güvenli oturum/imzalama hatasıdır; yanlış parola metni değildir. | [Tekil kanıt eşleştirmesi](../onceki-belgeler/PDD-ESLESTIRME.md) |
+| AC-EV-08.6 | Kayıt başarılı ama doğrulama gönderimi hatalıysa hesap korunur; yeniden gönderme ve refresh ile güncelleme mümkündür. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-08.7 | Boş sıfırlama adresi backend çağırmaz; uygun hesap varlığını ifşa etmeyen yanıt gösterilir. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-08.8 | En çok 5 adres case-insensitive tekildir; geçmişten silme hesabı silmez; bozuk geçmiş Auth engellemez ve üzerine yazılmaz. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-08.9 | E-posta trim edilir; parola boşluk/büyük harfleriyle aynen adaptöre iletilir. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
+| AC-EV-08.10 | keychain-error mesajı güvenli oturum/imzalama hatasıdır; yanlış parola metni değildir. | [Tekil kanıt eşleştirmesi](../teslim-belgeleri/08-izlenebilirlik.md) |
 
 ## Kapsam dışı
 
@@ -114,7 +114,7 @@ Apple giriş, hesap silme, Firestore profil CRUD ve ev yetkileri.
 
 ## Sonuç ve değişiklik kaydı
 
-18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../onceki-belgeler/PDD-ESLESTIRME.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
+18 Aralık 2026 — v1.0: Öğretmen örneğinin amaç/bağlam/sıralı prompt/AC/kapsam dışı/çıktı düzeni EvOrtak’a uyarlandı. Bu incelemede uygulama kodu değiştirilmedi. Test adayları [eşleştirme belgesinde](../teslim-belgeleri/08-izlenebilirlik.md); gerçek sonuçlar eski DEV kayıtlarında korunur. Yeni uygulama için kullanılan metin/sürüm ayrı DEV kaydında sabitlenir.
 
 18 Aralık 2026 — v1.1 / DEV-013: İlk proje şartları ve öğretmen şablonuyla Flutter odaklı ayrıntılandırıldı; somut alan, validasyon, dosya, hata ve test sınırları eklendi. Yeni kriterler mevcut kriterlerin kimliğini değiştirmeden sona eklendi. Bu metinler geriye dönük hazırlanmıştır; gerçek eski DEV kayıtlarının yerine geçmez.
 

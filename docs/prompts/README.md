@@ -1,6 +1,6 @@
 # EvOrtak — Tek ana prompt bankası
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](../teslim-belgeleri/README.md), [ortak bağlamı](BAGLAM.md) ve aşağıdaki EV-00…49 promptlarını kullan. 01–07 geliştirme bağlamını, 08–12 ise izleme, doğrulama ve teslim bilgilerini verir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
 ## Güncel kullanım eki
 

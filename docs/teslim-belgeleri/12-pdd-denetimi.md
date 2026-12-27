@@ -2,19 +2,28 @@
 
 ## Güncel Doğrulama ve Kabul Durumu
 
-> **Güncel kullanım / okuma eki** · 26 Aralık 2026 kayıtları esas alınmıştır. Aşağıdaki otomatik sonuçlar ayrı koşumlara aittir. Bu belge düzenlemesi sırasında test çalıştırılmadı.
+> **Güncel kullanım / okuma eki** · 27 Aralık 2026 · Commit `745933a` + çalışma dizini. Bu özet o günün koşumlarını esas alır.
 
 | Kontrol | Sonuç | Kanıt türü |
 |---|---|---|
-| Flutter statik analiz | Temiz, 0 bulgu | İlk tam analiz ve düzeltme sonrası iki dosyanın analizi |
-| Tam Flutter test paketi | 390 geçti, 0 başarısız, 5 atlandı | Otomatik. TASK_WIRE_BACKEND koşulu etkin değildi. |
-| Firebase rules | 17 betik, 1.588 başarılı kontrol | Yerel Firestore ve Storage emülatörleri |
-| PDFKit | 8 başarılı kontrol | macOS yerel ayrıştırıcı |
-| 5 wire testi | Geçti | Kullanıcı bildirimi. 390 otomatik sonuca eklenmedi. |
+| Flutter statik analiz | 0 bulgu | `flutter analyze --no-pub` |
+| Tam Flutter test paketi | 390 geçti / 0 başarısız / 5 atlandı | `flutter test --no-pub` çıktısı. Beş wire testi bu koşumda atlandı. |
+| Gerçek Dart wire testleri | 5/5 geçti | `--dart-define=TASK_WIRE_BACKEND=true` ile ayrı otomatik koşum. 390 sayısına eklenmedi. |
+| Firestore ve Storage kuralları | 1.588/1.588 geçti | Yerel `demo-evortak` emülatörlerinde 17 betik. 40 PDF backend kontrolü toplama dahil, ayrıca eklenmedi. |
+| PDFKit | 8/8 geçti | macOS üzerinde yerel PDF ayrıştırıcısı |
+| Finans V2 sınır testi | 1.500 işlem geçti, 15,94 sn | 500 ödeme ve 1.000 geçmiş kaydı |
+| İmzalı iOS simülatör derlemesi (Debug) | Derleme ve `codesign --verify --deep --strict` geçti | `CODE_SIGNING_ALLOWED=YES`. Bundle ve Keychain grubu `com.evortak.evortakMobile`, Firebase projesi `evortak-flutter`. |
 | Gerçek iPhone fatura alarmı, Türkiye saatiyle 10.00 | Geçti | Kullanıcı bildirimi |
 | Bağımsız yeniden üretim denemesi | Henüz yapılmadı | Benzerlik ölçülmedi. |
 
-Storage günlüğündeki üç null uyarısı beklenen ret senaryolarıyla uyumlu ve düşük önemlidir. Her uyarı belirli bir isteğe kesin bağlanamadı. Ayrıntılar [koşum kayıtlarında](09-dogrulama-ve-calistirma.md) korunur.
+Flutter’ın geçti olarak saydığı 390 testten üçü, isteğe bağlı görsel yakalama için gereken `EVORTAK_UI_CAPTURE`, `EVORTAK_DETAIL_CAPTURE` ve `EVORTAK_HOME_CAPTURE` bayrakları kapalı olduğu için erken döndü. Bu üç görsel kontrol yapılmış sayılmadı.
+
+Storage günlüğündeki üç null uyarısı beklenen ret senaryolarıyla uyumlu ve düşük önemlidir. Her uyarı belirli bir isteğe kesin bağlanamadı.
+
+**DR-01…DR-08 denetimi** · 6 geçti, 2 uyarı, 0 kaldı. DR-01…DR-06 geçti. Eski arşive 0 aktif dosya bağımlılığı bulundu.
+
+- **DR-07 · Uyarı.** Geriye dönük hazırlanan kayıtlar açıkça etiketli. Her promptun koddan önce yazıldığı bağımsız olarak doğrulanamıyor.
+- **DR-08 · Uyarı.** Üç ölçütün kanıtı kısmi. `AC-EV-31.1` için negatif tutar giriş katmanında sınandı. `AC-EV-38.10` için boş durum ayrı sınanmadı. `AC-47.5` için gerçek cihazda PDF kaydırma ve yakınlaştırma ayrı ayrı raporlanmadı.
 
 ## PDD kapsamı
 Tek ana prompt bankası `docs/prompts/` ve kaynak/testte kullanılan özgün P-EV/AC kimlikleridir. 50 özgün küme, 188 küçük P ve 333 özgün AC kimliği korunur. 51 gerçek DEV girdisi aynı bankanın `kayitlar/` bölümündedir; bunlar ikinci aktif sözleşme seti değildir.

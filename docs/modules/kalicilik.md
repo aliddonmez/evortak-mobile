@@ -36,7 +36,7 @@ Application support kökü altında guest/tasks-v1.json ve guest/shopping-v1.jso
 
 ## Kabul ve çıktılar
 
-[JSON repository](../../lib/core/data/json_file_repository.dart), [RecordViewModel](../../lib/core/application/record_view_model.dart), [PersonalWorkspace](../../lib/app/personal_workspace.dart), [SessionApp](../../lib/app/session_app.dart). AC-EV-03.1…7; gerçek dosya/yedek/bozuk sürüm/A-B-guest testleri [eşleştirmede](../onceki-belgeler/PDD-ESLESTIRME.md). Son önceki 52 test DEV-009 kanıtıdır. Bulut eşitleme ve Firestore Security Rules bu modülün mevcut garantisi değildir.
+[JSON repository](../../lib/core/data/json_file_repository.dart), [RecordViewModel](../../lib/core/application/record_view_model.dart), [PersonalWorkspace](../../lib/app/personal_workspace.dart), [SessionApp](../../lib/app/session_app.dart). AC-EV-03.1…7; gerçek dosya/yedek/bozuk sürüm/A-B-guest testleri [eşleştirmede](../teslim-belgeleri/08-izlenebilirlik.md). Son önceki 52 test DEV-009 kanıtıdır. Bulut eşitleme ve Firestore Security Rules bu modülün mevcut garantisi değildir.
 
 
-[Veri modeli](../onceki-belgeler/04-veri-modeli.md) · [Yetki](../onceki-belgeler/06-yetkilendirme.md) · [Kabul matrisi](../onceki-belgeler/KABUL-MATRISI.md) · [Belge kapsamı](../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md)
+[Veri modeli](../teslim-belgeleri/04-veri-modeli.md) · [Yetki](../teslim-belgeleri/06-yetkilendirme.md) · [Kabul matrisi](../teslim-belgeleri/12-pdd-denetimi.md) · [Belge kapsamı](../teslim-belgeleri/07-pdd-calisma-kurallari.md)

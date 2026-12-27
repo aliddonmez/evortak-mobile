@@ -23,4 +23,4 @@ Bu klasör gerçek DEV/EV prompt kayıtlarının referans verdiği ayrıntılar�
 | [uygulama-baslangici.md](uygulama-baslangici.md) | EvOrtak — Flutter proje temeli ve başlangıç modülü |
 | [yonetici-devri.md](yonetici-devri.md) | Karşılıklı yönetici devri — DEV-040 / EV-38 v1.0 |
 
-Üç yardımcı kapsam referansı [önceki belgeler](../onceki-belgeler/README.md) altında tutulur; güncel mobil test/özellik kanıtı olarak sayılmaz.
+Üç yardımcı kapsam referansı tarihsel kayıttır. Güncel kapsam için [teslim belgelerini](../teslim-belgeleri/README.md) kullan.

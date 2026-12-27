@@ -14,6 +14,6 @@ Bu bir uygulama kodlama promptu değildir. EV-01…11 sürüm 1.0 bu analizin **
 
 Öğretmen örneği 11 konu, 32 alt prompt, 35 AC, 23 kaynak ve 4 test dosyasıyla incelendi. Örnek backend/auth/kalıcı depoyu kapsam dışı bırakır; bu sınırlama EvOrtak'ın ders şartlarına uygulanmadı. 11 EvOrtak kümesi, 24 alt prompt ve 39 AC üretildi; kod/test eşleştirmesine mevcut 52 test tanımı eklendi. EV-09 taslak, EV-11 engelli kaldı. Eski kaynaklara P/AC yorumları eklenmedi.
 
-[İnceleme](../../onceki-belgeler/PDD-ORNEK-INCELEMESI.md), [kümeler](KUME-DIZINI-onceki.md), [veri](../../onceki-belgeler/04-veri-modeli.md), [yetki](../../onceki-belgeler/06-yetkilendirme.md), [eşleştirme](../../onceki-belgeler/PDD-ESLESTIRME.md), [kontrol](../../dogrulama/DEV-011.md). AGENTS, rehberler, şablon ve güncel izlenebilirlik uyarlandı. Commit/push/deploy yapılmadı.
+[İnceleme](../../teslim-belgeleri/10-referans-uyumu.md), [kümeler](../README.md), [veri](../../teslim-belgeleri/04-veri-modeli.md), [yetki](../../teslim-belgeleri/06-yetkilendirme.md), [eşleştirme](../../teslim-belgeleri/08-izlenebilirlik.md), [kontrol](../../dogrulama/DEV-011.md). AGENTS, rehberler, şablon ve güncel izlenebilirlik uyarlandı. Commit/push/deploy yapılmadı.
 
 Hesap canlı kabulü tamamlanmadı; mail Firebase engeli çözülmedi; ortak backend/15+15 şartı tamamlanmadı. Yeni sözleşme geçmiş testleri tekrar çalıştırılmış yapmaz.

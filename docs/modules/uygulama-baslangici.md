@@ -28,11 +28,11 @@ Core başarısızlığında kişisel devam Auth'u açmaz. Support root erişim h
 
 [main](../../lib/main.dart), [FirebaseStartup](../../lib/app/firebase_startup.dart), [FirebaseRuntime](../../lib/core/data/firebase_runtime.dart), [EvOrtakApp](../../lib/app/evortak_app.dart), [SessionApp](../../lib/app/session_app.dart), [PersonalWorkspace](../../lib/app/personal_workspace.dart).
 
-AC-EV-00.1…4, AC-EV-01.1…3 ve AC-EV-07.1…4 [tekil kanıt eşleştirmesinde](../onceki-belgeler/PDD-ESLESTIRME.md). T-FS-01/02/03 startup sunumunu, T-AV-14 unavailable VM'yi, T-PW/T-AP kapsam geçişini sınar. Main dizin hata yolu ve gerçek yanlış SDK proje reddi bu fake testlerle doğrudan kapsanmaz; kaynak incelemesi olarak kaydedilir. İlk DEV-001 ve son DEV-009 sonuçları farklı sürümlerin tarihsel kanıtıdır.
+AC-EV-00.1…4, AC-EV-01.1…3 ve AC-EV-07.1…4 [tekil kanıt eşleştirmesinde](../teslim-belgeleri/08-izlenebilirlik.md). T-FS-01/02/03 startup sunumunu, T-AV-14 unavailable VM'yi, T-PW/T-AP kapsam geçişini sınar. Main dizin hata yolu ve gerçek yanlış SDK proje reddi bu fake testlerle doğrudan kapsanmaz; kaynak incelemesi olarak kaydedilir. İlk DEV-001 ve son DEV-009 sonuçları farklı sürümlerin tarihsel kanıtıdır.
 
 ## Kapsam dışı ve modül ilişkileri
 
-Ev/davet/role adaptörleri ve native link başlangıçta bağlıdır; kendi davranış sözleşmesi [ev modülündedir](ev-davet.md). Ortak görev/ürün backend’i, Storage/push, Android Firebase ve mağaza yayını bu modülün mevcut çıktısı değildir. [Kalıcılık](kalicilik.md), [hesap](hesap.md), [mimari](../onceki-belgeler/03-teknik-mimari.md) ve [kurulum](../onceki-belgeler/CALISTIRMA.md) bağlantılıdır. DEV-013 dokümantasyon incelemesinde kaynak/ayar değiştirilmedi.
+Ev/davet/role adaptörleri ve native link başlangıçta bağlıdır; kendi davranış sözleşmesi [ev modülündedir](ev-davet.md). Ortak görev/ürün backend’i, Storage/push, Android Firebase ve mağaza yayını bu modülün mevcut çıktısı değildir. [Kalıcılık](kalicilik.md), [hesap](hesap.md), [mimari](../teslim-belgeleri/03-teknik-mimari.md) ve [kurulum](../teslim-belgeleri/09-dogrulama-ve-calistirma.md) bağlantılıdır. DEV-013 dokümantasyon incelemesinde kaynak/ayar değiştirilmedi.
 
 
 DEV-018: güncel main erken AppLinks→InvitationLinkHost/Inbox, SDK başarı/fallback ve UID’ye bağlı iki workspace bağlar. Evim açılana kadar household stream başlamaz; fallback eski kişisel veriyi korur. Son normal iOS kanıtı DEV-017, güncel analyze/test denetimi DEV-018’dir.

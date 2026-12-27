@@ -10,7 +10,7 @@ Mevcut Swift davranışını ayrıntılı ve yeniden uygulanabilir küçük adı
 
 ## Bağlam
 
-[Modül sözleşmesi](../onceki-belgeler/yardimci-referanslar/ortak-veri-referansi.md), [karar kaydı](../modules/KARAR-KAYDI.md), [veri](../onceki-belgeler/04-veri-modeli.md), [yetki](../onceki-belgeler/06-yetkilendirme.md) ve ortak küme bağlamı geçerlidir. Kaynaklar modül içinde göreli adlarıyla listelidir. Swift kaynakları salt okunurdur; bugünkü görev kod üretmez/deploy yapmaz.
+Modül sözleşmesi, [karar kaydı](../modules/KARAR-KAYDI.md), [veri](../teslim-belgeleri/04-veri-modeli.md), [yetki](../teslim-belgeleri/06-yetkilendirme.md) ve ortak küme bağlamı geçerlidir. Kaynaklar modül içinde göreli adlarıyla listelidir. Swift kaynakları salt okunurdur; bugünkü görev kod üretmez/deploy yapmaz.
 
 ## Sıralı promptlar
 
@@ -54,8 +54,8 @@ Swift canlı ortamını değiştirme; Flutter'a taşındı veya bugün test edil
 
 ## Çıktılar
 
-- [Mevcut referans modülü](../onceki-belgeler/yardimci-referanslar/ortak-veri-referansi.md)
-- [Geriye dönük tamamlama kaydı](../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md)
+- Mevcut referans modülü
+- [Geriye dönük tamamlama kaydı](../teslim-belgeleri/07-pdd-calisma-kurallari.md)
 
 Yukarıdaki orijinal Swift dosya adları tarihsel çıktı referansıdır; bu turda yeniden üretilmedi. Yeni Flutter implementasyon dosyaları sonraki gerçek görevde koddan önce seçilecek.
 

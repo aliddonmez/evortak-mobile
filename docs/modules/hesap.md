@@ -51,7 +51,7 @@ Hata mesajının farklı hesaba taşınmaması initialId kontrolüyle korunur; w
 
 ## Flutter SDK/API ve tekil kabul bağlantısı — DEV-013
 
-Auth portunun her metodunun SDK karşılığı, önkoşulu ve başarı/hata davranışı [06 Auth işlem matrisi](../onceki-belgeler/06-yetkilendirme.md) içindedir. Sözleşme sürüm 1.1 [EV-08](../prompts/08-hesap.md) altında model/validasyon, adaptör, VM, adres geçmişi, form/kapsam ve test olarak küçük adımlara ayrılır. AC-EV-08.1…10 için gerçek test kimliği/satırı ve canlı kabul sınırı [tekil eşleştirmede](../onceki-belgeler/PDD-ESLESTIRME.md). Bu bağlantılar gerçek Flutter başlangıç/hesap dokümantasyonudur; Swift sınıf listesi bunların yerine geçmez.
+Auth portunun her metodunun SDK karşılığı, önkoşulu ve başarı/hata davranışı [06 Auth işlem matrisi](../teslim-belgeleri/06-yetkilendirme.md) içindedir. Sözleşme sürüm 1.1 [EV-08](../prompts/08-hesap.md) altında model/validasyon, adaptör, VM, adres geçmişi, form/kapsam ve test olarak küçük adımlara ayrılır. AC-EV-08.1…10 için gerçek test kimliği/satırı ve canlı kabul sınırı [tekil eşleştirmede](../teslim-belgeleri/08-izlenebilirlik.md). Bu bağlantılar gerçek Flutter başlangıç/hesap dokümantasyonudur; Swift sınıf listesi bunların yerine geçmez.
 
 ## Güncel manuel bulgu kaydı
 
