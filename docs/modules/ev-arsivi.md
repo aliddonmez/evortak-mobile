@@ -1,4 +1,6 @@
 # Ev arşivi — DEV-043 / EV-41
+
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 Koddan önce v1.0. AGENTS/KALAN-PLAN Faz 6, UR-11/K-11-04, DR-02/03/04/07/08 ve öğretmen PDD yöntemi esas; HTML yalnız yardımcı. Başlangıç 14/14, kanıtla D12/E15 sonrası 15/15; final öğretmen kabulü değildir.
 
 D12 `householdArchives/{home}` sekiz alan: homeID/name/archivedBy/authorizedReaderUID/reason String, schemaVersion int1, createdAt/archivedAt server Timestamp. reason yalnız lastMember; source createdAt/name snapshot'ı birebir. Belge ID aynı homeID; immutable, fiziksel delete/update yok. Tek arşiv hakkı son kapatan kullanıcı; önceki üyelere/grup rolüne göre genişleme yok. Eski deletedAt evlere sonradan belge yaratılmaz.

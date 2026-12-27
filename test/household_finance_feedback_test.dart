@@ -116,6 +116,9 @@ void main() {
           addTearDown(tester.view.resetDevicePixelRatio);
         }
         await rig.open(tester, large: action == 'remove');
+        if (action == 'delete') {
+          await begin(tester, 'Ev ayarları');
+        }
         final label = action == 'leave'
             ? 'Evden ayrıl'
             : action == 'remove'

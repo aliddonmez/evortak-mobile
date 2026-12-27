@@ -1,5 +1,7 @@
 # Bildirim merkezi ve hesap tercihleri — DEV-038 / EV-36 v1.0
 
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+
 Koddan önce 23 Aralık 2026. UR-10/K-10-01…03, DR-02/03/04/07/08; AGENTS, KALAN-PLAN Faz 2, öğretmen PDD yöntemi, HTML Bildirimler/ilgili alıcı akışı referans. Kullanıcı yeni modülü açıkça istedi; DEV-037 kaybolma bulgusu ayrı açık kalır, çözüldü sayılmaz. Mevcut 8/12; hedef yalnız çalışan/testli olursa 10/13. Sonraki modül yok.
 
 ## Veri ve olay sözleşmesi

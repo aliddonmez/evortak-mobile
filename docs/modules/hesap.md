@@ -1,5 +1,7 @@
 # EvOrtak — Flutter hesap modülü
 
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+
 20 Aralık 2026 · v0.3 · UR-01, K-01-01…04 ve DR-04/05/06. Kaynak: Swift AccountView, AccountViewModel, FirebaseAccountService, RecentEmailStore ve DEV-004 canlı giriş/kayıt incelemesi.
 
 - Hesabım üçüncü sekmesi; büyük başlık ve iOS gruplu formlar. Giriş/Kayıt segmenti, e-posta, şifre göster/gizle, kayıtta tekrar ve en az 6 karakter. Şifre trim/case dönüşümü yapılmaz; e-posta kenar boşlukları temizlenir.
@@ -49,7 +51,7 @@ Hata mesajının farklı hesaba taşınmaması initialId kontrolüyle korunur; w
 
 ## Flutter SDK/API ve tekil kabul bağlantısı — DEV-013
 
-Auth portunun her metodunun SDK karşılığı, önkoşulu ve başarı/hata davranışı [06 Auth işlem matrisi](../06-yetkilendirme.md) içindedir. Sözleşme sürüm 1.1 [EV-08](../prompts/kumeler/08-hesap.md) altında model/validasyon, adaptör, VM, adres geçmişi, form/kapsam ve test olarak küçük adımlara ayrılır. AC-EV-08.1…10 için gerçek test kimliği/satırı ve canlı kabul sınırı [tekil eşleştirmede](../PDD-ESLESTIRME.md). Bu bağlantılar gerçek Flutter başlangıç/hesap dokümantasyonudur; Swift sınıf listesi bunların yerine geçmez.
+Auth portunun her metodunun SDK karşılığı, önkoşulu ve başarı/hata davranışı [06 Auth işlem matrisi](../onceki-belgeler/06-yetkilendirme.md) içindedir. Sözleşme sürüm 1.1 [EV-08](../prompts/08-hesap.md) altında model/validasyon, adaptör, VM, adres geçmişi, form/kapsam ve test olarak küçük adımlara ayrılır. AC-EV-08.1…10 için gerçek test kimliği/satırı ve canlı kabul sınırı [tekil eşleştirmede](../onceki-belgeler/PDD-ESLESTIRME.md). Bu bağlantılar gerçek Flutter başlangıç/hesap dokümantasyonudur; Swift sınıf listesi bunların yerine geçmez.
 
 ## Güncel manuel bulgu kaydı
 
@@ -60,6 +62,6 @@ Auth portunun her metodunun SDK karşılığı, önkoşulu ve başarı/hata davr
 Dokuz adımlık hesap testlerinin tamamı kullanıcı bildirimiyle geçti. H-01…06 hesap akışı bu bildirim kapsamında manuel kabul edildi; ayrıntılar [sonuç kaydında](../dogrulama/HESAP-MANUEL-SONUCLAR.md). Önceki “bekliyor/kısmi” bölümleri geliştirme aşaması tarihçesidir. DEV-018 güncel suite yeniden geçti; bu otomatik/fake kanıt gerçek yeni hesap oluşturma değildir. Ev/davet/üyelik kodu artık var; ortak görev/ürün backend’i hâlâ sonraki dilimdir.
 
 ## DEV-027 — hesap sahibinin adı
-Optional Account.displayName / AccountRules.fullName (trim, 1–80 grapheme, kontrol karakteri yok), AuthRepository.updateName ve current-user Firebase profile update eklendi. Hesabım'da tek alanlı editör Kaydet/Vazgeç sunar; busy/timeout/hata/eski UID korunur. K-01-05 kullanıcı ekidir; ev profil adları senkronlanmaz. [EV-25](../prompts/kumeler/25-hesap-ad-soyad.md), [hedefli sonuç](../dogrulama/DEV-027.md).
+Optional Account.displayName / AccountRules.fullName (trim, 1–80 grapheme, kontrol karakteri yok), AuthRepository.updateName ve current-user Firebase profile update eklendi. Hesabım'da tek alanlı editör Kaydet/Vazgeç sunar; busy/timeout/hata/eski UID korunur. K-01-05 kullanıcı ekidir; ev profil adları senkronlanmaz. [EV-25](../prompts/25-hesap-ad-soyad.md), [hedefli sonuç](../dogrulama/DEV-027.md).
 
 DEV-039: ad düzenleme artık ismin yanındaki küçük Düzenle/pencil; aynı AccountNameEditor/save/iptal ve UID koruması. Gereksiz Hesabın ara başlığı kaldırıldı. 44pt alan, 320/2x ve uzun ad iki satır sınırı hedefli testli. [Kanıt](../dogrulama/DEV-039.md).

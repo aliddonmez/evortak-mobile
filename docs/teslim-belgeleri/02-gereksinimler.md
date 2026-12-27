@@ -1,6 +1,6 @@
 # EvOrtak — Fonksiyonel gereksinimler
 
-K kimlikleri ürün kabul senaryoları; AC-FL kimlikleri bunları modül düzeyinde doğrulayan koşullardır. İş kuralının kesin sınırları ilgili FL kümesinde verilir.
+**Güncel eşleştirme eki.** UR kullanıcı ihtiyacını, K beklenen ürün davranışını, DR ders şartını gösterir. [08 tablosu](08-izlenebilirlik.md) her K satırını ilgili EV adımlarına bağlar. Her adımdaki P-EV kodu talimatı, AC kodu ölçülebilir koşulu belirtir.
 
 ## UR-01 — Hesap, oturum ve kişisel alan
 

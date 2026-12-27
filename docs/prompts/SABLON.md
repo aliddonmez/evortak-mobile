@@ -1,36 +1,44 @@
-# Teknik görev kaydı şablonu
+# EV-XX — Özellik adı (boş şablon)
 
-**Bu dosya boş şablondur. Henüz hazırlanmış veya uygulanmış bir görevi temsil etmez.** Köşeli alanlar gerçek görev oluşturulduğunda doldurulur; doğrulanmamış alanlar bekliyor olarak bırakılır.
+Sürüm: [sürüm] · Hazırlanma: [gerçek tarih] · Durum: taslak.
 
-## Kimlik ve bağlam
+## Amaç
 
-- Görev kimliği: [DEV-NNN]
-- Başlık: [Teknik görevin konusu]
-- Tür: [Analiz/tasarım, kodlama, hata düzeltme veya test]
-- Durum: [Taslak / uygulandı / düzeltme gerekli / doğrulandı]
-- Hazırlanma ve uygulanma tarihleri: [Gerçek tarihler; uygulanmadıysa belirt]
-- Prompt'u hazırlayan: [Kullanıcı veya asistan; görev bağlamındaki rol]
-- Gereksinimler ve kabul senaryoları: [UR/DR/K kimlikleri]
-- Kullanılan küme / sürüm / alt promptlar / AC kimlikleri: [EV-NN vX; P-EV-NN.n; AC-EV-NN.n. Eski sözleşme geriye dönükse bunu belirt.]
-- Referans belgeler: [Göreli dosya yolları ve kullanılan sürümler]
+[Kullanıcıya sağlanan davranış.]
 
-## Gerçek teknik prompt
+## Bağlam
 
-[Görevin gerçekten uygulanacak/kullanılmış tam teknik metni. Amaç ve kapsam; modeller/ilişkiler; ekran davranışları; iş kuralları; backend iletişimi ve yetkiler; hata/validasyon; bağımlılıklar; mimari/kodlama sınırları; izin verilen dosyalar ve beklenen testler ilgili olduğu ölçüde belirtilir. Sonradan üretilmiş görev özetiyle değiştirilmez.]
+[UR/K/DR kimlikleri; belge yolları ve sürümleri; bağımlı küme; açık kararlar. Ortak bağlam README ile birlikte kullanılır.]
 
-Kullanılan ortak bağlam ve alt prompt metnini burada sabitle. Yalnız güncel kümeye bağlantı vermek geçmişte hangi talimatın kullanıldığını korumaz. Sonraki küme değişikliği bu metni değiştirmez.
+## Sıralı promptlar
 
-## Çıktı ve inceleme
+### P-EV-XX.1 — Tek sınırlı adım
 
-- Değişen belge/kod dosyaları: [Gerçek göreli yollar veya henüz yok]
-- Commit: [Gerçek kimlik veya henüz yok]
-- İnceleme sonucu ve düzeltmeler: [Gerçekte incelenenler]
-- Bilinen eksikler: [Açıkça belirt]
+```text
+[Amaç, bağlam, somut giriş/çıktı, iş kuralı ve hata/iptal davranışı.]
+[Yalnız değişebilecek dosyalar; korunacak davranış; kontrol edilecek AC.]
+```
 
-## Doğrulama
+### P-EV-XX.2 — Ayrı doğrulama adımı
 
-| Senaryo | Ortam | Beklenen sonuç | Gerçek sonuç / durum | Kanıt |
-|---|---|---|---|---|
-| [K-NN-NN veya belge kontrolü] | [Gerçek ortam] | [Beklenti] | [Sonuç veya çalıştırılmadı] | [Gerçek kayıt yolu veya henüz yok] |
+```text
+[Önceki çıktıyı incele. Riskle ilgili kabul kriterlerini test et; gerçek sonuçları kaydet.]
+```
 
-Analiz/tasarım görevinde kod veya uygulama testi üretmek zorunlu değildir; bu alanlar doğru biçimde “uygulanmaz” olarak belirtilir. Kodlama görevinde test yapılmadıysa “çalıştırılmadı” yazılır; belge kontrolü yerine geçirilmez.
+## Kabul kriterleri
+
+| Kimlik | Giriş/eylem → beklenen sonuç | Doğrulama yöntemi |
+|---|---|---|
+| AC-EV-XX.1 | [Ölçülebilir örnek] | [Birim/widget/backend/manuel] |
+
+## Kapsam dışı
+
+[Bu görevde yapılmayacak ürün kapsamı ve çözülmemiş kararlar.]
+
+## Çıktılar
+
+[Gerçek göreli dosyalar; henüz oluşmayanları plan olarak belirt.]
+
+## Sonuç ve değişiklik kaydı
+
+[Kullanılan sürüm ve alt promptları içeren DEV kaydı; gerçek kod/test kanıtı; açık eksikler. Eski uygulanmış metni sonradan yeniden yazma.]

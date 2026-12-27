@@ -17,3 +17,7 @@ Banka transferi, OCR/LLM, uzaktan push, hesap silme/Apple ile giriş, çoklu bel
 
 ## Başarı ölçütü
 Dersin bütün DR kapıları, 16 veri yapısının iş gerekçesi/kalıcılığı, 15 ekranın navigasyonu, pozitif/negatif backend yetki testleri ve gerçek iOS kullanım kabulü birlikte değerlendirilir. Geliştirme promptları, gerçek uygulama davranışı ve test kanıtları arasında tutarlılık aranır.
+
+## Sonradan eklenen okuma kılavuzu
+
+Güncel ürün için [gereksinimleri](02-gereksinimler.md) ve [uygulama sırasını](../prompts/README.md) izle. Tarihsel bir talimatın etkisini araştırırken [gerçek girdiyi](../prompts/kayitlar/README.md) ve [sonuç bağlantısını](08-izlenebilirlik.md) birlikte aç. Örneğin ortak alışverişte bir üye ürünü üstlenir, ikinci üye aynı adı görür. Bu akış K-06-03 ve EV-26 ile izlenir.

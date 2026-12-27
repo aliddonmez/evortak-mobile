@@ -1,6 +1,6 @@
 # EvOrtak — Normal teslim PDD belgeleri
 
-Sürüm: 1.1
+**Güncel okuma eki** · [Önce uygulama sırasını gör](../prompts/README.md) · [Açık kabulleri incele](12-pdd-denetimi.md)
 
 Bu klasör normal proje tesliminin analiz, tasarım ve PDD sözleşmesidir. Flutter kaynak kodları, testler, Firebase kuralları ve ilgili platform dosyaları proje kökündedir. Teslim kapsamı [11-teslim-icerigi.md](11-teslim-icerigi.md) içinde listelenir.
 
@@ -20,6 +20,6 @@ Bu klasör normal proje tesliminin analiz, tasarım ve PDD sözleşmesidir. Flut
 | [10 — Referans uyumu](10-referans-uyumu.md) | Ders duyurusu ve örnek yöntemle eşleşme |
 | [11 — Teslim içeriği](11-teslim-icerigi.md) | Verilecek dosyalar ve kapsam sınırı |
 | [12 — PDD denetimi](12-pdd-denetimi.md) | Kod, test ve gerçek kayıt karşılaştırması; açık kabuller |
-| [prompts](prompts/README.md) | FL-00…21 sıralı geliştirme adımları |
+| [Ana prompt bankası](../prompts/README.md) | Özgün EV kümeleri, ortak bağlam ve DEV kayıtları |
 
-Okuma sırası 01…07 → ilgili prompt kümesi → 08 kaynak/test izi → 09 doğrulama → 11 teslim kapsamıdır. 22 küme, 92 küçük prompt, 98 küme kabul koşulu; 12 UR, 56 K ve 8 DR tanımlıdır. Gerçek test sonuçları ilgili doğrulama kayıtlarıyla değerlendirilir; bu envanter nihai kabul iddiası değildir.
+Okuma sırası 01…07 → ilgili EV ve güncel okuma eki → 08 kaynak/test izi → 09 doğrulama → 11 teslim kapsamı → 12 açık kabuller şeklindedir. 50 özgün küme, 188 küçük prompt, 333 özgün kabul kimliği; 12 UR, 56 K ve 8 DR tanımlıdır. Gerçek test sonuçları ilgili doğrulama kayıtlarıyla değerlendirilir; bu envanter nihai kabul iddiası değildir.

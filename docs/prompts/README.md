@@ -1,96 +1,96 @@
-# EvOrtak — Teknik prompt kayıtları
+# EvOrtak — Tek ana prompt bankası
 
-18 Aralık 2026. Güncel giriş: [Flutter başlangıçtan rehberi](../GERIYE-DONUK-TAMAMLAMA.md); ilk küme EV-00. İki farklı amaç aynı yerde birbirine karıştırılmaz:
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
-- [kumeler/](kumeler/README.md): güncel özellik sözleşmeleri, sıralı P-EV alt promptları, ölçülebilir AC-EV kriterleri ve çıktı yolları. Mevcut kapsam 18 Aralık'ta geriye dönük uzlaştırıldı; eski gerçek yürütme metni yerine geçmez.
-- Bu dizindeki DEV kayıtları: gerçekte kullanılan teknik talimat, bağlam, sonuç ve eksikler. Eski DEV-001…010 metinleri bu uyarlamada değiştirilmedi.
+## Güncel kullanım eki
 
-Yeni görev önce ilgili küme ve gereksinimlerle hazırlanır, sonra kullanılan tam metin ve sürüm DEV kaydına sabitlenir. [Görev şablonu](SABLON.md), [küme şablonu](kumeler/SABLON.md), [PDD kuralları](../07-pdd-calisma-kurallari.md) ve [kod/test eşleştirmesi](../PDD-ESLESTIRME.md) birlikte kullanılır. Günlük konuşma kayıtları burada tutulmaz.
+Bu bölüm sonradan eklendi. Her dosyanın sonundaki **Güncel okuma eki** adımın bugünkü sınırını gösterir. Özgün P ve AC metnini bu ekle birlikte kullan. Eski erteleme, ortam, yayın veya bekleme talimatlarını çalıştırma. Son davranış için [ortak bağlamı](BAGLAM.md) esas al. Çelişki sürüyorsa açık noktayı kaydet.
 
-| Görev | Konu | Gerçek sonuç |
-|---|---|---|
-| [DEV-001](DEV-001-flutter-ilk-aktarim.md) | İlk kişisel görev/alışveriş | [İlk 22 test ve iOS](../dogrulama/DEV-001.md) |
-| [DEV-002](DEV-002-swift-arayuz-uyumu.md) | Swift arayüz düzeni | [23 test](../dogrulama/DEV-002.md) |
-| [DEV-003](DEV-003-gorev-uyari-akisi.md) | Manuel görev bulguları | [28 test](../dogrulama/DEV-003.md) |
-| [DEV-004](DEV-004-canli-swift-karsilastirma.md) | Canlı Swift karşılaştırması/form | [Sonuç ve farklar](../dogrulama/DEV-004.md) |
-| [DEV-005](DEV-005-kayit-islem-menusu.md) | Kayıt işlem menüsü | [29 test ve canlı menü](../dogrulama/DEV-005.md) |
-| [DEV-006](DEV-006-firebase-ios-yapilandirma.md) | Ayrı Firebase Apple yapılandırması | [Yerel hazırlık](../dogrulama/DEV-006.md) |
-| [DEV-007](DEV-007-flutterfire-kurulum.md) | Paket/CLI kurulumu | [Hazırlık sonucu](../dogrulama/DEV-007.md) |
-| [DEV-008](DEV-008-firebase-baslangic.md) | Core başlangıcı/fallback | [32 test, disk engeli sonrası çalışma](../dogrulama/DEV-008.md) |
-| [DEV-009](DEV-009-hesap-aktarimi.md) | Auth ve yerel UID izolasyonu | [52 test; canlı kabul kısmi](../dogrulama/DEV-009.md) |
-| [DEV-010](DEV-010-hesap-eposta-markasi.md) | E-posta markası | Firebase şablon düzenleme engeli; ayar değişmedi |
-| [DEV-011](DEV-011-ogretmen-pdd-uyarlamasi.md) | Öğretmen örneği inceleme/PDD uyarlaması | [Belge kontrolü](../dogrulama/DEV-011.md); uygulama kodu değişmedi |
+### Her adım için ortak talimat
 
-[DEV-012](DEV-012-geriye-donuk-belgeleri-tamamlama.md): Eski Flutter/Swift kapsamının geriye dönük ayrıntılı belgeleri tamamlandı; [kontrol](../dogrulama/DEV-012.md). Güncel kümeler 14 / alt prompt 32 / AC 51. Eski gerçek görevler korunur.
+~~~text
+EvOrtak için yalnız seçili P-EV adımını uygula. Önce ilgili gereksinimi, bağımlılığı,
+girdiyi ve beklenen ölçülebilir sonucu yaz. Eksik ürün kararı varsa belirt.
+Türkçe arayüz, Flutter/Dart, MVVM ve Repository kullan. İş kuralını widget'a taşıma.
+Kişisel ve ortak alanı ayır. İzinleri backend'de de doğrula. Bozuk veriyi boş sayma.
+Önceki çıktıyı koru. Yeni kodu incele, olumlu ve ret senaryolarını test et.
+Değişen dosya, test, komut, sonuç ve çalışmayan kontrolleri ayrı yaz.
+Gerçek hesap, üretim verisi, servis yayını veya ücretli kurulum kullanma.
+~~~
 
-[DEV-013](DEV-013-flutter-pdd-tam-denetim.md): bütün belgeler ilk şart/örnek/proje kurallarıyla denetlendi; Flutter başlangıçtan tam geliştirilebilir sözleşmelere uzlaştırıldı. Güncel 15 küme/43 prompt/73 AC ve tekil kanıtlar; [doğrulama](../dogrulama/DEV-013.md). Önceki satırların sayıları kendi aşamalarının tarihsel özetidir.
+### Boş projeden uygulama sırası
 
-[DEV-014](DEV-014-ev-davet-aktarimi.md): dokuz hesap testi kullanıcı kabulü; ev/davet Flutter implementasyonu, koddan önce EV-15 sözleşmesi. [Gerçek doğrulama](../dogrulama/DEV-014.md): 71 Flutter testi ve 52 demo rules kontrolü; canlı kurulum/yayın/kabul ayrı. Güncel toplam 16 küme / 49 prompt / 83 AC.
+1. **Temel** · EV-00 → EV-02 → EV-03 → P-EV-01.1. Sadece mevcut kişisel bağımlılıkları bağla.
+2. **Kişisel ekranlar** · EV-04 → EV-05 → EV-06. Görsel dil için BAGLAM ölçüleri yeterli.
+3. **Hesap ve ev** · EV-07 → P-EV-01.2 → EV-08 → EV-25 → EV-15 → EV-16. Hesap değişiminde açık formları tekrar denetle.
+4. **Ortak listeler** · EV-17 → EV-18 → EV-19 → EV-20 → EV-21 → EV-22 → EV-23 → EV-24 → EV-26 → EV-27 → EV-49.
+5. **Görev ve gider** · EV-28 → EV-29 → EV-30 → EV-31 → EV-33 → EV-34 → EV-35. Tamamlama ve geri alma ile geçmişi atomik bağla. EV-31.5 içindeki belgeyi EV-45'e bırak.
+6. **Bildirim ve yönetim** · EV-36 → EV-37 → EV-38 → EV-39 → EV-40 → EV-41. Bildirimi kaynak işlemiyle birlikte yaz. V1 geçişini sentetik veriyle sına.
+7. **Son görünüm ve belge** · EV-42 → EV-43 → EV-44 → EV-45 → EV-46 → EV-47 → EV-48. Arşivde belge okumasını bağla. EV-49 testlerini tekrar çalıştır.
+8. **Kontrol** · EV-10 her aşamada ve finalde uygulanır. Sonuçları kendi koşumuna göre kaydet.
+
+EV-09 ve EV-11 taslak, EV-12…14 geçmiş referansı, EV-32 ara plandır. Bunları kod üretiminde atla. Bu sıra ürünün bağımlılıklarına göre sonradan hazırlanmıştır. Gerçek tarih sırası için DEV girdilerini izle.
+
+## Özellik, çıktı ve doğrulama dizini
+
+50 küme, 188 özgün P ve 333 kabul ölçütü bulunur. [51 DEV girdisi](kayitlar/README.md) kullanılan talimatları korur. [Adım ve ölçüt bazında iz](../teslim-belgeleri/08-izlenebilirlik.md) kontrolleri gösterir.
+
+| Küme | Kullanım | Çıktı örneği | Kontrol örneği | Aşama |
+|---|---|---|---|---|
+| [EV-00 — Flutter projesini başlangıçtan kurma](00-flutter-proje-baslangici.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [pubspec.yaml](../../pubspec.yaml), [Info.plist](../../ios/Runner/Info.plist) | Belge incelemesi | [DEV-001](../dogrulama/DEV-001.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-01 — Mimari ve başlangıç](01-mimari.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [main.dart](../../lib/main.dart), [personal_workspace.dart](../../lib/app/personal_workspace.dart) | [firebase_startup_test.dart 10](../../test/firebase_startup_test.dart#L10) | [DEV-001](../dogrulama/DEV-001.md) · [DEV-008](../dogrulama/DEV-008.md) · [DEV-009](../dogrulama/DEV-009.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-02 — Görev modeli, tekrar ve dönüşüm](02-gorev-domain.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [home_task.dart](../../lib/features/tasks/domain/home_task.dart) | [view_models_test.dart 39](../../test/view_models_test.dart#L39) | [DEV-001](../dogrulama/DEV-001.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-03 — Yerel kalıcılık ve kaynak izolasyonu](03-yerel-veri.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [json_file_repository.dart](../../lib/core/data/json_file_repository.dart) | [local_repository_test.dart 22](../../test/local_repository_test.dart#L22) | [DEV-001](../dogrulama/DEV-001.md) · [DEV-009](../dogrulama/DEV-009.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-04 — Kişisel görev ekranı ve editörü](04-gorev-arayuzu.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [task_editor.dart](../../lib/features/tasks/presentation/task_editor.dart), [task_view_model.dart](../../lib/features/tasks/application/task_view_model.dart) | [personal_flows_test.dart 73](../../test/personal_flows_test.dart#L73) | [DEV-001](../dogrulama/DEV-001.md) · [DEV-002](../dogrulama/DEV-002.md) · [DEV-003](../dogrulama/DEV-003.md) · [DEV-004](../dogrulama/DEV-004.md) · [DEV-005](../dogrulama/DEV-005.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-05 — Kişisel alışveriş](05-alisveris.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [shopping_view_model.dart](../../lib/features/shopping/application/shopping_view_model.dart), [shopping_page.dart](../../lib/features/shopping/presentation/shopping_page.dart) | [view_models_test.dart 70](../../test/view_models_test.dart#L70) | [DEV-001](../dogrulama/DEV-001.md) · [DEV-005](../dogrulama/DEV-005.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-06 — Görsel dil ve navigasyon](06-gorsel-uyum.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [swift_style.dart](../../lib/app/swift_style.dart), [evortak_app.dart](../../lib/app/evortak_app.dart) | [personal_flows_test.dart 148](../../test/personal_flows_test.dart#L148) | [DEV-002](../dogrulama/DEV-002.md) · [DEV-004](../dogrulama/DEV-004.md) · [DEV-005](../dogrulama/DEV-005.md) · [DEV-009](../dogrulama/DEV-009.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-07 — Ayrı Firebase ortamı ve iOS çalışma zamanı](07-firebase-ortami.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [firebase_runtime.dart](../../lib/core/data/firebase_runtime.dart) | [firebase_startup_test.dart 25](../../test/firebase_startup_test.dart#L25) | [DEV-006](../dogrulama/DEV-006.md) · [DEV-007](../dogrulama/DEV-007.md) · [DEV-008](../dogrulama/DEV-008.md) · [DEV-009](../dogrulama/DEV-009.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-08 — Hesap, doğrulama ve oturum](08-hesap.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [account.dart](../../lib/features/account/domain/account.dart), [auth_repository.dart](../../lib/features/account/domain/auth_repository.dart) | [account_view_model_test.dart 24](../../test/account_view_model_test.dart#L24) | [DEV-009](../dogrulama/DEV-009.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-09 — Ev, davet ve online veri tasarımı](09-ev-backend.md) | Taslak. Uygulama adımı olarak çalıştırılmaz. | Uygulanmaz | Belge incelemesi | [DEV-011](../dogrulama/DEV-011.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-10 — Test, kanıt ve izlenebilirlik](10-test-kalite.md) | Sonradan düzenlenmiş sözleşme. İlk kullanılan girdiler DEV kayıtlarında. | [09-dogrulama-ve-calistirma.md](../teslim-belgeleri/09-dogrulama-ve-calistirma.md) | Belge incelemesi | [DEV-011](../dogrulama/DEV-011.md) · [DEV-012](../dogrulama/DEV-012.md) · [DEV-013](../dogrulama/DEV-013.md) · [DEV-018](../dogrulama/DEV-018.md) |
+| [EV-11 — E-posta marka düzenlemesi](11-eposta-markasi.md) | Taslak. Uygulama adımı olarak çalıştırılmaz. | Uygulanmaz | Belge incelemesi | [DEV-010 (girdi)](kayitlar/DEV-010-hesap-eposta-markasi.md) |
+| [EV-12 — Swift ev/davet referansını yeniden oluşturma](12-swift-ev-davet.md) | Yardımcı geçmiş referansı. Flutter üretiminde atlanır. | Uygulanmaz | Belge incelemesi | [DEV-012](../dogrulama/DEV-012.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-13 — Swift ortak veri ve sıra referansını yeniden oluşturma](13-swift-ortak-veri.md) | Yardımcı geçmiş referansı. Flutter üretiminde atlanır. | Uygulanmaz | Belge incelemesi | [DEV-012](../dogrulama/DEV-012.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-14 — Swift yerel hatırlatma referansını yeniden oluşturma](14-swift-hatirlatma.md) | Yardımcı geçmiş referansı. Flutter üretiminde atlanır. | Uygulanmaz | Belge incelemesi | [DEV-012](../dogrulama/DEV-012.md) · [DEV-013](../dogrulama/DEV-013.md) |
+| [EV-15 — Flutter ev ve davet implementasyonu](15-ev-davet-flutter.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [household.dart](../../lib/features/household/domain/household.dart), [household_repository.dart](../../lib/features/household/domain/household_repository.dart) | [household_domain_test.dart:6](../../test/household_domain_test.dart#L6) | [DEV-014](../dogrulama/DEV-014.md) · [DEV-015](../dogrulama/DEV-015.md) |
+| [EV-16 — Ev yönetimi ve kararlı yenileme](16-ev-yonetimi-ve-yenileme.md) | DEV-017 kapsamı sonradan DEV-018 ile küçük adımlara ayrıldı. | [household_view_model.dart](../../lib/features/household/application/household_view_model.dart), [request_deadline.dart](../../lib/core/data/request_deadline.dart) | [household_management_test.dart:13](../../test/household_management_test.dart#L13) | [DEV-016](../dogrulama/DEV-016.md) · [DEV-017](../dogrulama/DEV-017.md) · [DEV-018](../dogrulama/DEV-018.md) |
+| [EV-17 — Ortak alışveriş](17-ortak-alisveris.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [shared_shopping.dart](../../lib/features/shopping/domain/shared_shopping.dart) | [shared_shopping_test.dart:66](../../test/shared_shopping_test.dart#L66) | [DEV-019](../dogrulama/DEV-019.md) |
+| [EV-18 — Ortak görev temeli](18-ortak-gorev-temeli.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [shared_task_rules.dart](../../lib/features/tasks/domain/shared_task_rules.dart), [task_view_model.dart](../../lib/features/tasks/application/task_view_model.dart) | [shared_task_test.dart:63](../../test/shared_task_test.dart#L63) | [DEV-020](../dogrulama/DEV-020.md) |
+| [EV-19 — Görev atama ve üstlenme](19-gorev-atama-ustlenme.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [task_rules.dart](../../lib/features/tasks/domain/task_rules.dart), [task_view_model.dart](../../lib/features/tasks/application/task_view_model.dart) | [task_participation_test.dart:45](../../test/task_participation_test.dart#L45) | [DEV-021](../dogrulama/DEV-021.md) |
+| [EV-20 — Offline kuyruğun toparlanması](20-offline-kuyruk-toparlanma.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [record_view_model.dart](../../lib/core/application/record_view_model.dart) | [offline_recovery_test.dart:57](../../test/offline_recovery_test.dart#L57) | [DEV-022](../dogrulama/DEV-022.md) |
+| [EV-21 — Ortak görev günlük/haftalık tekrar](21-ortak-gorev-tekrari.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [task_rules.dart](../../lib/features/tasks/domain/task_rules.dart), [shared_task_rules.dart](../../lib/features/tasks/domain/shared_task_rules.dart) | [shared_task_repeat_test.dart:35](../../test/shared_task_repeat_test.dart#L35) | [DEV-023](../dogrulama/DEV-023.md) |
+| [EV-22 — Otomatik bekleyen kuyruk toparlanması](22-otomatik-yeniden-baglanti.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [network_recovery_coordinator.dart](../../lib/app/network_recovery_coordinator.dart), [record_view_model.dart](../../lib/core/application/record_view_model.dart) | [automatic_recovery_test.dart:23](../../test/automatic_recovery_test.dart#L23) | [DEV-024](../dogrulama/DEV-024.md) |
+| [EV-23 — Dönüşümlü görev sırası](23-donusumlu-gorev-sirasi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [task_rules.dart](../../lib/features/tasks/domain/task_rules.dart), [home_task.dart](../../lib/features/tasks/domain/home_task.dart) | [task_rotation_test.dart:44](../../test/task_rotation_test.dart#L44) | [DEV-025](../dogrulama/DEV-025.md) |
+| [EV-24 — Ayrılan ev üyesi için görev uyarısı ve düzeltme](24-ayrilan-uye-gorev-uyarisi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [task_view_model.dart](../../lib/features/tasks/application/task_view_model.dart), [task_rules.dart](../../lib/features/tasks/domain/task_rules.dart) | [departed_task_member_test.dart:41](../../test/departed_task_member_test.dart#L41) | [DEV-026](../dogrulama/DEV-026.md) |
+| [EV-25 — Hesabım ad soyad](25-hesap-ad-soyad.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [account.dart](../../lib/features/account/domain/account.dart), [firebase_auth_repository.dart](../../lib/features/account/data/firebase_auth_repository.dart) | [account_name_test.dart:79](../../test/account_name_test.dart#L79) | [DEV-027](../dogrulama/DEV-027.md) |
+| [EV-26 — Ortak alışverişi üstlenme](26-alisveris-ustlenme.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [shopping_rules.dart](../../lib/features/shopping/domain/shopping_rules.dart), [shopping_view_model.dart](../../lib/features/shopping/application/shopping_view_model.dart) | [shopping_participation_test.dart:23](../../test/shopping_participation_test.dart#L23) | [DEV-028](../dogrulama/DEV-028.md) |
+| [EV-27 — Ayrılan üyelerin açık görevlerini toplu düzenleme](27-ayrilan-uye-toplu-gorev-duzenleme.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [departed_task_repair.dart](../../lib/features/tasks/domain/departed_task_repair.dart) | [bulk_task_repair_test.dart:85](../../test/bulk_task_repair_test.dart#L85) | [DEV-029](../dogrulama/DEV-029.md) |
+| [EV-28 — Cihazda görev hatırlatmaları](28-gorev-hatirlatmalari.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [task_reminder_plan.dart](../../lib/features/reminders/domain/task_reminder_plan.dart) | [task_reminders_test.dart 107](../../test/task_reminders_test.dart#L107) | [DEV-030](../dogrulama/DEV-030.md) |
+| [EV-29 — Masraf paylaştırma önizlemesi](29-masraf-paylastirma.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [expense_split.dart](../../lib/features/expenses/domain/expense_split.dart) | [expense_planner_test.dart 64](../../test/expense_planner_test.dart#L64) | [DEV-031](../dogrulama/DEV-031.md) |
+| [EV-30 — Prototip referansıyla Masraflar sekmesi](30-masraflar-sekmesi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [evortak_app.dart](../../lib/app/evortak_app.dart), [expenses_page.dart](../../lib/features/expenses/presentation/expenses_page.dart) | [expenses_tab_test.dart 96](../../test/expenses_tab_test.dart#L96) | [DEV-032](../dogrulama/DEV-032.md) |
+| [EV-31 — Masraflar tam modül sözleşmesi](31-masraflar-tam-modul.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [payment_ledger.dart](../../lib/features/expenses/domain/payment_ledger.dart) | [payment_ledger_test.dart 20](../../test/payment_ledger_test.dart#L20) | [DEV-033](../dogrulama/DEV-033.md) |
+| [EV-32 — HTML referansıyla kalan ürün ve 15+15 planı](32-prototip-kalan-plan.md) | Ara plan. Güncel envanter 04 ve 05 belgelerinde. | Uygulanmaz | Belge incelemesi | [DEV-034](../dogrulama/DEV-034.md) |
+| [EV-33 — Finans nedeniyle reddedilen ev işlemini açık göster](33-finans-ayrilma-hata-bildirimi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [household_view_model.dart](../../lib/features/household/application/household_view_model.dart) | [household_finance_feedback_test.dart:215](../../test/household_finance_feedback_test.dart#L215) | [DEV-035](../dogrulama/DEV-035.md) |
+| [EV-34 — Görev ayrıntısı ve gerçek gerçekleşme geçmişi](34-gorev-ayrintisi-gecmis.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [task_completion.dart](../../lib/features/tasks/domain/task_completion.dart) | [task_history_detail_test.dart:140](../../test/task_history_detail_test.dart#L140) | [DEV-036](../dogrulama/DEV-036.md) |
+| [EV-35 — Görev tamamlama gerçek istek düzeltmesi](35-gorev-gercek-istek-duzeltmesi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [task_wire_backend_test.dart](../../test/task_wire_backend_test.dart) | [task_wire_backend_test.dart:148](../../test/task_wire_backend_test.dart#L148) | [DEV-037](../dogrulama/DEV-037.md) |
+| [EV-36 — Bildirim merkezi ve hesaba bağlı tercihler](36-bildirim-merkezi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [notification_models.dart](../../lib/features/notifications/domain/notification_models.dart), [notification_plan.dart](../../lib/features/notifications/domain/notification_plan.dart) | [notification_test.dart:110](../../test/notification_test.dart#L110) | [DEV-038](../dogrulama/DEV-038.md) |
+| [EV-37 — Hesap ve bildirim girişinin UI düzeltmesi](37-hesap-bildirim-ui.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [account_page.dart](../../lib/features/account/presentation/account_page.dart) | [account_name_test.dart:41](../../test/account_name_test.dart#L41) | [DEV-039](../dogrulama/DEV-039.md) |
+| [EV-38 — Karşılıklı yönetici devri](38-karsilikli-yonetici-devri.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [admin_transfer.dart](../../lib/features/admin_transfers/domain/admin_transfer.dart) | [admin_transfer_test.dart:266](../../test/admin_transfer_test.dart#L266) | [DEV-040](../dogrulama/DEV-040.md) |
+| [EV-39 — Kalan finans tek modül](39-finans-v2.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [finance_lifecycle.dart](../../lib/features/expenses/domain/finance_lifecycle.dart), [finance_record.dart](../../lib/features/expenses/domain/finance_record.dart) | [finance_v2_test.dart:76](../../test/finance_v2_test.dart#L76) | [DEV-041](../dogrulama/DEV-041.md) |
+| [EV-40 — Finans ve bildirim sadeliği](40-finans-bildirim-ui.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [expenses_page.dart](../../lib/features/expenses/presentation/expenses_page.dart), [finance_panel.dart](../../lib/features/expenses/presentation/finance_panel.dart) | [finance_module_test.dart 606](../../test/finance_module_test.dart#L606) | [DEV-042](../dogrulama/DEV-042.md) |
+| [EV-41 — Son üyeye salt okunur ev arşivi](41-ev-arsivi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [home_archive.dart](../../lib/features/archives/domain/home_archive.dart) | [home_archive_test.dart:66](../../test/home_archive_test.dart#L66) | [DEV-043](../dogrulama/DEV-043.md) |
+| [EV-42 — Genel UI ve kullanıcı deneyimi](42-genel-ui-deneyimi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [swift_style.dart](../../lib/app/swift_style.dart), [experience_widgets.dart](../../lib/core/presentation/experience_widgets.dart) | [experience_ui_test.dart:28](../../test/experience_ui_test.dart#L28) | [DEV-044](../dogrulama/DEV-044.md) |
+| [EV-43 — Evim ve Hesabım bilgi düzeni](43-evim-hesabim-duzeni.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [household_page.dart](../../lib/features/household/presentation/household_page.dart), [household_section_page.dart](../../lib/features/household/presentation/household_section_page.dart) | [home_sections_ui_test.dart:43](../../test/home_sections_ui_test.dart#L43) | [DEV-045](../dogrulama/DEV-045.md) |
+| [EV-44 — Finans filtreleri ve ayrıntı okunaklılığı](44-filtre-ayrinti-ui.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [sheet_choice_field.dart](../../lib/core/presentation/sheet_choice_field.dart), [finance_lifecycle_panel.dart](../../lib/features/expenses/presentation/finance_lifecycle_panel.dart) | [detail_ui_test.dart:50](../../test/detail_ui_test.dart#L50) | [DEV-046](../dogrulama/DEV-046.md) |
+| [EV-45 — Masrafa özel fiş eki](45-gider-fisi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [expense_receipt.dart](../../lib/features/receipts/domain/expense_receipt.dart), [firestore.rules 29](../../firebase/firestore.rules#L29) | [receipt_module_test.dart 153](../../test/receipt_module_test.dart#L153) | [DEV-047](../dogrulama/DEV-047.md) |
+| [EV-46 — Fişi görünür ve kolay erişilir yap](46-fis-gorunurlugu.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [expense_detail_page.dart](../../lib/features/expenses/presentation/expense_detail_page.dart), [receipt_panel.dart](../../lib/features/receipts/presentation/receipt_panel.dart) | [receipt_visibility_test.dart 63](../../test/receipt_visibility_test.dart#L63) | [DEV-048](../dogrulama/DEV-048.md) |
+| [EV-47 — Fiş/fatura/belge ve tam ekran inceleme](47-masraf-belgesi.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [expense_receipt.dart](../../lib/features/receipts/domain/expense_receipt.dart), [gallery_receipt_picker.dart](../../lib/features/receipts/data/gallery_receipt_picker.dart) | [expense_document_test.dart 56](../../test/expense_document_test.dart#L56) | [DEV-049](../dogrulama/DEV-049.md) |
+| [EV-48 — Belge kaldırma onayının uygulamayla tutarlılığı](48-belge-kaldirma-ui.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [receipt_panel.dart](../../lib/features/receipts/presentation/receipt_panel.dart) | [receipt_module_test.dart 257](../../test/receipt_module_test.dart#L257) | [DEV-050](../dogrulama/DEV-050.md) |
+| [EV-49 v1.0 — Çakışan yazı sonrasında canlı listenin toparlanması](49-eszamanli-liste-toparlanma.md) | Geliştirme kaydı. Sürüm ve kapsam için bağlı DEV girdisini oku. | [record_view_model.dart](../../lib/core/application/record_view_model.dart), [record_stream_recovery_test.dart](../../test/record_stream_recovery_test.dart) | [record_stream_recovery_test.dart:114](../../test/record_stream_recovery_test.dart#L114) | [DEV-051](../dogrulama/DEV-051.md) |
+
+[Yeni özellik şablonu](SABLON.md) · [Yeni girdi şablonu](kayitlar/SABLON.md)
 
 
-[DEV-015](DEV-015-firestore-frankfurt-yayini.md): kullanıcı onayıyla Frankfurt ücretsiz default Firestore kurulum ve ev/davet rules yayını; [gerçek sonuç](../dogrulama/DEV-015.md). Billing kapalı, ücretsiz kota etkin, yayın kaynağı aynı, kimliksiz okuma 403. Canlı iki hesap kabulü bekliyor.
+## Güncel kullanım / okuma eki · Tarih sınırı
 
-[DEV-016](DEV-016-ev-yonetimi-duzeltmeleri.md): kullanıcı ad titremesi/offline retry bulguları; owner ev kapatma/üye çıkarma/pasif davet geçmişi yönetimi. [80 Flutter / 89 rules kontrolü ve native/yayın sonucu](../dogrulama/DEV-016.md). Güncel 17 küme / 53 prompt / 90 AC; kullanıcı tekrar kabulü bekliyor.
-
-[DEV-017](DEV-017-uye-satiri-ve-ayrilma.md): kişi adının yanında çıkarma ve sıradan üyenin gönüllü ayrılması; [84 Flutter / 114 demo kontrolü, normal iOS ve yayın sonucu](../dogrulama/DEV-017.md). Yönetici devri/sahipsiz ev yok; kişisel veri korundu. Güncel 17 küme / 54 prompt / 93 AC.
-
-
-[DEV-018](DEV-018-detayli-sart-ve-pdd-denetimi.md): özgün şart/örnek/kod/kanıt ayrıntılı denetimi ve belge tutarsızlıklarının giderilmesi; [gerçek sonuç](../dogrulama/DEV-018.md). Güncel 17 küme/58 küçük prompt/93 AC, 39 lib/84 test ve 114 demo kontrolü; uygulama davranışı/eski DEV kayıtları değişmedi.
-
-[DEV-019](DEV-019-ortak-alisveris.md): son hedefli ev kabulü ve yeni ortak alışveriş dilimi; [sonuç](../dogrulama/DEV-019.md). EV-17 v1.0 koddan önce; 18 küme/63 prompt/99 AC. Kişisel JSON korunur; ortak görev/finans sonraki dilimdir.
-
-
-[DEV-020](DEV-020-ortak-gorev-temeli.md): tek seferlik ortak görev CRUD/gerçek yapan/geri alma; ortak revision ve workspace altyapısını alışverişle yeniden kullanma. Koddan önce EV-18 v1.0; [gerçek sonuç](../dogrulama/DEV-020.md), [manuel liste](../dogrulama/ORTAK-GOREV-MANUEL-TESTLER.md). 19 küme/68 prompt/106 AC.
-
-
-[DEV-021](DEV-021-gorev-atama-ustlenme.md): görev sorumlusu, self claim/release, gerçek yapan ve eski belge okuma; [gerçek sonuç](../dogrulama/DEV-021.md). EV-19 v1.0 koddan önce; 20 küme/73 prompt/113 AC.
-
-[DEV-022](DEV-022-offline-kuyruk-toparlanma.md): manuel atama 9 hatası, pending yazıda etkisiz yenilemenin düzeltilmesi, sınırlı toparlama ve iOS ağ geri gelişi. [Gerçek sonuç](../dogrulama/DEV-022.md); 21 küme/77 prompt/119 AC. Kullanıcı yeniden kabulü ayrı bekler.
-
-[DEV-023](DEV-023-ortak-gorev-tekrari.md): ortak günlük/haftalık tek successor, reciprocal zincir ve atomik undo/delete; [gerçek sonuç](../dogrulama/DEV-023.md). 130 Flutter/259 demo, native doğrulandı; açık kullanıcı onayıyla canlı yayın/güncelleme tamamlandı. 22/81/126.
-
-[DEV-024](DEV-024-otomatik-yeniden-baglanti.md): ortak tekrar kullanıcı 1–7 geçti/8 bekliyor kaydı; internet geri gelince mevcut kuyruğun otomatik ve sınırlı aralıklarla toparlanması. [Gerçek sonuç](../dogrulama/DEV-024.md), 23/84/131; yeni otomatik radyo kabulü ayrı bekler.
-
-[DEV-025](DEV-025-donusumlu-gorev-sirasi.md): planlanan sıra/gerçek yapan ayrımı, aktif order ve atomik successor/undo; [hedefli kanıt](../dogrulama/DEV-025.md). Tam uygulama regresyonu açılmadı; canlı yayın/güncelleme açık onayla tamam, yeni manuel kabul ayrı. 24/88/138.
-
-[DEV-026](DEV-026-ayrilan-uye-gorev-uyarisi.md): ayrılan sorumlu/sıra üyesi için canlı uyarı ve mevcut editöre doğrudan düzeltme; [hedefli sonuç](../dogrulama/DEV-026.md). 25/91/143, yeni production yayını yok.
-
-[DEV-027](DEV-027-hesap-ad-soyad.md): Hesabım profil adı, güvenli mevcut UID Auth update ve form; [hedefli sonuç](../dogrulama/DEV-027.md). 26/94/148. Rules yayını yok, yeni manuel profil kabulü ayrı.
-
-[DEV-028](DEV-028-alisveris-ustlenme.md): UR-06/K-06-03 self claim/release, isim etiketi ve güvenli purchase/reset; [30 hedefli Flutter/34 shopping-only demo ve yayın durumu](../dogrulama/DEV-028.md). 27/97/153; yeni manuel kabul ayrı.
-
-[DEV-029](DEV-029-ayrilan-uye-toplu-gorev-duzenleme.md): önizleme/Uygula toplu açık görev düzeltme; [38 hedefli Flutter/18 bulk-only demo ve native/manuel durumu](../dogrulama/DEV-029.md). Rules yayını yok; 28/100/159.
-
-
-[DEV-030](DEV-030-gorev-hatirlatmalari.md): yerel iOS görev hatırlatmaları; [hedefli kanıt/native ve manuel sınır](../dogrulama/DEV-030.md). 29/103/165; rules yayını yok.
-
-
-[DEV-031](DEV-031-masraf-paylastirma.md): onaylı kuruş sırası, eşit/özel masraf önizlemesi; [28 hedefli kontrol ve native/manuel sınır](../dogrulama/DEV-031.md). 30/106/171.
-
-
-[DEV-032](DEV-032-masraflar-sekmesi.md): HTML referansından Masraflar sekmesi; [11 hedefli kontrol](../dogrulama/DEV-032.md). 31/108/175.
-
-
-[DEV-033](DEV-033-masraflar-tam-modul.md): tam modül görevi; [EV-31 ve gerçek bekleyenler](../dogrulama/DEV-033.md). 32/114/187; fiş hariç modülün son gerçek kanıtı DEV-033 sonucundadır.
-
-[DEV-034](DEV-034-prototip-kalan-plan.md) kalan planı güncelledi; [DEV-035](DEV-035-finans-ayrilma-hata-bildirimi.md) finans ret uyarısını tamamladı. [DEV-036](DEV-036-gorev-ayrintisi-gecmis.md) görev ayrıntısı ve gerçek geçmiş modülünü uyguladı; [sonuç ve manuel bekleyenler](../dogrulama/DEV-036.md). Güncel 35/126/205; gerçek 8/12, sonraki modül yok.
-
-[DEV-037](DEV-037-gorev-gercek-istek-duzeltmesi.md), [EV-35](kumeler/35-gorev-gercek-istek-duzeltmesi.md): koddan önce 3 prompt/4 AC; gerçek batch/rules sınır düzeltmesi. Güncel **36/129/209**; [kanıt ve açık kaybolma](../dogrulama/DEV-037.md).
-
-[DEV-038](DEV-038-bildirim-merkezi.md), [EV-36 v1.1](kumeler/36-bildirim-merkezi.md): 6 prompt/12 AC; alıcıya özel atomik uygulama içi olay, hesap görünürlük tercihi ve yetkili link. Güncel **37/135/221**, gerçek 10/13; [sonuç/manuel bekleyenler](../dogrulama/DEV-038.md).
-
-[DEV-039](DEV-039-hesap-bildirim-ui.md), [EV-37](kumeler/37-hesap-bildirim-ui.md): kullanıcının üç UI iyileştirmesi; 3 prompt/5 AC. Güncel **38/138/226**; 10/13 değişmedi. [Gerçek hedefli sonuç](../dogrulama/DEV-039.md).
-
-DEV-040: [EV-38 v1.1](kumeler/38-karsilikli-yonetici-devri.md), altı prompt/on iki AC koddan önce; karşılıklı atomik devir, eski davet dönemi ve gerçek E14. Güncel **39 küme/144 prompt/238 AC; 11/14**. [Gerçek kanıt](../dogrulama/DEV-040.md); manuel kabul bekliyor.
-
-DEV-041: [EV-39 v1.2](kumeler/39-finans-v2.md), koddan önce 7 prompt/18 AC. Canonical finans/göç/şablon ve gerçek sınır testleri; güncel **40 küme/151 prompt/256 AC**, 14/14. [Gerçek sonuç](../dogrulama/DEV-041.md), kullanıcı kabulü bekler.
-
-DEV-042: [EV-40](kumeler/40-finans-bildirim-ui.md) koddan önce 4 prompt/5 AC; güncel 41/155/261. [Hedefli UI sonucu](../dogrulama/DEV-042.md).
-
-DEV-043: [EV-41 v1.1](kumeler/41-ev-arsivi.md), koddan önce 5 prompt/10 AC; güncel **42/160/271**. [Gerçek testler ve açık onaylı canlı yayın](../dogrulama/DEV-043.md); manuel sonra beklenir.
-
-DEV-044: [EV-42](kumeler/42-genel-ui-deneyimi.md) koddan önce5 prompt/10 AC; genel UI ve gezinme. Güncel43/165/281;15/15 aynı. [Gerçek sonuç](../dogrulama/DEV-044.md).
-
-DEV-045: [EV-43](kumeler/43-evim-hesabim-duzeni.md), koddan önce3P/6AC;44/168/287, teknik15/15 aynı. [Sonuç](../dogrulama/DEV-045.md).
-
-DEV-046: [EV-44](kumeler/44-filtre-ayrinti-ui.md) koddan önce4P/8AC; güncel45/172/295,15/15 aynı. [Gerçek sonuç](../dogrulama/DEV-046.md).
+EV-39…49 ve bunlara karşılık gelen DEV-041…051 için **Özgün girdide açık takvim tarihi belirtilmemiştir**. Sürüm ve işlem sırası beyanlarını koru. [DEV-041 sonucu](../dogrulama/DEV-041.md#L3) 23 Aralık 2026 tarihini, [DEV-047 sonucu](../dogrulama/DEV-047.md#L3) 25 Aralık 2026 canlı API kontrolünü kaydeder. Bunlardan prompt hazırlanma tarihi çıkarma.

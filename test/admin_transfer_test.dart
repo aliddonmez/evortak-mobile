@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/cupertino.dart' show CupertinoButton;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:evortak_mobile/features/admin_transfers/domain/admin_transfer.dart';
@@ -219,17 +220,24 @@ void main() {
         ),
       );
       await t.pumpAndSettle();
+      final settings = find.text('Ev ayarları');
       await t.scrollUntilVisible(
-        find.text('Yönetici devri'),
+        settings,
         250,
         scrollable: find.byType(Scrollable).first,
       );
-      await t.ensureVisible(find.text('Yönetici devri'));
       await t.pumpAndSettle();
-      await t.tap(find.text('Yönetici devri'));
+      await t.tap(settings);
+      await t.pumpAndSettle();
+      final transfer = find.widgetWithText(CupertinoButton, 'Yönetici devri');
+      await t.ensureVisible(transfer);
+      await t.pumpAndSettle();
+      await t.tap(transfer);
       await t.pumpAndSettle();
       expect(find.byType(AdminTransferPage), findsOneWidget);
       expect(requestedHome, 'home');
+      await t.pageBack();
+      await t.pumpAndSettle();
       await t.pageBack();
       await t.pumpAndSettle();
       final listsBefore = (invitations.repository as FakeInvitations).lists;

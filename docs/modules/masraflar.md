@@ -1,6 +1,8 @@
 # Masraflar — gider, fatura ve karşılıklı ödeme
 
-DEV-033 · [EV-31 v1.2](../prompts/kumeler/31-masraflar-tam-modul.md), UR-07/08/10/11/12 alt kapsamı. Kullanıcı ilk iki finans politikasını onayladı; kart/Blaze açılmayacak, **UR-09 fiş yükleme bu sürümde ertelendi**. Bu erteleme öğretmenin nihai şartını kaldırmaz. [Gerçek sonuç](../dogrulama/DEV-033.md), [tek manuel paket](../dogrulama/MASRAFLAR-MANUEL-TESTLER.md).
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+
+DEV-033 · [EV-31 v1.2](../prompts/31-masraflar-tam-modul.md), UR-07/08/10/11/12 alt kapsamı. Kullanıcı ilk iki finans politikasını onayladı; kart/Blaze açılmayacak, **UR-09 fiş yükleme bu sürümde ertelendi**. Bu erteleme öğretmenin nihai şartını kaldırmaz. [Gerçek sonuç](../dogrulama/DEV-033.md), [tek manuel paket](../dogrulama/MASRAFLAR-MANUEL-TESTLER.md).
 
 ## Kullanıcı akışı ve yetki
 

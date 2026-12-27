@@ -1,5 +1,7 @@
 # EvOrtak — Kalıcılık ve hesap kaynağı
 
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+
 Sürüm: 1.0 · 18 Aralık 2026 · Mevcut koddan geriye dönük tamamlanmış modül sözleşmesi. UR-01/04/06; EV-03.
 
 ## Repository ve zarf
@@ -34,7 +36,7 @@ Application support kökü altında guest/tasks-v1.json ve guest/shopping-v1.jso
 
 ## Kabul ve çıktılar
 
-[JSON repository](../../lib/core/data/json_file_repository.dart), [RecordViewModel](../../lib/core/application/record_view_model.dart), [PersonalWorkspace](../../lib/app/personal_workspace.dart), [SessionApp](../../lib/app/session_app.dart). AC-EV-03.1…7; gerçek dosya/yedek/bozuk sürüm/A-B-guest testleri [eşleştirmede](../PDD-ESLESTIRME.md). Son önceki 52 test DEV-009 kanıtıdır. Bulut eşitleme ve Firestore Security Rules bu modülün mevcut garantisi değildir.
+[JSON repository](../../lib/core/data/json_file_repository.dart), [RecordViewModel](../../lib/core/application/record_view_model.dart), [PersonalWorkspace](../../lib/app/personal_workspace.dart), [SessionApp](../../lib/app/session_app.dart). AC-EV-03.1…7; gerçek dosya/yedek/bozuk sürüm/A-B-guest testleri [eşleştirmede](../onceki-belgeler/PDD-ESLESTIRME.md). Son önceki 52 test DEV-009 kanıtıdır. Bulut eşitleme ve Firestore Security Rules bu modülün mevcut garantisi değildir.
 
 
-[Veri modeli](../04-veri-modeli.md) · [Yetki](../06-yetkilendirme.md) · [Kabul matrisi](../KABUL-MATRISI.md) · [Belge kapsamı](../GERIYE-DONUK-TAMAMLAMA.md)
+[Veri modeli](../onceki-belgeler/04-veri-modeli.md) · [Yetki](../onceki-belgeler/06-yetkilendirme.md) · [Kabul matrisi](../onceki-belgeler/KABUL-MATRISI.md) · [Belge kapsamı](../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md)

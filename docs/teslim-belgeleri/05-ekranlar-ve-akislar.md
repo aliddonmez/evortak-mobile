@@ -1,28 +1,35 @@
 # EvOrtak — Ekranlar, gezinme ve UI/UX
 
+> Güncel teslim eki · Bu belgedeki yönlendirme ve açıklamalar sonradan düzenlendi. Özgün geliştirme girdileri [DEV dizininde](../prompts/kayitlar/README.md) korunur.
+
 ## Beş ana sekme
 
 Bugün → Alışveriş → Masraflar → Evim → Hesabım. IndexedStack seçili ekran/scroll durumunu korur. Hesap/ev değişimi eski alt rotaları kapatır. Alt seçim/onay, form varyantları ve belge zoom ayrı ekran sayılmaz.
 
 ## 15 ekran amacı
 
+**Güncel kullanım / okuma eki** · Envanter 15 farklı kullanıcı amacını sayar. E02 Görev ve E04 Ürün, [showModalBottomSheet](../../lib/app/swift_style.dart#L101) üzerinden açılan bağımsız veri giriş formlarıdır. Her biri doğrulama, kaydetme ve vazgeçme sorumluluğu taşır. Yeni/düzenle varyantları, onay panelleri, zoom ve rol farkları ek ekran sayılmaz. [Ev ayarları ve Ev davetleri](../../lib/features/household/presentation/household_page.dart#L507) ayrı rotalardır ve E06 kapsamında kalır.
+
+- **E14** · Evim → Ev ayarları → Yönetici devri.
+- **Yönetici** · Birden fazla üyede Evim → Ev ayarları → Evi sil. Son üye ve arşiv özelliği etkinse Evim → Ev ayarları → Evi arşivle. Açık finans kapanışı engeller.
+
 | Kimlik | Ekran | Giriş | İçerik ve eylemler | Prompt |
 |---|---|---|---|---|
-| E01 | Bugün | Alt sekme 1 | Alan segmenti, gerçek sayaç, yeni görev, tarih/sorumlu/sıra/üstlenme, ayrıntı, zil | [FL-06](prompts/06-gorev-domain-ve-form.md), [FL-07](prompts/07-ortak-feed-offline-ve-yaris.md) |
-| E02 | Görev formu | Yeni görev / Düzenle | Başlık, tarih/saat, tekrar, ortak sorumlu ve sıra; Vazgeç/Ekle/Kaydet | [FL-06](prompts/06-gorev-domain-ve-form.md) |
-| E03 | Alışveriş | Alt sekme 2 | Alan segmenti, miktar, alınacak/alınmış, claim, Yine lazım, menü | [FL-09](prompts/09-alisveris.md) |
-| E04 | Ürün formu | Yeni ürün / Düzenle | Ad/miktar, kaynak etiketi, doğrulama ve açık kaydet | [FL-09](prompts/09-alisveris.md) |
-| E05 | Hesabım | Alt sekme 5 | Giriş/kayıt, doğrulama, profil adı, tercihler, arşiv, cihaz, çıkış | [FL-03](prompts/03-hesap-ve-profil.md) |
-| E06 | Evim | Alt sekme 4 | Ev/rol özeti, üye listesi, görünen ad, davet/ayar alt rotaları | [FL-04](prompts/04-ev-ve-uyelik.md), [FL-05](prompts/05-davet-ve-baglanti.md) |
-| E07 | Cihaz hatırlatma ayarları | Bildirim merkezi→cihaz alarmları | Bu hesap/bu cihaz anahtarı, izin, durum, planlanan sayı | [FL-11](prompts/11-yerel-hatirlatmalar.md) |
-| E08 | Pay hesaplayıcı | Masraflar/Evim araç satırı | Toplam, katılımcılar, eşit/özel, Hesapla; kayıt oluşturmayan sonuç | [FL-12](prompts/12-para-ve-pay-onizlemesi.md) |
-| E09 | Masraflar | Alt sekme 3 | Borç/alacak, gider listesi, şablonlar, tek Kayıtlar, kişi/durum filtreleri | [FL-13](prompts/13-gider-backend-ve-ekranlar.md), [FL-14](prompts/14-odemeler-ve-duzeltmeler.md), [FL-16](prompts/16-aylik-fatura-sablonlari.md) |
-| E10 | Gider formu | Yeni masraf / Düzenle | Kategori/tutar/payer/katılımcı/pay/vade/aylık; önizleme, isteğe bağlı belge | [FL-13](prompts/13-gider-backend-ve-ekranlar.md), [FL-20](prompts/20-masraf-belgesi-ve-inceleme.md) |
-| E11 | Gider ayrıntısı | Gider veya ödeme bildirimi | Özet→Belge→bilgi/pay→taraf eylemleri→geçmiş | [FL-13](prompts/13-gider-backend-ve-ekranlar.md), [FL-14](prompts/14-odemeler-ve-duzeltmeler.md), [FL-20](prompts/20-masraf-belgesi-ve-inceleme.md) |
-| E12 | Görev ayrıntısı ve geçmiş | Görev Ayrıntılar / geçmiş girişi | Sorumluluk, plan, işlemler, gerçek gerçekleşme/geri alma | [FL-08](prompts/08-gorev-ayrintisi-ve-gecmis.md) |
-| E13 | Bildirim merkezi ve tercihleri | Bugün zil / Hesabım | Olaylar, okundu/gizle/kaynak, sayfalama, görünürlük, cihaz ayarı | [FL-17](prompts/17-bildirim-merkezi-ve-tercihler.md) |
-| E14 | Yönetici devri | Evim→Yönetici devri | Hedef, teklif, role bağlı karar, bekleyen ve son50 geçmiş | [FL-18](prompts/18-karsilikli-yonetici-devri.md) |
-| E15 | Ev arşivleri | Hesabım→Ev arşivleri | Arşiv ve salt okunur kategoriler, geçmiş ve belge | [FL-19](prompts/19-ev-arsivi.md) |
+| E01 | Bugün | Alt sekme 1 | Alan segmenti, gerçek sayaç, yeni görev, tarih/sorumlu/sıra/üstlenme, ayrıntı, zil | [EV-04](../prompts/04-gorev-arayuzu.md), [EV-18](../prompts/18-ortak-gorev-temeli.md), [EV-19](../prompts/19-gorev-atama-ustlenme.md), [EV-23](../prompts/23-donusumlu-gorev-sirasi.md), [EV-42](../prompts/42-genel-ui-deneyimi.md), [EV-49](../prompts/49-eszamanli-liste-toparlanma.md) |
+| E02 | Görev formu | Yeni görev / Düzenle | Başlık, tarih/saat, tekrar, ortak sorumlu ve sıra; Vazgeç/Ekle/Kaydet | [EV-04](../prompts/04-gorev-arayuzu.md), [EV-21](../prompts/21-ortak-gorev-tekrari.md), [EV-23](../prompts/23-donusumlu-gorev-sirasi.md), [EV-27](../prompts/27-ayrilan-uye-toplu-gorev-duzenleme.md) |
+| E03 | Alışveriş | Alt sekme 2 | Alan segmenti, miktar, alınacak/alınmış, claim, Yine lazım, menü | [EV-05](../prompts/05-alisveris.md), [EV-17](../prompts/17-ortak-alisveris.md), [EV-26](../prompts/26-alisveris-ustlenme.md) |
+| E04 | Ürün formu | Yeni ürün / Düzenle | Ad/miktar, kaynak etiketi, doğrulama ve açık kaydet | [EV-05](../prompts/05-alisveris.md), [EV-17](../prompts/17-ortak-alisveris.md) |
+| E05 | Hesabım | Alt sekme 5 | Giriş/kayıt, doğrulama, profil adı, tercihler, arşiv, cihaz, çıkış | [EV-08](../prompts/08-hesap.md), [EV-25](../prompts/25-hesap-ad-soyad.md), [EV-37](../prompts/37-hesap-bildirim-ui.md), [EV-43](../prompts/43-evim-hesabim-duzeni.md) |
+| E06 | Evim | Alt sekme 4 | Ev/rol özeti, üye listesi, görünen ad, davet/ayar alt rotaları | [EV-15](../prompts/15-ev-davet-flutter.md), [EV-16](../prompts/16-ev-yonetimi-ve-yenileme.md), [EV-43](../prompts/43-evim-hesabim-duzeni.md) |
+| E07 | Cihaz hatırlatma ayarları | Bildirim merkezinden veya merkez yoksa doğrudan Bugün zilinden | Bu hesap/bu cihaz anahtarı, izin, durum, planlanan sayı | [EV-28](../prompts/28-gorev-hatirlatmalari.md), [EV-31](../prompts/31-masraflar-tam-modul.md), [EV-37](../prompts/37-hesap-bildirim-ui.md) |
+| E08 | Pay hesaplayıcı | Masraflar/Evim araç satırı | Toplam, katılımcılar, eşit/özel, Hesapla; kayıt oluşturmayan sonuç | [EV-29](../prompts/29-masraf-paylastirma.md) |
+| E09 | Masraflar | Alt sekme 3 | Borç/alacak, gider listesi, şablonlar, tek Kayıtlar, kişi/durum filtreleri | [EV-30](../prompts/30-masraflar-sekmesi.md), [EV-31](../prompts/31-masraflar-tam-modul.md), [EV-39](../prompts/39-finans-v2.md), [EV-40](../prompts/40-finans-bildirim-ui.md), [EV-44](../prompts/44-filtre-ayrinti-ui.md), [EV-46](../prompts/46-fis-gorunurlugu.md) |
+| E10 | Gider formu | Yeni masraf / Düzenle | Kategori/tutar/payer/katılımcı/pay/vade/aylık; önizleme, yalnız yeni kayıtta belge seçme tercihi | [EV-31](../prompts/31-masraflar-tam-modul.md), [EV-39](../prompts/39-finans-v2.md), [EV-46](../prompts/46-fis-gorunurlugu.md), [EV-47](../prompts/47-masraf-belgesi.md) |
+| E11 | Gider ayrıntısı | Gider veya ödeme bildirimi | Özet→Belge→bilgi/pay→taraf eylemleri→geçmiş | [EV-31](../prompts/31-masraflar-tam-modul.md), [EV-39](../prompts/39-finans-v2.md), [EV-44](../prompts/44-filtre-ayrinti-ui.md), [EV-47](../prompts/47-masraf-belgesi.md), [EV-48](../prompts/48-belge-kaldirma-ui.md) |
+| E12 | Görev ayrıntısı ve geçmiş | Görev Ayrıntılar / geçmiş girişi | Sorumluluk, plan, işlemler, gerçek gerçekleşme/geri alma | [EV-34](../prompts/34-gorev-ayrintisi-gecmis.md), [EV-35](../prompts/35-gorev-gercek-istek-duzeltmesi.md), [EV-44](../prompts/44-filtre-ayrinti-ui.md) |
+| E13 | Bildirim merkezi ve tercihleri | Bugün zil / Hesabım | Olaylar, okundu/gizle/kaynak, sayfalama, görünürlük, cihaz ayarı | [EV-36](../prompts/36-bildirim-merkezi.md), [EV-37](../prompts/37-hesap-bildirim-ui.md), [EV-40](../prompts/40-finans-bildirim-ui.md) |
+| E14 | Yönetici devri | Evim → Ev ayarları → Yönetici devri | Hedef, teklif, role bağlı karar, bekleyen ve son50 geçmiş | [EV-38](../prompts/38-karsilikli-yonetici-devri.md) |
+| E15 | Ev arşivleri | Hesabım→Ev arşivleri | Arşiv ve salt okunur kategoriler, geçmiş ve belge | [EV-41](../prompts/41-ev-arsivi.md), [EV-45](../prompts/45-gider-fisi.md), [EV-47](../prompts/47-masraf-belgesi.md) |
 
 ## Görsel sözleşme
 
@@ -39,3 +46,25 @@ Görev ayrıntısı silinmiş kayıtta gerçek geçmişi gösterir; işlem yapam
 
 ## Görsel kabul
 390×844 ve 320 px genişlik; 2x yazı; uzun ad/tutar; açık/koyu; klavye; SafeArea ve geri navigasyon. Kart hiyerarşisi ve ana eylem korunur, görünmeyen düğme/overflow kabul edilmez. Ali/Saner/Mert sentetik örnekleri, “Mutfak temizliği”, “Süt / 2 adet”, 600,00 TL masraf aynı koşullarla karşılaştırılır.
+
+## Ekran bazında sonradan eklenen kabul adımları
+
+Her satırdaki test bir başlangıç noktasıdır. Tüm işlemler için [ölçüt tablosuna](08-izlenebilirlik.md) bak. 320 px ve iki kat yazı boyutunda klavye, geri dönüş ve uzun içerikleri ayrıca denetle.
+
+| Ekran | Normal akış | Sınır veya hata | Kaynak ve test |
+|---|---|---|---|
+| E01 | Bekleyenler tarihe göre, tarihsizler sonda. Tamamlananlar en yeniden başlar. | Bekleyen yazıyı onaylanmış gösterme. Bağlantıyı yenile, geçerli listede okuma hatasını temizle. | [task_page.dart](../../lib/features/tasks/presentation/task_page.dart), [personal_flows_test.dart](../../test/personal_flows_test.dart) |
+| E02 | Başlığı kırp. 1–500 UTF-16 birimi kabul et. Ortak tekrar için sıra seçimi sun. | Vazgeç yazmaz. Hata formu korur. Tamamlanmış görev düzenlenmez. | [task_editor.dart](../../lib/features/tasks/presentation/task_editor.dart), [view_models_test.dart](../../test/view_models_test.dart) |
+| E03 | Alanı seç, ürün ekle ve alındı durumunu değiştir. Yine lazım aynı miktarla geri getirir. | Kişisel listeyi ortak alana taşıma. Başkasının üstlenmesini kaldırma. | [shopping_page.dart](../../lib/features/shopping/presentation/shopping_page.dart), [shared_shopping_test.dart](../../test/shared_shopping_test.dart) |
+| E04 | Ürün 1–500, miktar 1–200 UTF-16 birimi. Düzenleme kimliği korur. | Klavye açıkken alanlara eriş. İptal ve hesap değişimi yazmaz. | [shopping_page.dart](../../lib/features/shopping/presentation/shopping_page.dart), [personal_flows_test.dart](../../test/personal_flows_test.dart) |
+| E05 | Misafir kayıt veya giriş yapar. Hesap sahibi doğrulamayı yeniler, profilini düzenler. | Form değişiminde parola temizlenir. Çıkış iptali oturumu korur. | [account_page.dart](../../lib/features/account/presentation/account_page.dart), [account_page_test.dart](../../test/account_page_test.dart) |
+| E06 | Evsiz kullanıcı daveti önizler. Üye kendi adını, yönetici ayrıca davet ve ayarları yönetir. | Önizleme daveti tüketmez. Hata aynı evde düzeltilebilir. Rol değişince menüler yenilenir. | [household_page.dart](../../lib/features/household/presentation/household_page.dart), [household_page_test.dart](../../test/household_page_test.dart) |
+| E07 | Bu cihazdaki anahtarı aç, izin ve planlanan sayıyı göster. En yakın 60 isteği planla. | Red kaydı engellemez. Hesap değişince eski alarm içeriğini temizle. | [task_reminder_settings.dart](../../lib/features/reminders/presentation/task_reminder_settings.dart), [task_reminders_test.dart](../../test/task_reminders_test.dart) |
+| E08 | Eşit ve özel dağılımda toplamı kuruş cinsinden göster. Borç oluşturma. | Üyeler veya girdi değişirse önizlemeyi geçersiz kıl. | [expense_planner_page.dart](../../lib/features/expenses/presentation/expense_planner_page.dart), [expense_planner_test.dart](../../test/expense_planner_test.dart) |
+| E09 | Bakiye, şablon ve kayıtlar. Kişi ve durum seçimi listeyi süzer. Belge işareti hazır eke bağlıdır. | Boşta yeni masrafa yönlendir. Yetki kaybında önceki evin bakiyesi görünmez. | [expenses_page.dart](../../lib/features/expenses/presentation/expenses_page.dart), [expenses_tab_test.dart](../../test/expenses_tab_test.dart) |
+| E10 | Tutar, ödeyen, katılımcı, pay ve vade gir. Seçici yalnız istenirse yeni kayıt onayından sonra bir kez açılır. | Kayıt başarısızsa seçici açılmaz. Belge iptalinde gider korunur. | [expense_editor.dart](../../lib/features/expenses/presentation/expense_editor.dart), [receipt_visibility_test.dart](../../test/receipt_visibility_test.dart) |
+| E11 | Özet altında Belge kartı. Görselde yakınlaştırma, PDF sayfalarında kaydırma. Kaldırma yalnız oluşturana açık. | Vazgeç dosyayı korur. Erişim kaybında inceleme kapanır. Ödeme ile belge işlemleri ayrıdır. | [expense_detail_page.dart](../../lib/features/expenses/presentation/expense_detail_page.dart), [expense_document_test.dart](../../test/expense_document_test.dart) |
+| E12 | Planlanan, üstlenen, yapan ve gerçekleşme geçmişini ayır. Geri almayı ilgili olaya bağla. | Silinen işte geçmiş okunabilir, işlem sunulmaz. Eksik eski olay üretilmez. | [task_detail_page.dart](../../lib/features/tasks/presentation/task_detail_page.dart), [task_history_detail_test.dart](../../test/task_history_detail_test.dart) |
+| E13 | Okundu, gizle, geri göster ve kaynak aç. Sonraki sayfayı imleçle getir. | Yetkisiz veya silinmiş hedefe işlem yaptırma. Bildirime dokunmak ödeme onayı vermez. | [notification_page.dart](../../lib/features/notifications/presentation/notification_page.dart), [notification_test.dart](../../test/notification_test.dart) |
+| E14 | Yönetici hedef seçer. Yalnız hedef kabul veya ret verir. Kabul öncesi rol değişmez. | Eski üyelikle karar verilemez. İptal sonrası yeni rol atanmaz. | [admin_transfer_page.dart](../../lib/features/admin_transfers/presentation/admin_transfer_page.dart), [admin_transfer_test.dart](../../test/admin_transfer_test.dart) |
+| E15 | Hesabım üzerinden yalnız yetkili arşivlerin gerçek kaynaklarını görüntüle. | Boş veya okunamayan arşivi ayır. Yazma ve yeniden açma yok. UID değişiminde ayrıntıları temizle. | [home_archive_page.dart](../../lib/features/archives/presentation/home_archive_page.dart), [home_archive_test.dart](../../test/home_archive_test.dart) |

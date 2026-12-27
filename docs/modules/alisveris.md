@@ -1,5 +1,7 @@
 # EvOrtak — Alışveriş
 
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+
 Sürüm: 1.1 · 21 Aralık 2026 · Mevcut koddan geriye dönük tamamlanmış modül sözleşmesi. UR-06; EV-05.
 
 ## Amaç, model ve validasyon
@@ -21,10 +23,10 @@ Kayıtlar aynı anda ikinci değişikliğe kapalıdır. Ortak sekme kişisel ür
 
 ## Katman, çıktılar ve kabul
 
-[ShoppingViewModel](../../lib/features/shopping/application/shopping_view_model.dart), [ShoppingPage](../../lib/features/shopping/presentation/shopping_page.dart), [ShoppingItem](../../lib/features/shopping/domain/shopping_item.dart). JSON erişimi repository'dedir. AC-EV-05.1…5 ve [mevcut test envanteri](../PDD-ESLESTIRME.md); DEV-001…005 ve kişisel manuel kabul tarihsel kanıttır. Ortak üstlenen kişi alanı Flutter modelinde yoktur; K-06-03 tamamlanmış değildir. Swift'teki ortak alışveriş ayrı [referans modülünde](ortak-veri-referansi.md) açıklanır.
+[ShoppingViewModel](../../lib/features/shopping/application/shopping_view_model.dart), [ShoppingPage](../../lib/features/shopping/presentation/shopping_page.dart), [ShoppingItem](../../lib/features/shopping/domain/shopping_item.dart). JSON erişimi repository'dedir. AC-EV-05.1…5 ve [mevcut test envanteri](../onceki-belgeler/PDD-ESLESTIRME.md); DEV-001…005 ve kişisel manuel kabul tarihsel kanıttır. Ortak üstlenen kişi alanı Flutter modelinde yoktur; K-06-03 tamamlanmış değildir. Swift'teki ortak alışveriş ayrı [referans modülünde](../onceki-belgeler/yardimci-referanslar/ortak-veri-referansi.md) açıklanır.
 
 
-[Veri modeli](../04-veri-modeli.md) · [Yetki](../06-yetkilendirme.md) · [Kabul matrisi](../KABUL-MATRISI.md) · [Belge kapsamı](../GERIYE-DONUK-TAMAMLAMA.md)
+[Veri modeli](../onceki-belgeler/04-veri-modeli.md) · [Yetki](../onceki-belgeler/06-yetkilendirme.md) · [Kabul matrisi](../onceki-belgeler/KABUL-MATRISI.md) · [Belge kapsamı](../onceki-belgeler/GERIYE-DONUK-TAMAMLAMA.md)
 
 ## EV-17 — ortak alışveriş sözleşmesi
 
@@ -34,7 +36,7 @@ Kişisel alan eski JSON repository'sinde kalır. Evimiz, SharedShoppingWorkspace
 
 Firestore mobil yerel kuyruğu kullanılır. `hasPendingWrites` sunucu onayı değildir; UI bekliyor metni ve ikinci yazı kilidi gösterir. Editör bekleyen yazıda Kapat ile kapanabilir: bu düğme zaten kuyruğa alınmış paketi iptal etmez; yalnız formu kapatır. Apple SDK'nın kalıcı kuyruğunun uygulama kapat-aç ve gerçek iki hesap davranışı manuel kabulde ayrıca bekler. Cache boşluğu üyelik yetkisi değildir. Erişim hatası okunamayan kaydı boş listeye dönüştürmez; yazma kapanır ve kişisel alana dönüş erişilebilir.
 
-[EV-17 sözleşmesi](../prompts/kumeler/17-ortak-alisveris.md), [gerçek sonuç](../dogrulama/DEV-019.md), [manuel testler](../dogrulama/ORTAK-ALISVERIS-MANUEL-TESTLER.md). Ortak görev, alışveriş üstlenen kişi ve kişisel bulut göçü bu dilimde yoktur.
+[EV-17 sözleşmesi](../prompts/17-ortak-alisveris.md), [gerçek sonuç](../dogrulama/DEV-019.md), [manuel testler](../dogrulama/ORTAK-ALISVERIS-MANUEL-TESTLER.md). Ortak görev, alışveriş üstlenen kişi ve kişisel bulut göçü bu dilimde yoktur.
 
 
 ## DEV-020 altyapı notu
@@ -42,4 +44,4 @@ Firestore mobil yerel kuyruğu kullanılır. `hasPendingWrites` sunucu onayı de
 EV-17'de kabul edilen shopping yolu/alanları ve kullanıcı davranışı korunur. FirestoreShoppingRepository şimdi household/data'daki ortak FirestoreRecordRepository'ye ince codec wrapper'ıdır; SharedShoppingWorkspace ortak app lifecycle'ına typed wrapper'dır. Bu yeniden kullanım tasks verisini shopping'e taşımaz. İlk await öncesi revision sabitlemesi ve sync feed stale kayıt rebase riskini kapatır. Yeni görev regresyonunda eski alışveriş testleri yeniden koşulur; önceki kullanıcı kabulü yeni kodun tüm cihaz kabulü diye genişletilmez.
 
 ## DEV-028 — alışverişi üstlenen kişi
-Optional claimedBy, self claim/release, edit koruma ve purchase/reset claim temizliği eklendi. Kişisel JSON değişmez, eski shared wire null okunur. UI adları güncel üyelerden, yetki backend'den gelir. [EV-26](../prompts/kumeler/26-alisveris-ustlenme.md), [hedefli sonuç/yayın ve manuel sınır](../dogrulama/DEV-028.md).
+Optional claimedBy, self claim/release, edit koruma ve purchase/reset claim temizliği eklendi. Kişisel JSON değişmez, eski shared wire null okunur. UI adları güncel üyelerden, yetki backend'den gelir. [EV-26](../prompts/26-alisveris-ustlenme.md), [hedefli sonuç/yayın ve manuel sınır](../dogrulama/DEV-028.md).
