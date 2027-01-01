@@ -1,7 +1,7 @@
 # Genel arayüz ve kullanıcı deneyimi — DEV-044
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
-Uygulama özeti; koddan önceki sözleşme [EV-42](../prompts/42-genel-ui-deneyimi.md). HTML kaynak incelemesi [referans belgesinde](../teslim-belgeleri/05-ekranlar-ve-akislar.md); öğretmen şartları ve mevcut kararlar üstündür.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+Uygulama özeti; koddan önceki sözleşme [EV-42](../prompts/Screen/BugunScreen.md#ev-42). HTML kaynak incelemesi [referans belgesinde](../teslim-belgeleri/05-ekranlar-ve-akislar.md); öğretmen şartları ve mevcut kararlar üstündür.
 
 - Aynı sakin mavi/vurgulu açık-koyu palet; aynı yüzey, daha küçük bölüm başlığı, 20px grup köşeleri ve okunaklı ikincil metin. Swift/iOS çizgisi sürer; yeni kullanıcı talebi görsel düzen değişikliğine yetki verir.
 - Alt sıra Bugün → Alışveriş → Masraflar → Evim → Hesabım. Mevcut Evim ekranı yeniden kullanılır; ilk ziyaretine kadar gereksiz ev sayfası yüklemesi yapılmaz. Hesabım enum indeksi artık 4; davet/masraf hesap yönü buna göre testlidir. Misafir/doğrulanmamış kullanıcı Evim’den hesap yönüne gider; doğrulanmış kullanıcı yalnız kendi UID ev modellerine bağlanır. Kişisel kayıtlar ortak eve taşınmaz.

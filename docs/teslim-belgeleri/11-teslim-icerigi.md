@@ -15,7 +15,7 @@ Bu belge proje tesliminde sunulacak kaynakları ve belgeleri tanımlar. Başka b
 | Backend kuralları ve indeksler | `firebase/`, `firebase.rules.json` | Veri bütünlüğü, yetki ve sorgular |
 | Testler ve doğrulama araçları | `test/`, `tool/` | İş kuralı, UI ve backend doğrulaması |
 | Normal PDD belgeleri | `docs/teslim-belgeleri/01…12`, `README.md`, `referanslar/ders-duyurusu.txt`; tek prompt yolu `docs/prompts/` | Analizden teslim kabulüne kadar sözleşme |
-| EV sözleşmeleri ve gerçek DEV girdileri | `docs/prompts/00…49`, `docs/prompts/BAGLAM.md` ve `docs/prompts/kayitlar/DEV-*.md` | Özgün EV kimlikleri, kullanılan girdiler ve 08 kaynak/test izi |
+| EV sözleşmeleri ve gerçek DEV girdileri | `docs/prompts/README.md#ev-haritasi`, `docs/prompts/Rules/general_rules.md` ve `docs/prompts/kayitlar/DEV-*.md` | Özgün EV kimlikleri, kullanılan girdiler ve 08 kaynak/test izi |
 | Referans verilen modül/karar sözleşmeleri | `docs/modules/` | Gerçek DEV/EV girdilerinin ayrıntılı süreç eki |
 | Gerçek test ve kabul kanıtları | İlgili `docs/dogrulama/` kayıtları ve bağlı sonuç dosyaları | Gerçek sonuç/ortam ve bekleyen kabuller |
 
@@ -34,6 +34,6 @@ Kaynak ve test bağlantıları çalışmalı; P/AC kimlikleri tutarlı olmalı; 
 Gerçek DEV/EV prompt kayıtları ve test sonuçları yardımcı deneme klasörleriyle karıştırılmaz; PDD süreç kanıtı olarak korunup teslimde izlenebilir olmalıdır. Güncel kapsam ile eski aşama kapsamını ayıran değerlendirme [12-pdd-denetimi.md](12-pdd-denetimi.md) içindedir.
 
 ## Belge yerleşimi
-Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](README.md), [ortak bağlamı](../prompts/BAGLAM.md) ve [EV-00…49 promptlarını](../prompts/README.md) kullan. Gerçek süreç kayıtları ve modül belgeleri kanıt olarak korunur. EV dosyalarının sonundaki güncel okuma ekleri sonradan hazırlanmıştır.
+Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](README.md), [ortak bağlamı](../prompts/Rules/general_rules.md) ve [EV-00…49 promptlarını](../prompts/README.md) kullan. Gerçek süreç kayıtları ve modül belgeleri kanıt olarak korunur. EV dosyalarının sonundaki güncel okuma ekleri güncel sınırı özetler.
 
 Tek aktif prompt bankası `docs/prompts/` altındadır. Teslim belgeleri içinde ikinci prompt dizini yoktur. Önceki P-FL setinin özgün kopyası arşivde; gerekli ürün ayrıntıları ana bankanın BAGLAM belgesinde tutulur.

@@ -1,7 +1,7 @@
 # Gider fişi — DEV-047
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
-Tek teknik sözleşme: [EV-45](../prompts/45-gider-fisi.md). Kullanıcı yalnız fişi seçti; görev fotoğrafı, OCR/LLM, otomatik masraf oluşturma yok.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+Tek teknik sözleşme: [EV-45](../prompts/Modules/Expenses/authz.md#ev-45). Kullanıcı yalnız fişi seçti; görev fotoğrafı, OCR/LLM, otomatik masraf oluşturma yok.
 
 Masraf ayrıntısındaki Fiş kartı: creator tek JPEG/PNG≤1MiB ekler, aktif üyeler görüntüler; yalnız creator açık onayla kaldırır. Ev arşivindeki giderin fişi yalnız gerçek arşiv sahibi tarafından okunur. İptal, boş/eski veri, yarım yükleme ve bağlantı hatası görünür. Para tutarı, ödeme onayı veya finans geçmişi değiştirilmez.
 
@@ -11,11 +11,11 @@ Storage Iowa (`us-central1`) Standard eşdeğeri REGIONAL API sınıfıyla doğr
 
 
 ## DEV-048 — Fiş görünürlüğü
-[EV-46](../prompts/46-fis-gorunurlugu.md) görünürlük güncellemesi: fiş tutarın altında, kaldır menüde; yeni giderde varsayılan-kapalı ACK sonrası seçici. Liste işareti gerçek ready metadata sorgusundan;500 sınır ve tek abonelik, otomatik dosya indirme yok. [Gerçek sonuç](../dogrulama/DEV-048.md). EV-45 veri/para/kota yaşam döngüsü aynı; DEV-047 manuel kabul geçti, yeni4 kontrol bekler.
+[EV-46](../prompts/Modules/Expenses/base.md#ev-46) görünürlük güncellemesi: fiş tutarın altında, kaldır menüde; yeni giderde varsayılan-kapalı ACK sonrası seçici. Liste işareti gerçek ready metadata sorgusundan;500 sınır ve tek abonelik, otomatik dosya indirme yok. [Gerçek sonuç](../dogrulama/DEV-048.md). EV-45 veri/para/kota yaşam döngüsü aynı; DEV-047 manuel kabul geçti, yeni4 kontrol bekler.
 
 
 ## DEV-049 — Masraf belgesi ve inceleme
-Kullanıcı eki Belge (fiş/fatura/JPEG/PNG/PDF) yaptı. Eski teknik dosya/yol adları uyumluluk için kaldı. [Güncel EV-47](../prompts/47-masraf-belgesi.md) ve [DEV-049](../dogrulama/DEV-049.md) esas: tek≤1MiB/PDF20sayfa, Fotoğraflar/Dosyalar, yerel iOS PDFKit, tam ekran dokunmatik inceleme.16/15 aynı; yeni4 kabul bekler. EV-45/46 önceki dilim sözleşmeleridir; para/yetki/kota yaşam döngüsü sürer.
+Kullanıcı eki Belge (fiş/fatura/JPEG/PNG/PDF) yaptı. Eski teknik dosya/yol adları uyumluluk için kaldı. [Güncel EV-47](../prompts/Modules/Expenses/base.md#ev-47) ve [DEV-049](../dogrulama/DEV-049.md) esas: tek≤1MiB/PDF20sayfa, Fotoğraflar/Dosyalar, yerel iOS PDFKit, tam ekran dokunmatik inceleme.16/15 aynı; yeni4 kabul bekler. EV-45/46 önceki dilim sözleşmeleridir; para/yetki/kota yaşam döngüsü sürer.
 
 
 ## DEV-050 — Belge kaldırma görünümü

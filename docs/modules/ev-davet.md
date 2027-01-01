@@ -1,8 +1,8 @@
 # EvOrtak — Flutter ev, üyelik ve davet modülü
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
-20 Aralık 2026 · v1.3 · İlk v1.0 koddan önce; güncel v1.3 DEV-018 denetim uzlaştırması. UR-02/03/11/12, K-02-01…04, K-03-01/03/04; KD-03/04/06 ve EV-15.
+20 Aralık 2026 · v1.3 · İlk v1.0 koddan önce; güncel v1.3 DEV-018 denetim güncellemesi. UR-02/03/11/12, K-02-01…04, K-03-01/03/04; KD-03/04/06 ve EV-15.
 
 ## Amaç ve kapsam
 
@@ -36,7 +36,7 @@ Gider/ödeme arşivi, borçla ayrılma/owner devri/salt-okunur finans arşivi, o
 
 ## Çıktı ve doğrulama
 
-features/household domain/data/application/presentation, app household workspace/link binding, platform URL kayıtları, firebase/firestore.rules ve demo-only test harness. [EV-15](../prompts/15-ev-davet-flutter.md), [DEV-014](../prompts/kayitlar/DEV-014-ev-davet-aktarimi.md). Güncel durum: ev/davet/yönetim/sıradan üye ayrılması implementasyonu; 84 Flutter ve 114 demo rules kontrolü DEV-018’de yeniden geçti. Frankfurt yayını mevcut; yeni manuel tekrar kabulü bekliyor. [Gerçek sonuç](../dogrulama/DEV-014.md).
+features/household domain/data/application/presentation, app household workspace/link binding, platform URL kayıtları, firebase/firestore.rules ve demo-only test harness. [EV-15](../prompts/Modules/Household/base.md#ev-15), [DEV-014](../prompts/kayitlar/DEV-014-ev-davet-aktarimi.md). Güncel durum: ev/davet/yönetim/sıradan üye ayrılması implementasyonu; 84 Flutter ve 114 demo rules kontrolü DEV-018’de yeniden geçti. Frankfurt yayını mevcut; yeni manuel tekrar kabulü bekliyor. [Gerçek sonuç](../dogrulama/DEV-014.md).
 
 ## EV-16 ek sözleşmesi — Yönetim ve bağlantı düzeltmesi
 
@@ -50,7 +50,7 @@ Davet geçmişi: creator/güncel owner accepted/revoked/expired tek daveti açı
 
 Okuma: her istek auth reload/force-token çağırmaz; Account doğrulama yenilemesi korunur, SDK token yaşam döngüsünü yönetir. Aynı evde adlar load/snapshot boyunca korunur; üyelik/ev/UID değişiminde temizlenir. Metadata-only ev olayları tekrarlı profil sorgusu üretmez. Geçici bağlantı hatası son doğrulanmış görüntüyü korur ve açık hata gösterir. İstek beklemesi 15 saniye, yeni transaction'lar 12 saniye/2 deneme; timeout backend işlemini iptal etmiş sayılmaz, sonuç yenilenerek kontrol edilir. Geç Future yeni evin davet listesini değiştiremez.
 
-[EV-16](../prompts/16-ev-yonetimi-ve-yenileme.md) · [DEV-016 sonucu](../dogrulama/DEV-016.md). Yönetim eylemleri kullanıcının gerçek evinde test edilmedi; kullanıcı açık onay düğmelerine basana kadar verisi korunur.
+[EV-16](../prompts/Modules/Household/base.md#ev-16) · [DEV-016 sonucu](../dogrulama/DEV-016.md). Yönetim eylemleri kullanıcının gerçek evinde test edilmedi; kullanıcı açık onay düğmelerine basana kadar verisi korunur.
 
 ## EV-16 v1.1 / DEV-017 — kişi satırı ve gönüllü ayrılma
 

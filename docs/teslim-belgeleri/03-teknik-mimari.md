@@ -3,7 +3,7 @@
 > Güncel teslim eki · Bu belgedeki yönlendirme ve açıklamalar sonradan düzenlendi. Özgün geliştirme girdileri [DEV dizininde](../prompts/kayitlar/README.md) korunur.
 
 ## Teknoloji ve katmanlar
-Flutter/Dart; iOS; Firebase Auth Email/Password, Firestore, Storage. EV-00 ilk kurulumu anlatır. Güncel sürüm hedefleri [ortak bağlamda](../prompts/BAGLAM.md), çözülen paketler [kilit dosyasında](../../pubspec.lock) yer alır. SDK sürümü ve çözülen bağımlılıklar koşum kaydına yazılır; uyumsuzluk sessiz paket yükseltmesiyle gizlenmez.
+Flutter/Dart; iOS; Firebase Auth Email/Password, Firestore, Storage. EV-00 ilk kurulumu anlatır. Güncel sürüm hedefleri [ortak bağlamda](../prompts/Rules/general_rules.md), çözülen paketler [kilit dosyasında](../../pubspec.lock) yer alır. SDK sürümü ve çözülen bağımlılıklar koşum kaydına yazılır; uyumsuzluk sessiz paket yükseltmesiyle gizlenmez.
 
 `lib/main.dart` yalnız bootstrap ve bileşimdir. `lib/app/` oturum, kişisel/ev kapsamı ve özellik workspace'lerini kurar. `lib/core/` ortak veri portları, dosya, deadline, VM ve sunum bileşenleridir. `lib/features/<özellik>/{domain, data, application, presentation}` bağımsız sorumlulukları taşır.
 

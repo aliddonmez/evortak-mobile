@@ -22,7 +22,7 @@ Storage günlüğündeki üç null uyarısı beklenen ret senaryolarıyla uyumlu
 
 **DR-01…DR-08 denetimi** · 6 geçti, 2 uyarı, 0 kaldı. DR-01…DR-06 geçti. Eski arşive 0 aktif dosya bağımlılığı bulundu.
 
-- **DR-07 · Uyarı.** Geriye dönük hazırlanan kayıtlar açıkça etiketli. Her promptun koddan önce yazıldığı bağımsız olarak doğrulanamıyor.
+- **DR-07 · Uyarı.** Prompt ve kodun bağımsız zaman sırası yalnızca toplu teslim kayıtlarıyla doğrulanamıyor.
 - **DR-08 · Uyarı.** Üç ölçütün kanıtı kısmi. `AC-EV-31.1` için negatif tutar giriş katmanında sınandı. `AC-EV-38.10` için boş durum ayrı sınanmadı. `AC-47.5` için gerçek cihazda PDF kaydırma ve yakınlaştırma ayrı ayrı raporlanmadı.
 
 ## PDD kapsamı
@@ -48,7 +48,7 @@ Tek ana prompt bankası `docs/prompts/` ve kaynak/testte kullanılan özgün P-E
 | DR-04 Online CRUD | Auth/Firestore/Storage adaptörleri ve kayıtlı backend kontrolleri; bu belge turunda canlı işlem yok |
 | DR-05 Yetki/rol | Üye/owner, ev/sahiplik/taraf sınırları ve doğrudan ret testleri; yalnız buton gizleme değil |
 | DR-06 UI durumları | Loading/error/empty/retry ve 320px/2x assertion'ları; yeni cihaz testi yapılmadı |
-| DR-07 Önce PDD | Gerçek DEV/sözleşme sürümleri mevcut. Sonradan uzlaştırılmış metin, geçmişte koddan önce kullanılmış sayılmaz; toplu Git commiti tek başına zaman sırasını kanıtlamaz |
+| DR-07 Önce PDD | DEV ve sözleşme sürümleri mevcut; toplu Git commiti tek başına zaman sırasını kanıtlamaz. |
 | DR-08 İz | 08 tablosunda test, kaynak incelemesi, süreç ve geçmiş bağlantıları ayrı gösterilir. Tüm koşulların geçtiği sonucu çıkarılamaz. |
 
 ## Tarihsel Koşum ve Belge Kayıtları

@@ -1,8 +1,8 @@
 # Masraf paylaştırma — çalışan önizleme
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
-22 Aralık 2026 · v1.0 · [EV-29](../prompts/29-masraf-paylastirma.md), UR-07/K-07-01/02 ve K-07-05 ön hazırlığı. Swift kaynak envanterinde masraf/ödeme implementasyonu yoktur; [HTML referansı](../teslim-belgeleri/05-ekranlar-ve-akislar.md) ve gereksinimler esas alındı. Gerçek gider kaydı/borç henüz yok.
+22 Aralık 2026 · v1.0 · [EV-29](../prompts/Modules/Expenses/base.md#ev-29), UR-07/K-07-01/02 ve K-07-05 ön hazırlığı. Swift kaynak envanterinde masraf/ödeme implementasyonu yoktur; [HTML referansı](../teslim-belgeleri/05-ekranlar-ve-akislar.md) ve gereksinimler esas alındı. Gerçek gider kaydı/borç henüz yok.
 
 ## İşlem ve ekran
 

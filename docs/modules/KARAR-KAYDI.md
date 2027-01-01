@@ -1,8 +1,8 @@
-# EvOrtak — Geriye dönük karar kaydı
+# EvOrtak — Karar kaydı
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
-20 Aralık 2026 · Kaynak ve DEV-014…017 ile güncel duruma uzlaştırıldı. Burada “referansta kesin” olmak, Flutter'da uygulanmış olmak değildir. Yeni varsayımsal iş kuralı eklenmedi.
+20 Aralık 2026 · Kaynak ve DEV-014…017 ile güncel sözleşme durumu. Burada “referansta kesin” olmak, Flutter'da uygulanmış olmak değildir. Yeni varsayımsal iş kuralı eklenmedi.
 
 | Karar | Kesinleşmiş mevcut/reference davranış | Kaynak | Flutter durumu |
 |---|---|---|---|
@@ -83,7 +83,7 @@ Kullanıcı ilk iki politika önerisini onayladı: yalnız oluşturana düzenle/
 Kullanıcı, verilen HTML prototipinin uyumlu akışlarıyla kalan geliştirme planının güncellenmesini ve bundan sonra bu sırayla ilerlenmesini istedi; hocanın 15 anlamlı veri yapısı/15 farklı çalışan ekran ve PDD/test şartları öncelikli. [Tek güncel kalan plan](../teslim-belgeleri/12-pdd-denetimi.md) 7 mevcut+8 hedef yapı ve 11 mevcut+4 hedef ekranı ayrı gösterir. Planlanan nesneler uygulandı sayılmaz. D13/D14/D15 geçişi ve veri koruma kendi modül sözleşmesi/test kapısına bağlıdır. Kart/Blaze yok, fiş yükleme ertelenmiş halde kalır. Yeni ödeme/borç politikası veya canlı yetki değişikliği bu planla uygulanmadı.
 
 ## DEV-038 / AK-11 ilk dilim
-Yeni modül kullanıcı tarafından açıkça istendi. Uygulama içi merkez, hesap kategorilerinin görünürlük filtresi, korunmuş olaylar, özel alıcı/tekil kaynak ve güncel link yetkisi [EV-36 v1.1](../prompts/36-bildirim-merkezi.md) ile uygulandı. İzin/yerel alarm cihazdadır; hesap tercihi uzaktan açmaz; push iddiası/ücretli servis yok. Toplu onarım aynı tür/alıcıyı ilk gerçek kaynağa bağlı tek bildirimde birleştirir. Eski kaybolma bulgusu bu kararla kapanmaz.
+Yeni modül kullanıcı tarafından açıkça istendi. Uygulama içi merkez, hesap kategorilerinin görünürlük filtresi, korunmuş olaylar, özel alıcı/tekil kaynak ve güncel link yetkisi [EV-36 v1.1](../prompts/Modules/Notifications/base.md#ev-36) ile uygulandı. İzin/yerel alarm cihazdadır; hesap tercihi uzaktan açmaz; push iddiası/ücretli servis yok. Toplu onarım aynı tür/alıcıyı ilk gerçek kaynağa bağlı tek bildirimde birleştirir. Eski kaybolma bulgusu bu kararla kapanmaz.
 
 ## DEV-040 — Karşılıklı yönetici devri
 Kullanıcı bu modülü tamamlama yetkisi verdi. Kabul öncesi roller aynı; kabulde eski yönetici üye kalır/borçlar korunur. Aynı evde tek pending, hedef üyelik nesli ve yönetim dönemiyle stale/geri dönüş koruması. Yeni yönetim eski aktif davetleri canlandırmaz. Finans şeması/OS/ücretli servis değişmez. [Tek teknik sözleşme](yonetici-devri.md); [gerçek sonuç](../dogrulama/DEV-040.md). Sonraki modüle ancak manuel sonuçtan sonra geçilir.
@@ -101,14 +101,14 @@ DEV-046: Kullanıcı ödeme geçmişi açılır menülerinin görünümünü ve 
 
 
 ## DEV-047 — Gider fişi
-Kullanıcı yeni talimatıyla yalnız fişi Firebase Storage Iowa/us-central1 üzerinde yetkilendirdi; önceki fiş ertelemesi/no-Blaze bu modül için güncellendi. Billing/kart kullanıcı adımı, diğer ücretli servisler açılmaz. İlk kapsam tek JPEG/PNG≤1MiB, creator ekler/kaldırır, üye/arşiv sahibi okur; toplam proje500 rezervasyon/500MiB ihtiyatlı bütçe. Silme iade etmez; Google sert fatura limiti değildir. Görev fotoğrafı/LLM/OCR yok. [Sözleşme](../prompts/45-gider-fisi.md).
+Kullanıcı yeni talimatıyla yalnız fişi Firebase Storage Iowa/us-central1 üzerinde yetkilendirdi; önceki fiş ertelemesi/no-Blaze bu modül için güncellendi. Billing/kart kullanıcı adımı, diğer ücretli servisler açılmaz. İlk kapsam tek JPEG/PNG≤1MiB, creator ekler/kaldırır, üye/arşiv sahibi okur; toplam proje500 rezervasyon/500MiB ihtiyatlı bütçe. Silme iade etmez; Google sert fatura limiti değildir. Görev fotoğrafı/LLM/OCR yok. [Sözleşme](../prompts/Modules/Expenses/authz.md#ev-45).
 
 DEV-047 canlı güncelleme: Kullanıcı faturalandırma ve Iowa bucket kurulumunu tamamladı. API REGIONAL sınıfı Standard eşdeğeri; kaynaklar taşınmadı. Gerekli sınırlı cross-service rolü/iki rules yayını ve anonim ret doğrulandı.16 yapı/15 ekran, fiş manuel kabulü bekler; bütçe uyarısı ayrıca yapılandırılmadı. [Kanıt](../dogrulama/DEV-047-canli-sonuclar.json).
 
 
 ## DEV-048 — Fiş görünürlüğü
-Kullanıcı DEV-047 testlerinin hepsini geçti bildirdi ve fiş görünürlüğü için üç öneriyi yetkilendirdi: başlık altında fiş, yeni giderde opsiyonel ACK-sonrası galeri, liste fiş simgesi. Aynı1MiB/500 toplam yükleme bütçesi ve creator/üye/arşiv hakları korunur. Listeye otomatik fotoğraf/thumbnail indirilmez. [EV-46](../prompts/46-fis-gorunurlugu.md).
+Kullanıcı DEV-047 testlerinin hepsini geçti bildirdi ve fiş görünürlüğü için üç öneriyi yetkilendirdi: başlık altında fiş, yeni giderde opsiyonel ACK-sonrası galeri, liste fiş simgesi. Aynı1MiB/500 toplam yükleme bütçesi ve creator/üye/arşiv hakları korunur. Listeye otomatik fotoğraf/thumbnail indirilmez. [EV-46](../prompts/Modules/Expenses/base.md#ev-46).
 
 
 ## DEV-049 — Masraf belgesi ve inceleme
-Kullanıcı fişi fatura/belgeye genişletmeyi ve dokunmatik büyük incelemeyi istedi. Dar kapsam tek JPEG/PNG/PDF≤1MiB, PDF20sayfa/şifresiz, mevcut500 toplam yükleme bütçesi; Word/Excel/çoklu ek/OCR/LLM yok. PDF iOS PDFKit ile yerel bytes; harici site/public URL/dışa aktarma eklenmedi. Görsellerde çift dokunma+pinch, PDFde native sayfa/pinch. [EV-47](../prompts/47-masraf-belgesi.md).
+Kullanıcı fişi fatura/belgeye genişletmeyi ve dokunmatik büyük incelemeyi istedi. Dar kapsam tek JPEG/PNG/PDF≤1MiB, PDF20sayfa/şifresiz, mevcut500 toplam yükleme bütçesi; Word/Excel/çoklu ek/OCR/LLM yok. PDF iOS PDFKit ile yerel bytes; harici site/public URL/dışa aktarma eklenmedi. Görsellerde çift dokunma+pinch, PDFde native sayfa/pinch. [EV-47](../prompts/Modules/Expenses/base.md#ev-47).

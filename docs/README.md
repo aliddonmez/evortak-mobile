@@ -1,6 +1,6 @@
 # EvOrtak — Belge dizini
 
-Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](teslim-belgeleri/README.md), [ortak bağlamı](prompts/BAGLAM.md) ve [EV-00…49 promptlarını](prompts/README.md) kullan.
+Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](teslim-belgeleri/README.md), [ortak bağlamı](prompts/Rules/general_rules.md) ve [EV-00…49 promptlarını](prompts/README.md) kullan.
 
 | Konum | Ne için? | Teslimdeki yeri |
 |---|---|---|

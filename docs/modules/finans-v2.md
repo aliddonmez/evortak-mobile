@@ -1,6 +1,6 @@
 # Finans V2 — bağımsız şablon, ödeme ve karşılıklı düzeltme
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
 DEV-041 / EV-39 v1.0 — koddan önce. AGENTS, KALAN-PLAN Faz 4–5, UR-07/08/10/11 ve DR-02/04/07/08; öğretmen PDD yöntemi esastır. HTML finans/dönem/ödeme geçmişi yardımcıdır. Masraf manuel 1–11 ve alarm planlama geçti; gerçek OS teslimi ve iki cihaz yarışı halen ayrı açık. Kart/Blaze/Storage yok; fiş bekler. Envanter 11/14 başlangıç, ancak gerçek kanıtla D13/D14/D15 sonrası 14/14; arşiv/sonraki modül yok.
 

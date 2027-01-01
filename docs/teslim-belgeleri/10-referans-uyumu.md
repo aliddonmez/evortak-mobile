@@ -4,7 +4,7 @@
 
 Esas ders kaynağı [kullanıcının sağladığı özgün duyuru](referanslar/ders-duyurusu.txt); biçim kaynağı flutter_pdp.zip içindeki Öğrenci Otomasyonu promptlarıdır. ZIP'in README ve 11 küme dosyası okunarak yöntem ve başlıklar karşılaştırılır. Örnekte 32 küçük prompt / 35 kabul koşulu bulunur; EvOrtak kendi iş kapsamına göre 50 özgün küme / 188 prompt / 333 AC kullanır.
 
-Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](README.md), [ortak bağlamı](../prompts/BAGLAM.md) ve [EV-00…49 promptlarını](../prompts/README.md) kullan.
+Aktif okuma ve yeniden üretim için yalnızca [teslim belgelerini (01–12)](README.md), [ortak bağlamı](../prompts/Rules/general_rules.md) ve [EV-00…49 promptlarını](../prompts/README.md) kullan.
 
 ## Duyuru → teslim belgesi
 
@@ -33,7 +33,7 @@ Amaç → önceki çıktılara bağlı bağlam → tek sorumluluklu sıralı kü
 ## Kaynak/test/süreç karşılaştırması
 Güncel sözleşmenin uygulama ve eski gerçek kayıtlarla karşılaştırma sonucu [12-pdd-denetimi.md](12-pdd-denetimi.md) içindedir. İçerik eşleşmesi ile geçmişte koddan önce yazılmış olmanın kanıtı ayrı değerlendirilir.
 
-Tek ana bankanın README dosyası örnekteki yöntem ve prompt–kaynak–test tablosunu taşır. Özgün kayıtların kompakt başlıklı olanlarında eksik şablon alanları açık bir teslim düzenleme ekiyle görünür kılınmıştır; ekler geçmişte kullanılmış metin diye sunulmaz.
+Tek ana bankanın README dosyası örnekteki yöntem ve prompt–kaynak–test tablosunu taşır. Özgün kayıtların kompakt başlıklı olanlarında eksik şablon alanları açık bir teslim düzenleme ekiyle görünür kılınmıştır.
 
 ## Güncel değerlendirme eki
 

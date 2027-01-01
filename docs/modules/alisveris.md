@@ -1,8 +1,8 @@
 # EvOrtak — Alışveriş
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
-Sürüm: 1.1 · 21 Aralık 2026 · Mevcut koddan geriye dönük tamamlanmış modül sözleşmesi. UR-06; EV-05.
+Sürüm: 1.1 · 21 Aralık 2026 · Geçerli modül sözleşmesi. UR-06; EV-05.
 
 ## Amaç, model ve validasyon
 
@@ -36,7 +36,7 @@ Kişisel alan eski JSON repository'sinde kalır. Evimiz, SharedShoppingWorkspace
 
 Firestore mobil yerel kuyruğu kullanılır. `hasPendingWrites` sunucu onayı değildir; UI bekliyor metni ve ikinci yazı kilidi gösterir. Editör bekleyen yazıda Kapat ile kapanabilir: bu düğme zaten kuyruğa alınmış paketi iptal etmez; yalnız formu kapatır. Apple SDK'nın kalıcı kuyruğunun uygulama kapat-aç ve gerçek iki hesap davranışı manuel kabulde ayrıca bekler. Cache boşluğu üyelik yetkisi değildir. Erişim hatası okunamayan kaydı boş listeye dönüştürmez; yazma kapanır ve kişisel alana dönüş erişilebilir.
 
-[EV-17 sözleşmesi](../prompts/17-ortak-alisveris.md), [gerçek sonuç](../dogrulama/DEV-019.md), [manuel testler](../dogrulama/ORTAK-ALISVERIS-MANUEL-TESTLER.md). Ortak görev, alışveriş üstlenen kişi ve kişisel bulut göçü bu dilimde yoktur.
+[EV-17 sözleşmesi](../prompts/Modules/Shopping/base.md#ev-17), [gerçek sonuç](../dogrulama/DEV-019.md), [manuel testler](../dogrulama/ORTAK-ALISVERIS-MANUEL-TESTLER.md). Ortak görev, alışveriş üstlenen kişi ve kişisel bulut göçü bu dilimde yoktur.
 
 
 ## DEV-020 altyapı notu
@@ -44,4 +44,4 @@ Firestore mobil yerel kuyruğu kullanılır. `hasPendingWrites` sunucu onayı de
 EV-17'de kabul edilen shopping yolu/alanları ve kullanıcı davranışı korunur. FirestoreShoppingRepository şimdi household/data'daki ortak FirestoreRecordRepository'ye ince codec wrapper'ıdır; SharedShoppingWorkspace ortak app lifecycle'ına typed wrapper'dır. Bu yeniden kullanım tasks verisini shopping'e taşımaz. İlk await öncesi revision sabitlemesi ve sync feed stale kayıt rebase riskini kapatır. Yeni görev regresyonunda eski alışveriş testleri yeniden koşulur; önceki kullanıcı kabulü yeni kodun tüm cihaz kabulü diye genişletilmez.
 
 ## DEV-028 — alışverişi üstlenen kişi
-Optional claimedBy, self claim/release, edit koruma ve purchase/reset claim temizliği eklendi. Kişisel JSON değişmez, eski shared wire null okunur. UI adları güncel üyelerden, yetki backend'den gelir. [EV-26](../prompts/26-alisveris-ustlenme.md), [hedefli sonuç/yayın ve manuel sınır](../dogrulama/DEV-028.md).
+Optional claimedBy, self claim/release, edit koruma ve purchase/reset claim temizliği eklendi. Kişisel JSON değişmez, eski shared wire null okunur. UI adları güncel üyelerden, yetki backend'den gelir. [EV-26](../prompts/Modules/Shopping/authz.md#ev-26), [hedefli sonuç/yayın ve manuel sınır](../dogrulama/DEV-028.md).

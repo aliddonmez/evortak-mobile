@@ -1,12 +1,12 @@
 # Modül ve karar sözleşmeleri
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
 Bu klasör gerçek DEV/EV prompt kayıtlarının referans verdiği ayrıntıları korur. Ana teslim şartnamesi [teslim-belgeleri](../teslim-belgeleri/README.md) içindedir. Buradaki metinler kendi aşamalarını ve sürümlerini anlatır; aynı konunun geçmiş kararı güncel ürün davranışı diye uygulanmaz. Referans verilen dosya PDD süreç eki olarak erişilebilir kalır.
 
 | Belge | Konu |
 |---|---|
-| [KARAR-KAYDI.md](KARAR-KAYDI.md) | EvOrtak — Geriye dönük karar kaydı |
+| [KARAR-KAYDI.md](KARAR-KAYDI.md) | EvOrtak — Karar kaydı |
 | [alisveris.md](alisveris.md) | EvOrtak — Alışveriş |
 | [arayuz-deneyimi.md](arayuz-deneyimi.md) | Genel arayüz ve kullanıcı deneyimi — DEV-044 |
 | [bildirim-merkezi.md](bildirim-merkezi.md) | Bildirim merkezi ve hesap tercihleri — DEV-038 / EV-36 v1.0 |

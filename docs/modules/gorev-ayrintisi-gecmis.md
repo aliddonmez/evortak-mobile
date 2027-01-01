@@ -1,8 +1,8 @@
 # Görev ayrıntısı ve gerçekleşme geçmişi
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
-23 Aralık 2026 · DEV-036 / EV-34 v1.1 · UR-04/05/12, DR-02…08. HTML görev ayrıntısı/tamamlama akışı yardımcı referans; mevcut Swift görünümü ve görev kuralları korunur. [PDD](../prompts/34-gorev-ayrintisi-gecmis.md), [gerçek kanıt](../dogrulama/DEV-036.md), [tek manuel paket](../dogrulama/GOREV-AYRINTISI-GECMIS-MANUEL-TESTLER.md).
+23 Aralık 2026 · DEV-036 / EV-34 v1.1 · UR-04/05/12, DR-02…08. HTML görev ayrıntısı/tamamlama akışı yardımcı referans; mevcut Swift görünümü ve görev kuralları korunur. [PDD](../prompts/Modules/Tasks/base.md#ev-34), [gerçek kanıt](../dogrulama/DEV-036.md), [tek manuel paket](../dogrulama/GOREV-AYRINTISI-GECMIS-MANUEL-TESTLER.md).
 
 ## Ekran ve veri kapsamı
 

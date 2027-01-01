@@ -1,6 +1,6 @@
 # Karşılıklı yönetici devri — DEV-040 / EV-38 v1.0
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
 23 Aralık 2026, koddan önce. AGENTS/KALAN-PLAN Faz 3, UR-11/K-11-01…03, DR-02/03/04/07/08, öğretmen PDD yöntemi ve HTML karşılıklı devir akışı esas. Kullanıcı bu modülü açıkça istedi; önceki UI görsel geri bildirimi bu yetkiyi engellemez. Önceki görev kaybolması nedeni ayrı açık. Mevcut 10 yapı/13 ekran; D11/E14 ancak gerçek kanıtla 11/14 sayılır. Sonraki fatura/finans geçişi yok.
 

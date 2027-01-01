@@ -1,8 +1,8 @@
 # EvOrtak — Görevler
 
-> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [BAGLAM.md](../prompts/BAGLAM.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
+> **Güncel kullanım / okuma eki** · Geliştirme ve yeniden üretimde yalnız [Rules/general_rules.md](../prompts/Rules/general_rules.md) ve [teslim belgeleri 01–07](../teslim-belgeleri/README.md) bağlamı geçerlidir. Özgün metinde zorunlu görünse bile eski dizin, arşiv, önceki plan, örnek ZIP, HTML ve platform kaynakları tarihsel referanstır. Bu adımın girdisi olarak istenmez.
 
-Sürüm: 1.0 · 18 Aralık 2026 · Mevcut koddan geriye dönük tamamlanmış modül sözleşmesi. UR-04/05; EV-02/04.
+Sürüm: 1.0 · 18 Aralık 2026 · Geçerli modül sözleşmesi. UR-04/05; EV-02/04.
 
 ## Amaç ve veri sözleşmesi
 
@@ -39,29 +39,29 @@ Geri almada sonraki görevde açıkça kapatılmış tarih null olarak korunur. 
 
 SharedTaskWorkspace UID/home/verification sınırında ayrı TaskViewModel oluşturur. personal=false ortak görev yalnız yeni ev kaynağında doğar; kişisel dosya aktarılmaz. Tarihsiz/tarihli ekle/düzenle, onaylı silme, tamamla/geri al vardır. VM actor UID ve gerçek profil adı okuyucusu kullanır. “Ev üyesi N” sunum adı recordedName=null olur; sahte tarihsel ad üretilmez. Backend actor ve sunucu zamanını doğrular. Tamamlanan görev düzenlenmez, önce geri alınır; undo başlık/tarihi koruyup tamamlanma alanlarını temizler.
 
-Ortak repeat/nextTask/assignment/claim/rotation alanları bu ilk şemada kabul edilmez. Kişisel TaskRules tekrar/geri alma kodu aynıdır. Ortak tekrar seçicisi henüz açılmaz; sonraki dilimde schema/backward-read geçişiyle ele alınır. Pending, cache, ret, Kapat ve erişim kaybında kişisel dönüş davranışı alışverişle aynı altyapıyı kullanır. [EV-18](../prompts/18-ortak-gorev-temeli.md), [DEV-020](../dogrulama/DEV-020.md), [manuel test](../dogrulama/ORTAK-GOREV-MANUEL-TESTLER.md).
+Ortak repeat/nextTask/assignment/claim/rotation alanları bu ilk şemada kabul edilmez. Kişisel TaskRules tekrar/geri alma kodu aynıdır. Ortak tekrar seçicisi henüz açılmaz; sonraki dilimde schema/backward-read geçişiyle ele alınır. Pending, cache, ret, Kapat ve erişim kaybında kişisel dönüş davranışı alışverişle aynı altyapıyı kullanır. [EV-18](../prompts/Modules/Tasks/base.md#ev-18), [DEV-020](../dogrulama/DEV-020.md), [manuel test](../dogrulama/ORTAK-GOREV-MANUEL-TESTLER.md).
 
 
 ## EV-19 — sorumlu / üstlenen / yapan
 
 TaskVM güncel UID→görünen ad callback'inden seçilebilir üyeleri sunar; somut kaynak yalnız main composition'dadır. Kişisel task'ta atama/claim yasak. Shared form nullable sorumlu seçer; iptal seçimi korur. Domain TaskRules claim/release yalnız güncel actor ve kendi claim'ini yönetir; üstlenme completion veya sıra ilerletme değildir. Kartta Sorumlu/Üstlenen/Yapan ayrı gösterilir; yabancı claim'de release/takeover düğmesi yoktur. Başka güncel üye işi gerçekten yaptıysa tamamlayabilir; claim temizlenir, assignment korunur. Undo completion alanlarını temizler, assignment'ı korur. Form açıkken aynı görev ad/tarih/assignment/claim/done değişmişse eski form yazmaz.
 
-Wire'da assignedTo/claimedBy optional nullable UID'dir. Eski EV-18 belgeleri null varsayımla okunur; bulk migration yoktur. Yeni assignee aktif üye olmalı. Değişmeyen eski üye referansları geçmiş/sunum olarak kalabilir ve eski üyeye erişim vermez; inaktif eski claim'i başka bir hesaba devralma bu dilimde yoktur. Güncel üye completion ile claim'i temizleyebilir, açık görevi yeni aktif sorumluya atayabilir. Backend aynı actor geçişlerini ve revision'ı doğrular. [EV-19](../prompts/19-gorev-atama-ustlenme.md), [DEV-021](../dogrulama/DEV-021.md), [manuel testler](../dogrulama/GOREV-ATAMA-MANUEL-TESTLER.md).
+Wire'da assignedTo/claimedBy optional nullable UID'dir. Eski EV-18 belgeleri null varsayımla okunur; bulk migration yoktur. Yeni assignee aktif üye olmalı. Değişmeyen eski üye referansları geçmiş/sunum olarak kalabilir ve eski üyeye erişim vermez; inaktif eski claim'i başka bir hesaba devralma bu dilimde yoktur. Güncel üye completion ile claim'i temizleyebilir, açık görevi yeni aktif sorumluya atayabilir. Backend aynı actor geçişlerini ve revision'ı doğrular. [EV-19](../prompts/Modules/Tasks/authz.md#ev-19), [DEV-021](../dogrulama/DEV-021.md), [manuel testler](../dogrulama/GOREV-ATAMA-MANUEL-TESTLER.md).
 
 ## DEV-022 — offline claim hata düzeltmesi
-A'nın offline claim'i sırasında load'un busy nedeniyle sessiz dönmesi giderildi. Mevcut SDK kuyruğuna yeniden bağlantı ve görünür pending/timeout yolu eklendi; actor politikası değişmez. [EV-20](../prompts/20-offline-kuyruk-toparlanma.md), [sonuç](../dogrulama/DEV-022.md). Kullanıcı manuel 9'u tekrar denemelidir.
+A'nın offline claim'i sırasında load'un busy nedeniyle sessiz dönmesi giderildi. Mevcut SDK kuyruğuna yeniden bağlantı ve görünür pending/timeout yolu eklendi; actor politikası değişmez. [EV-20](../prompts/Modules/Core/base.md#ev-20), [sonuç](../dogrulama/DEV-022.md). Kullanıcı manuel 9'u tekrar denemelidir.
 
 ## DEV-023 — ortak tekrar güncellemesi
 Günlük/haftalık ortak tekrar yerelde uygulandı. Tamamlama tek açık child doğurur; geri alma açık child düzenlemelerini korur ve child tamamlandıysa engellenir. Silme komşu bağları ayırır, zinciri kendiliğinden silmez. Yeni optional wire eski belgeleri okur; rotation ayrı bekler. Mevcut completion cihazının takvim hesabı korunur; ev çapında sabit IANA/DST politikası AK-06 halen açık. [Gerçek durum](../dogrulama/DEV-023.md).
 
 ## DEV-025 — dönüşümlü sıra
-Tarihli daily/weekly ortak görev 2–50 farklı aktif kişilik order/index taşır. Sorumlu order[index], actual actor bağımsızdır; completion bir ilerletir, claim/erteleme ilerletmez. Undo eski planlanan sıraya döner; repeat kapalıysa rotation temizlenir. İnaktif üyeyi sessiz atlama yok; eski wire null okunur. [EV-23](../prompts/23-donusumlu-gorev-sirasi.md), [hedefli sonuç/yayın durumu](../dogrulama/DEV-025.md).
+Tarihli daily/weekly ortak görev 2–50 farklı aktif kişilik order/index taşır. Sorumlu order[index], actual actor bağımsızdır; completion bir ilerletir, claim/erteleme ilerletmez. Undo eski planlanan sıraya döner; repeat kapalıysa rotation temizlenir. İnaktif üyeyi sessiz atlama yok; eski wire null okunur. [EV-23](../prompts/Modules/Tasks/base.md#ev-23), [hedefli sonuç/yayın durumu](../dogrulama/DEV-025.md).
 
 ## DEV-026 — ayrılmış sorumlu/sıra üyesi
-Açık ortak görevde inactive assignee veya order üyesi için erken uyarı ve mevcut editöre repair eylemi vardır. Üyelik ID kümesi esas, profile adı değil. Tek aktif üyeyle açıkça sırayı kapatma formdaki ayrılmış assignee'ı temizler; Kaydet/Vazgeç korunur. [EV-24](../prompts/24-ayrilan-uye-gorev-uyarisi.md), [hedefli sonuç](../dogrulama/DEV-026.md).
+Açık ortak görevde inactive assignee veya order üyesi için erken uyarı ve mevcut editöre repair eylemi vardır. Üyelik ID kümesi esas, profile adı değil. Tek aktif üyeyle açıkça sırayı kapatma formdaki ayrılmış assignee'ı temizler; Kaydet/Vazgeç korunur. [EV-24](../prompts/Modules/Tasks/base.md#ev-24), [hedefli sonuç](../dogrulama/DEV-026.md).
 
 ## DEV-029 — toplu düzeltme
-Ayrılan üyelerin açık görevleri önizleme→Uygula ile tek pakette düzeltilir; mevcut sıra ve geçmiş koruma kuralları, stale/üyelik/scope kontrolü ve 100 kayıt sınırı [EV-27](../prompts/27-ayrilan-uye-toplu-gorev-duzenleme.md) içindedir. [Hedefli sonuç](../dogrulama/DEV-029.md); yeni manuel kabul bekler.
+Ayrılan üyelerin açık görevleri önizleme→Uygula ile tek pakette düzeltilir; mevcut sıra ve geçmiş koruma kuralları, stale/üyelik/scope kontrolü ve 100 kayıt sınırı [EV-27](../prompts/Modules/Tasks/base.md#ev-27) içindedir. [Hedefli sonuç](../dogrulama/DEV-029.md); yeni manuel kabul bekler.
 
 DEV-036: mevcut görev kuralları korunarak [ayrı görev ayrıntısı ve gerçek gerçekleşme geçmişi](gorev-ayrintisi-gecmis.md) eklendi. Yeni complete/undo bağlı olay kaydı atomik; silinen görevin saklanan geçmişi okunabilir. [Gerçek kanıt](../dogrulama/DEV-036.md).
 
