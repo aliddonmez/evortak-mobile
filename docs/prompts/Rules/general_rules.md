@@ -1,5 +1,11 @@
 # EvOrtak — Güncel ürün bağlamı
 
+### Yeniden Üretim ve Okuma Kuralı
+
+1. **Tarihsel Swift atıfları:** EV-12…14 ve prompt içindeki "Swift görünümünü/kurallarını koru" gibi ifadeler tarihsel referanslardır; projede Swift kodu aranmaz. Bunun yerine [teknik mimari](../../teslim-belgeleri/03-teknik-mimari.md), [veri modeli](../../teslim-belgeleri/04-veri-modeli.md), [ekranlar ve akışlar](../../teslim-belgeleri/05-ekranlar-ve-akislar.md) ve [yetkilendirme](../../teslim-belgeleri/06-yetkilendirme.md) belgeleri uygulanır.
+2. **Özgün metin ve güncel ek önceliği:** Aynı dosyada özgün prompt metni ile güncel okuma eki çelişirse bu dosya (`general_rules.md`) ve `docs/teslim-belgeleri/01…06` belgeleri önceliklidir.
+3. **Arayüz/tasarım:** Sıfırdan üretimde [ekranlar ve akışlar](../../teslim-belgeleri/05-ekranlar-ve-akislar.md) belgesindeki Türkçe Cupertino, sekme sırası (Bugün, Alışveriş, Masraflar, Evim, Hesabım) ve renk kuralları esas alınır.
+
 ## Güncel kullanım / okuma eki · Firestore alanları
 
 | Gösterim | Anahtar | Değer |
